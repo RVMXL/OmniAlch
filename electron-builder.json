@@ -1,0 +1,38 @@
+{
+  "appId": "com.rvmxl.omnialch",
+  "productName": "OmniAlch",
+  "copyright": "Copyright © 2026 RVMXL",
+  "directories": {
+    "output": "output/desktop",
+    "buildResources": "build"
+  },
+  "files": [
+    "dist/**",
+    "electron/**",
+    "package.json"
+  ],
+  "asar": true,
+  "win": {
+    "target": [
+      { "target": "nsis", "arch": ["x64"] },
+      { "target": "zip", "arch": ["x64"] }
+    ],
+    "icon": "build/icon.ico",
+    "artifactName": "OmniAlch-${version}-win-${arch}.${ext}"
+  },
+  "nsis": {
+    "oneClick": true,
+    "perMachine": false,
+    "deleteAppDataOnUninstall": false,
+    "artifactName": "OmniAlch-${version}-setup.${ext}"
+  },
+  "linux": {
+    "target": [
+      { "target": "AppImage", "arch": ["x64"] },
+      { "target": "zip", "arch": ["x64"] }
+    ],
+    "icon": "build/icon.png",
+    "category": "Game",
+    "artifactName": "OmniAlch-${version}-linux-${arch}.${ext}"
+  }
+}

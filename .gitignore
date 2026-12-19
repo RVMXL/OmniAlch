@@ -23,3 +23,6 @@ android/app/src/main/assets/public/
 *.pem
 keystore/
 secrets/
+
+# electron-builder output
+output/

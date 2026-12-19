@@ -21,10 +21,23 @@
 - Старт: **Воздух, Земля, Огонь, Вода** и алтарь на **2 слота**.
 - Новые открытия приносят **Эфир** (валюта прогресса).
 - Улучшения: **Расширение алтаря** ×3 (открывает 3-й, 4-й и 5-й слоты), **Оракул** (подсказки для неоткрытых каноничных рецептов), **Катализатор** (редкие и эпические гибриды появляются чаще).
-- Эпохи: откройте ~80% элементов эпохи, чтобы закрыть её и получить бонус. Стартовая пачка — **Эпоха Природы** (96 элементов, 92 рецепта, включая комбинации на 3, 4 и 5 слотов).
+- Эпохи: откройте ~80% элементов эпохи, чтобы закрыть её и получить бонус. На старте два контент-пака: **Эпоха Природы** (96 элементов, 92 рецепта) и **Эпоха Прогресса** (76 элементов, 80 рецептов) — всего 172 каноничных элемента и 172 рецепта, включая комбинации на 3, 4 и 5 слотов.
 - Энциклопедия: у каждого каноничного элемента есть своя карточка; придуманные гибриды попадают в отдельный раздел.
-- Сейм хранится в `localStorage`, есть экспорт/импорт в `.json` в один клик.
+- Сохранение игры — в `localStorage`, есть экспорт/импорт в `.json` в один клик.
 - Локализация RU / EN, крафт drag-and-drop и по тапу, эффекты частиц, синтезированные звуки через Web Audio (без аудиофайлов).
+
+## Загрузки
+
+Сборки — на странице [Releases](https://github.com/RVMXL/OmniAlch/releases):
+
+| Файл | Платформа |
+|---|---|
+| `OmniAlch-vX.Y.Z.apk` | Android — подписанный; обновления ставятся поверх без удаления |
+| `OmniAlch-web-vX.Y.Z.zip` | Любой браузер — статическая сборка, откройте `index.html` |
+| `OmniAlch-X.Y.Z-setup.exe` | Windows — установщик (Electron) |
+| `OmniAlch-X.Y.Z-win-x64.zip` | Windows — портативная версия (Electron) |
+| `OmniAlch-X.Y.Z-linux-x64.AppImage` | Linux — AppImage (Electron) |
+| `OmniAlch-X.Y.Z-linux-x64.zip` | Linux — портативная версия (Electron) |
 
 ## Добавление контент-паков
 
@@ -48,6 +61,15 @@ npm run build      # веб-сборка в dist/
 
 Веб-сборка — статические файлы: откройте `dist/index.html` в браузере или разместите на любом хостинге.
 
+### Десктоп (Windows / Linux)
+
+Оболочка Electron (`electron/main.cjs`) раздаёт бандл из `dist/` через кастомную схему `app://`, поэтому `fetch()` и `localStorage` работают так же, как в браузере:
+
+```bash
+npm run build
+npm run dist:desktop   # electron-builder: setup.exe + zip (Windows), AppImage + zip (Linux)
+```
+
 ### Android
 
 Платформа `android/` (Capacitor 7) лежит в репозитории; APK собирается и подписывается в CI:
@@ -59,15 +81,16 @@ cd android && ./gradlew assembleRelease
 
 - `versionCode` берётся из номера запуска workflow, `versionName` — из тега, поэтому каждый релиз ставится обновлением поверх установленного.
 - Ключ подписи живёт **только** в GitHub Secrets (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`) и никогда не попадает в git (`.gitignore`). Потеря ключа = невозможность выпускать обновления поверх установленного приложения, поэтому его резервная копия — ответственность владельца.
-- Релизы: пуш тега `v*` → [Release workflow](.github/workflows/release.yml) собирает, подписывает и публикует APK и веб-архив.
+- Релизы: пуш тега `v*` → [Release workflow](.github/workflows/release.yml) собирает, подписывает и публикует APK, веб-архив и десктопные сборки под Windows/Linux.
 
 ## Структура
 
 ```
-data/recipes/        контент-паки (старт: 01_nature.json) + index.json
-scripts/             validateRecipes.js, build.mjs
+data/recipes/        контент-паки (01_nature.json, 02_progress.json) + index.json
+scripts/             validateRecipes.js, build.mjs, makeReleaseBody.mjs
 src/core/            synthesisEngine, progressionManager, procedural, ai, storage, i18n, audio
 src/ui/              app.ts (алтарь, библиотека, модальные окна), fx.ts (частицы)
+electron/            десктоп-оболочка (Electron main process, схема app://)
 android/             платформа Capacitor (иконки включены)
 .github/workflows/   CI и Release
 docs/                RECIPE_PROMPT.md — шаблон генерации контент-паков

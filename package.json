@@ -1,21 +1,24 @@
 {
   "name": "omnialch",
-  "version": "1.0.0",
-  "description": "Endless mystical alchemy puzzle: combine 2-5 elements, canonical recipes plus procedural generation. Web + Android.",
+  "version": "1.1.0",
+  "description": "Endless mystical alchemy puzzle: combine 2-5 elements, canonical recipes plus procedural generation. Web + Android + Windows + Linux.",
   "private": true,
   "type": "module",
+  "main": "electron/main.cjs",
+  "author": "RVMXL",
   "scripts": {
     "validate": "node scripts/validateRecipes.js",
     "build": "node scripts/build.mjs",
     "check": "tsc --noEmit",
-    "cap:sync": "cap sync android"
-  },
-  "dependencies": {
-    "@capacitor/android": "^7.4.4",
-    "@capacitor/core": "^7.4.4"
+    "cap:sync": "cap sync android",
+    "dist:desktop": "electron-builder --publish never"
   },
   "devDependencies": {
+    "@capacitor/android": "^7.4.4",
     "@capacitor/cli": "^7.4.4",
+    "@capacitor/core": "^7.4.4",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.1",
     "esbuild": "^0.25.12",
     "typescript": "^5.9.3"
   }

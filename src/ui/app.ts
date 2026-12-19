@@ -273,7 +273,8 @@ export class App {
     const wrap = this.refs.log;
     wrap.innerHTML = '';
     if (!this.log.length) return;
-    for (const id of [...this.log].reverse().slice(0, 8)) {
+    // the list scrolls internally (capped height), so we can keep more history
+    for (const id of [...this.log].reverse().slice(0, 24)) {
       const el = this.engine.get(id);
       if (!el) continue;
       const chip = document.createElement('span');

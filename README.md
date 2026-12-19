@@ -21,10 +21,23 @@
 - Start: **Air, Earth, Fire, Water** and a **2-slot** altar.
 - New discoveries earn **Aether** (progress currency).
 - Upgrades: **Altar Expansion** ×3 (unlocks the 3rd, 4th and 5th slots), **Oracle** (hints for undiscovered canonical recipes), **Catalyst** (rare/epic hybrids appear more often).
-- Epochs: discover ~80% of an epoch's elements to close it for a bonus. The start pack is **Epoch of Nature** (96 elements, 92 recipes including 3-, 4- and 5-slot ones).
+- Epochs: discover ~80% of an epoch's elements to close it for a bonus. Two content packs at launch: **Epoch of Nature** (96 elements, 92 recipes) and **Epoch of Progress** (76 elements, 80 recipes) — 172 canonical elements and 172 recipes in total, including 3-, 4- and 5-slot combinations.
 - Encyclopedia: every canonical element has its place; your invented hybrids get their own section.
 - Save lives in `localStorage`, with one-click export/import to `.json`.
 - RU / EN localization, drag-and-drop + tap crafting, particle effects, Web Audio synthesized sounds (no audio assets).
+
+## Downloads
+
+Grab builds from the [Releases](https://github.com/RVMXL/OmniAlch/releases) page:
+
+| File | Platform |
+|---|---|
+| `OmniAlch-vX.Y.Z.apk` | Android — signed; updates install over the previous version without uninstalling |
+| `OmniAlch-web-vX.Y.Z.zip` | Any browser — static build, open `index.html` |
+| `OmniAlch-X.Y.Z-setup.exe` | Windows — installer (Electron) |
+| `OmniAlch-X.Y.Z-win-x64.zip` | Windows — portable (Electron) |
+| `OmniAlch-X.Y.Z-linux-x64.AppImage` | Linux — AppImage (Electron) |
+| `OmniAlch-X.Y.Z-linux-x64.zip` | Linux — portable (Electron) |
 
 ## Adding content packs
 
@@ -48,6 +61,15 @@ npm run build      # web bundle into dist/
 
 The web build is a static bundle: open `dist/index.html` in a browser or host it anywhere.
 
+### Desktop (Windows / Linux)
+
+The Electron shell (`electron/main.cjs`) serves the `dist/` bundle through a custom `app://` scheme so `fetch()` and `localStorage` behave exactly like on the web:
+
+```bash
+npm run build
+npm run dist:desktop   # electron-builder: setup.exe + zip (Windows), AppImage + zip (Linux)
+```
+
 ### Android
 
 The `android/` platform (Capacitor 7) is committed; the APK is built and signed by CI:
@@ -59,15 +81,16 @@ cd android && ./gradlew assembleRelease
 
 - `versionCode` is stamped from the workflow run number and `versionName` from the tag, so every release can update over the installed one.
 - The signing key lives **only** in GitHub Secrets (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`) and never enters git (`.gitignore`). Losing the key = being unable to update the app over an installed one, so backing up the key is the owner's responsibility.
-- Releases: push a `v*` tag → [Release workflow](.github/workflows/release.yml) builds, signs and publishes the APK and the web zip.
+- Releases: push a `v*` tag → [Release workflow](.github/workflows/release.yml) builds, signs and publishes the APK, the web zip and the Windows/Linux desktop packages.
 
 ## Structure
 
 ```
-data/recipes/        content packs (start: 01_nature.json) + index.json
-scripts/             validateRecipes.js, build.mjs
+data/recipes/        content packs (01_nature.json, 02_progress.json) + index.json
+scripts/             validateRecipes.js, build.mjs, makeReleaseBody.mjs
 src/core/            synthesisEngine, progressionManager, procedural, ai, storage, i18n, audio
 src/ui/              app.ts (altar, library, modals), fx.ts (particles)
+electron/            desktop shell (Electron main process, app:// scheme)
 android/             Capacitor platform (icons included)
 .github/workflows/   CI and Release
 docs/                RECIPE_PROMPT.md — content pack generation template
