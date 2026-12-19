@@ -28,10 +28,11 @@
   },
   "linux": {
     "target": [
-      { "target": "AppImage", "arch": ["x64"], "artifactName": "OmniAlch-${version}-linux-${arch}.${ext}" },
-      { "target": "zip", "arch": ["x64"], "artifactName": "OmniAlch-${version}-linux-${arch}-portable.${ext}" }
+      { "target": "AppImage", "arch": ["x64"] },
+      { "target": "zip", "arch": ["x64"] }
     ],
     "icon": "build/icon.png",
-    "category": "Game"
+    "category": "Game",
+    "artifactName": "OmniAlch-${version}-linux-${arch}.${ext}"
   }
 }

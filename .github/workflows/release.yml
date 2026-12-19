@@ -137,6 +137,15 @@ jobs:
       - name: Build Windows and Linux packages
         run: npx electron-builder --win --linux --publish never
 
+      - name: Mark Linux portable zip
+        run: |
+          cd output/desktop
+          for f in OmniAlch-*-linux-x64.zip; do
+            [ -e "$f" ] || continue
+            case "$f" in *portable*) ;; *) mv "$f" "${f%.zip}-portable.zip" ;; esac
+          done
+          ls -la
+
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
