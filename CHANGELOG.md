@@ -18,6 +18,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 - Filter chips in the library: readable light text on the dark background (buttons no longer fall back to the default black).
 - The recent discoveries row under the altar is capped in height with its own scroll — it can no longer push the element library out of view.
 
+## [1.0.1] — 2026-12-19
+
+### Fixed
+- The four base elements (Air, Earth, Fire, Water) are seeded into the discovered set on boot, so a fresh save immediately has a usable library and altar.
+
 ## [1.0.0] — 2026-12-19
 
 Initial release.
