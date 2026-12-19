@@ -102,6 +102,8 @@ Changelog — [CHANGELOG.md](CHANGELOG.md).
 
 [Apache-2.0](LICENSE) © 2026 RVMXL
 
+Third-party components, their authors and licenses: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
 ## Support
 
 If the project turned out to be useful, you can support the author:

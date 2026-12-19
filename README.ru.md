@@ -102,6 +102,8 @@ docs/                RECIPE_PROMPT.md (шаблон генерации пако�
 
 [Apache-2.0](LICENSE) © 2026 RVMXL
 
+Сторонние компоненты, их авторы и лицензии: [THIRD-PARTY-NOTICES.ru.md](THIRD-PARTY-NOTICES.ru.md).
+
 ## Поддержка
 
 Если проект оказался полезным, можно поддержать автора:
