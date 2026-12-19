@@ -121,7 +121,13 @@ jobs:
         if: github.ref_type == 'tag'
         run: |
           VER="${{ github.ref_name }}"
-          npm version --no-git-tag-version "${VER#v}"
+          VER="${VER#v}"
+          CUR=$(node -p "require('./package.json').version")
+          if [ "$CUR" != "$VER" ]; then
+            npm version --no-git-tag-version "$VER"
+          else
+            echo "package.json already at $VER"
+          fi
 
       - name: Build web bundle
         run: npm run build
