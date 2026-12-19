@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">OmniAlch</string>
+    <string name="title_activity_main">OmniAlch</string>
+    <string name="package_name">com.rvmxl.omnialch</string>
+    <string name="custom_url_scheme">com.rvmxl.omnialch</string>
+</resources>
