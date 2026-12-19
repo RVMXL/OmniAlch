@@ -89,7 +89,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: omnialch-android-${{ github.run_number }}
-          path: output/
+          path: |
+            output/OmniAlch-*.apk
+            output/OmniAlch-web-*.zip
           retention-days: 14
 
   # ---------- Windows + Linux (Electron) ----------
@@ -139,7 +141,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: omnialch-desktop-${{ github.run_number }}
-          path: output/desktop/
+          path: |
+            output/desktop/OmniAlch-*.exe
+            output/desktop/OmniAlch-*.zip
+            output/desktop/OmniAlch-*.AppImage
           retention-days: 14
 
   # ---------- Publish GitHub Release ----------
