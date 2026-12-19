@@ -8,6 +8,11 @@ async function boot(): Promise<void> {
   await engine.load();
 
   const save = loadSave();
+  // base elements are known from the very start
+  const baseIds = [...engine.allElements().values()].filter((e) => e.base).map((e) => e.id);
+  for (const id of baseIds) {
+    if (!save.discovered.includes(id)) save.discovered.push(id);
+  }
   engine.registerPersonal(save.personal);
 
   const prog = new ProgressionManager(save);
