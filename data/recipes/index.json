@@ -1,6 +1,7 @@
 {
   "packs": [
     "01_nature.json",
-    "02_progress.json"
+    "02_progress.json",
+    "03_mythology.json"
   ]
 }

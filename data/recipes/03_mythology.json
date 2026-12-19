@@ -1,0 +1,1777 @@
+{
+  "pack": "03_mythology",
+  "epoch": {
+    "en": "Epoch of Myths",
+    "ru": "Эпоха Мифов"
+  },
+  "elements": [
+    {
+      "id": "spirit",
+      "en": "Spirit",
+      "ru": "Дух",
+      "icon": "🕊️",
+      "category": "Mysticism",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "salamander",
+      "en": "Salamander",
+      "ru": "Саламандра",
+      "icon": "🦎",
+      "category": "Life",
+      "tags": {
+        "state": 1,
+        "temp": 3,
+        "tech": 0,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "mermaid",
+      "en": "Mermaid",
+      "ru": "Русалка",
+      "icon": "🧜‍♀️",
+      "category": "Life",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 2
+      }
+    },
+    {
+      "id": "troll",
+      "en": "Troll",
+      "ru": "Тролль",
+      "icon": "🧌",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 2
+      }
+    },
+    {
+      "id": "phantom",
+      "en": "Phantom",
+      "ru": "Фантом",
+      "icon": "🫥",
+      "category": "Mysticism",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "kikimora",
+      "en": "Kikimora",
+      "ru": "Кикимора",
+      "icon": "👺",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 2
+      }
+    },
+    {
+      "id": "dryad",
+      "en": "Dryad",
+      "ru": "Дриада",
+      "icon": "🍃",
+      "category": "Life",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 2
+      }
+    },
+    {
+      "id": "werewolf",
+      "en": "Werewolf",
+      "ru": "Оборотень",
+      "icon": "🌚",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 3
+      }
+    },
+    {
+      "id": "chimera",
+      "en": "Chimera",
+      "ru": "Химера",
+      "icon": "🐆",
+      "category": "Life",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 0,
+        "life": 3,
+        "magic": 2
+      }
+    },
+    {
+      "id": "firebird",
+      "en": "Firebird",
+      "ru": "Жар-птица",
+      "icon": "🦚",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 3,
+        "tech": 0,
+        "life": 2,
+        "magic": 2
+      }
+    },
+    {
+      "id": "sphinx",
+      "en": "Sphinx",
+      "ru": "Сфинкс",
+      "icon": "🦁",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 2,
+        "tech": 0,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "dragon_hoard",
+      "en": "Dragon Hoard",
+      "ru": "Драконье сокровище",
+      "icon": "🏆",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 2
+      }
+    },
+    {
+      "id": "leprechaun",
+      "en": "Leprechaun",
+      "ru": "Лепрекон",
+      "icon": "🍀",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "cursed_gold",
+      "en": "Cursed Gold",
+      "ru": "Проклятое золото",
+      "icon": "💀",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "ra",
+      "en": "Ra",
+      "ru": "Ра",
+      "icon": "🌞",
+      "category": "Cosmos",
+      "tags": {
+        "state": 1,
+        "temp": 3,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "selene",
+      "en": "Selene",
+      "ru": "Селена",
+      "icon": "🌛",
+      "category": "Cosmos",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "zeus",
+      "en": "Zeus",
+      "ru": "Зевс",
+      "icon": "👑",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "poseidon",
+      "en": "Poseidon",
+      "ru": "Посейдон",
+      "icon": "🔱",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "hephaestus",
+      "en": "Hephaestus",
+      "ru": "Гефест",
+      "icon": "🔨",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 3,
+        "tech": 1,
+        "life": 0,
+        "magic": 2
+      }
+    },
+    {
+      "id": "zodiac",
+      "en": "Zodiac",
+      "ru": "Зодиак",
+      "icon": "♈",
+      "category": "Cosmos",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "halloween",
+      "en": "Halloween",
+      "ru": "Хэллоуин",
+      "icon": "🎃",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "yeti",
+      "en": "Yeti",
+      "ru": "Йети",
+      "icon": "🦍",
+      "category": "Life",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 1
+      }
+    },
+    {
+      "id": "frost_giant",
+      "en": "Frost Giant",
+      "ru": "Морозный йотун",
+      "icon": "⛄",
+      "category": "Mysticism",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "bifrost",
+      "en": "Bifröst",
+      "ru": "Биврёст",
+      "icon": "🌉",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "basilisk",
+      "en": "Basilisk",
+      "ru": "Василиск",
+      "icon": "🐍",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 3
+      }
+    },
+    {
+      "id": "golden_egg",
+      "en": "Golden Egg",
+      "ru": "Золотое яйцо",
+      "icon": "🥇",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "owl",
+      "en": "Owl",
+      "ru": "Сова",
+      "icon": "🦉",
+      "category": "Life",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 1
+      }
+    },
+    {
+      "id": "nightmare",
+      "en": "Nightmare",
+      "ru": "Кошмар",
+      "icon": "🦇",
+      "category": "Mysticism",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "bloody_mary",
+      "en": "Bloody Mary",
+      "ru": "Кровавая Мэри",
+      "icon": "🍷",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "fate",
+      "en": "Fate",
+      "ru": "Судьба",
+      "icon": "🎲",
+      "category": "Mysticism",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "ambrosia",
+      "en": "Ambrosia",
+      "ru": "Амброзия",
+      "icon": "🥣",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 0,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "roc",
+      "en": "Roc",
+      "ru": "Рух",
+      "icon": "🦤",
+      "category": "Life",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 2
+      }
+    },
+    {
+      "id": "charybdis",
+      "en": "Charybdis",
+      "ru": "Харибда",
+      "icon": "🐡",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "titan",
+      "en": "Titan",
+      "ru": "Титан",
+      "icon": "🦣",
+      "category": "Mysticism",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "labyrinth",
+      "en": "Labyrinth",
+      "ru": "Лабиринт",
+      "icon": "🔲",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 1,
+        "life": 0,
+        "magic": 2
+      }
+    },
+    {
+      "id": "pyramid",
+      "en": "Pyramid",
+      "ru": "Пирамида",
+      "icon": "🔺",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 2,
+        "tech": 1,
+        "life": 0,
+        "magic": 2
+      }
+    },
+    {
+      "id": "bastet",
+      "en": "Bastet",
+      "ru": "Бастет",
+      "icon": "🐈",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "pharaoh",
+      "en": "Pharaoh",
+      "ru": "Фараон",
+      "icon": "🪔",
+      "category": "Mysticism",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "mummy",
+      "en": "Mummy",
+      "ru": "Мумия",
+      "icon": "⚰️",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "necronomicon",
+      "en": "Necronomicon",
+      "ru": "Некрономикон",
+      "icon": "📖",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "aegis",
+      "en": "Aegis",
+      "ru": "Эгида",
+      "icon": "🐐",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 1,
+        "life": 0,
+        "magic": 2
+      }
+    },
+    {
+      "id": "thunder_hammer",
+      "en": "Thunder Hammer",
+      "ru": "Молот Грома",
+      "icon": "🪓",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 1,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "thor",
+      "en": "Thor",
+      "ru": "Тор",
+      "icon": "🧔",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 1,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "cerberus",
+      "en": "Cerberus",
+      "ru": "Цербер",
+      "icon": "🐕",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 3,
+        "tech": 0,
+        "life": 2,
+        "magic": 3
+      }
+    },
+    {
+      "id": "minotaur",
+      "en": "Minotaur",
+      "ru": "Минотавр",
+      "icon": "🐂",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 2
+      }
+    },
+    {
+      "id": "athena",
+      "en": "Athena",
+      "ru": "Афина",
+      "icon": "🫒",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "spell_book",
+      "en": "Spell Book",
+      "ru": "Книга заклинаний",
+      "icon": "📓",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "fireball",
+      "en": "Fireball",
+      "ru": "Огненный шар",
+      "icon": "🟠",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 3,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "crystal_ball",
+      "en": "Crystal Ball",
+      "ru": "Хрустальный шар",
+      "icon": "🔮",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "olympus",
+      "en": "Olympus",
+      "ru": "Олимп",
+      "icon": "🏰",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "flying_dutchman",
+      "en": "Flying Dutchman",
+      "ru": "Летучий голландец",
+      "icon": "⛵",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "odyssey",
+      "en": "Odyssey",
+      "ru": "Одиссея",
+      "icon": "🏹",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "golden_fleece",
+      "en": "Golden Fleece",
+      "ru": "Золотое руно",
+      "icon": "🐏",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 2
+      }
+    },
+    {
+      "id": "pandora_box",
+      "en": "Pandora's Box",
+      "ru": "Ящик Пандоры",
+      "icon": "🎁",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "fairy_ring",
+      "en": "Fairy Ring",
+      "ru": "Ведьмин круг",
+      "icon": "🎶",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 2
+      }
+    },
+    {
+      "id": "solar_chariot",
+      "en": "Solar Chariot",
+      "ru": "Солнечная колесница",
+      "icon": "🏇",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 3,
+        "tech": 1,
+        "life": 0,
+        "magic": 2
+      }
+    },
+    {
+      "id": "medusa",
+      "en": "Medusa",
+      "ru": "Медуза Горгона",
+      "icon": "😵",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "perseus",
+      "en": "Perseus",
+      "ru": "Персей",
+      "icon": "🪃",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 1,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "hydra",
+      "en": "Hydra",
+      "ru": "Гидра",
+      "icon": "🐲",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 0,
+        "life": 3,
+        "magic": 2
+      }
+    },
+    {
+      "id": "heracles",
+      "en": "Heracles",
+      "ru": "Геракл",
+      "icon": "💪",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 2
+      }
+    },
+    {
+      "id": "atlantis",
+      "en": "Atlantis",
+      "ru": "Атлантида",
+      "icon": "🐚",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "merlin",
+      "en": "Merlin",
+      "ru": "Мерлин",
+      "icon": "🧙",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "excalibur",
+      "en": "Excalibur",
+      "ru": "Экскалибур",
+      "icon": "🗡️",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 1,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "holy_grail",
+      "en": "Holy Grail",
+      "ru": "Святой Грааль",
+      "icon": "🍶",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "one_ring",
+      "en": "One Ring",
+      "ru": "Кольцо всевластия",
+      "icon": "⛓️",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "hades",
+      "en": "Hades",
+      "ru": "Аид",
+      "icon": "🪦",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 1,
+        "temp": 2,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "underworld",
+      "en": "Underworld",
+      "ru": "Царство мёртвых",
+      "icon": "⚱️",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "twelve_labors",
+      "en": "Twelve Labors",
+      "ru": "Двенадцать подвигов",
+      "icon": "🏅",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 2
+      }
+    },
+    {
+      "id": "argo",
+      "en": "Argo",
+      "ru": "Арго",
+      "icon": "🚣",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 1,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "camelot",
+      "en": "Camelot",
+      "ru": "Камелот",
+      "icon": "🪑",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 1,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "ragnarok",
+      "en": "Ragnarök",
+      "ru": "Рагнарёк",
+      "icon": "🎆",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 2,
+        "temp": 3,
+        "tech": 0,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "legend",
+      "en": "Legend",
+      "ru": "Легенда",
+      "icon": "🎻",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "witches_sabbath",
+      "en": "Witches' Sabbath",
+      "ru": "Шабаш ведьм",
+      "icon": "🧹",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 0,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "horoscope",
+      "en": "Horoscope",
+      "ru": "Гороскоп",
+      "icon": "♓",
+      "category": "Cosmos",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 2
+      }
+    },
+    {
+      "id": "pharaohs_curse",
+      "en": "Pharaoh's Curse",
+      "ru": "Проклятие фараона",
+      "icon": "🧻",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "greek_pantheon",
+      "en": "Greek Pantheon",
+      "ru": "Греческий пантеон",
+      "icon": "👨‍👩‍👧‍👦",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "chaos",
+      "en": "Chaos",
+      "ru": "Хаос",
+      "icon": "❇️",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "cosmogony",
+      "en": "Cosmogony",
+      "ru": "Космогония",
+      "icon": "🐣",
+      "category": "Cosmos",
+      "rarity": "epic",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 0,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "elysium",
+      "en": "Elysium",
+      "ru": "Элизиум",
+      "icon": "🌇",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "bestiary",
+      "en": "Bestiary",
+      "ru": "Бестиарий",
+      "icon": "🐅",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 2
+      }
+    }
+  ],
+  "recipes": [
+    {
+      "in": [
+        "air",
+        "energy"
+      ],
+      "out": "spirit"
+    },
+    {
+      "in": [
+        "spirit",
+        "fire"
+      ],
+      "out": "salamander"
+    },
+    {
+      "in": [
+        "spirit",
+        "water"
+      ],
+      "out": "mermaid"
+    },
+    {
+      "in": [
+        "spirit",
+        "mountain"
+      ],
+      "out": "troll"
+    },
+    {
+      "in": [
+        "spirit",
+        "mist"
+      ],
+      "out": "phantom"
+    },
+    {
+      "in": [
+        "spirit",
+        "swamp"
+      ],
+      "out": "kikimora"
+    },
+    {
+      "in": [
+        "spirit",
+        "tree"
+      ],
+      "out": "dryad"
+    },
+    {
+      "in": [
+        "wolf",
+        "ghost"
+      ],
+      "out": "werewolf"
+    },
+    {
+      "in": [
+        "spirit",
+        "beast"
+      ],
+      "out": "chimera"
+    },
+    {
+      "in": [
+        "phoenix",
+        "spirit"
+      ],
+      "out": "firebird"
+    },
+    {
+      "in": [
+        "spirit",
+        "desert"
+      ],
+      "out": "sphinx"
+    },
+    {
+      "in": [
+        "dragon",
+        "gold"
+      ],
+      "out": "dragon_hoard"
+    },
+    {
+      "in": [
+        "gold",
+        "spirit"
+      ],
+      "out": "leprechaun"
+    },
+    {
+      "in": [
+        "gold",
+        "jewelry"
+      ],
+      "out": "cursed_gold"
+    },
+    {
+      "in": [
+        "spirit",
+        "sun"
+      ],
+      "out": "ra"
+    },
+    {
+      "in": [
+        "spirit",
+        "moon"
+      ],
+      "out": "selene"
+    },
+    {
+      "in": [
+        "spirit",
+        "storm"
+      ],
+      "out": "zeus"
+    },
+    {
+      "in": [
+        "spirit",
+        "sea"
+      ],
+      "out": "poseidon"
+    },
+    {
+      "in": [
+        "spirit",
+        "volcano"
+      ],
+      "out": "hephaestus"
+    },
+    {
+      "in": [
+        "spirit",
+        "star"
+      ],
+      "out": "zodiac"
+    },
+    {
+      "in": [
+        "ghost",
+        "fear"
+      ],
+      "out": "halloween"
+    },
+    {
+      "in": [
+        "spirit",
+        "snow"
+      ],
+      "out": "yeti"
+    },
+    {
+      "in": [
+        "spirit",
+        "ice"
+      ],
+      "out": "frost_giant"
+    },
+    {
+      "in": [
+        "spirit",
+        "rainbow"
+      ],
+      "out": "bifrost"
+    },
+    {
+      "in": [
+        "egg",
+        "ghost"
+      ],
+      "out": "basilisk"
+    },
+    {
+      "in": [
+        "egg",
+        "gold"
+      ],
+      "out": "golden_egg"
+    },
+    {
+      "in": [
+        "bird",
+        "knowledge"
+      ],
+      "out": "owl"
+    },
+    {
+      "in": [
+        "mist",
+        "fear"
+      ],
+      "out": "nightmare"
+    },
+    {
+      "in": [
+        "mirror",
+        "fear"
+      ],
+      "out": "bloody_mary"
+    },
+    {
+      "in": [
+        "star",
+        "clock"
+      ],
+      "out": "fate"
+    },
+    {
+      "in": [
+        "honey",
+        "spirit"
+      ],
+      "out": "ambrosia"
+    },
+    {
+      "in": [
+        "storm",
+        "bird"
+      ],
+      "out": "roc"
+    },
+    {
+      "in": [
+        "whirlpool",
+        "fear"
+      ],
+      "out": "charybdis"
+    },
+    {
+      "in": [
+        "spirit",
+        "earthquake"
+      ],
+      "out": "titan"
+    },
+    {
+      "in": [
+        "brick",
+        "knowledge"
+      ],
+      "out": "labyrinth"
+    },
+    {
+      "in": [
+        "stone",
+        "desert"
+      ],
+      "out": "pyramid"
+    },
+    {
+      "in": [
+        "pyramid",
+        "beast"
+      ],
+      "out": "bastet"
+    },
+    {
+      "in": [
+        "pyramid",
+        "gold"
+      ],
+      "out": "pharaoh"
+    },
+    {
+      "in": [
+        "pyramid",
+        "ghost"
+      ],
+      "out": "mummy"
+    },
+    {
+      "in": [
+        "book",
+        "zombie"
+      ],
+      "out": "necronomicon"
+    },
+    {
+      "in": [
+        "spirit",
+        "shield",
+        "forge"
+      ],
+      "out": "aegis"
+    },
+    {
+      "in": [
+        "storm",
+        "spirit",
+        "forge"
+      ],
+      "out": "thunder_hammer"
+    },
+    {
+      "in": [
+        "thunder_hammer",
+        "spirit",
+        "mountain"
+      ],
+      "out": "thor"
+    },
+    {
+      "in": [
+        "ghost",
+        "beast",
+        "volcano"
+      ],
+      "out": "cerberus"
+    },
+    {
+      "in": [
+        "labyrinth",
+        "beast",
+        "fear"
+      ],
+      "out": "minotaur"
+    },
+    {
+      "in": [
+        "owl",
+        "book",
+        "spirit"
+      ],
+      "out": "athena"
+    },
+    {
+      "in": [
+        "book",
+        "fairy",
+        "knowledge"
+      ],
+      "out": "spell_book"
+    },
+    {
+      "in": [
+        "spell_book",
+        "fire",
+        "energy"
+      ],
+      "out": "fireball"
+    },
+    {
+      "in": [
+        "crystal",
+        "knowledge",
+        "spirit"
+      ],
+      "out": "crystal_ball"
+    },
+    {
+      "in": [
+        "ambrosia",
+        "spirit",
+        "star"
+      ],
+      "out": "olympus"
+    },
+    {
+      "in": [
+        "ghost",
+        "ship",
+        "storm"
+      ],
+      "out": "flying_dutchman"
+    },
+    {
+      "in": [
+        "ship",
+        "storm",
+        "star"
+      ],
+      "out": "odyssey"
+    },
+    {
+      "in": [
+        "gold",
+        "beast",
+        "ship"
+      ],
+      "out": "golden_fleece"
+    },
+    {
+      "in": [
+        "tree",
+        "fate",
+        "fear"
+      ],
+      "out": "pandora_box"
+    },
+    {
+      "in": [
+        "fairy",
+        "mushroom",
+        "moon"
+      ],
+      "out": "fairy_ring"
+    },
+    {
+      "in": [
+        "sun",
+        "wheel",
+        "spirit"
+      ],
+      "out": "solar_chariot"
+    },
+    {
+      "in": [
+        "basilisk",
+        "mirror",
+        "stone"
+      ],
+      "out": "medusa"
+    },
+    {
+      "in": [
+        "shield",
+        "mirror",
+        "fear"
+      ],
+      "out": "perseus"
+    },
+    {
+      "in": [
+        "swamp",
+        "beast",
+        "dragon"
+      ],
+      "out": "hydra"
+    },
+    {
+      "in": [
+        "titan",
+        "hydra",
+        "minotaur"
+      ],
+      "out": "heracles"
+    },
+    {
+      "in": [
+        "island",
+        "sea",
+        "knowledge"
+      ],
+      "out": "atlantis"
+    },
+    {
+      "in": [
+        "spell_book",
+        "owl",
+        "mist"
+      ],
+      "out": "merlin"
+    },
+    {
+      "in": [
+        "merlin",
+        "steel",
+        "sea"
+      ],
+      "out": "excalibur"
+    },
+    {
+      "in": [
+        "ambrosia",
+        "jewelry",
+        "fate"
+      ],
+      "out": "holy_grail"
+    },
+    {
+      "in": [
+        "jewelry",
+        "spell_book",
+        "cursed_gold"
+      ],
+      "out": "one_ring"
+    },
+    {
+      "in": [
+        "ghost",
+        "olympus",
+        "volcano",
+        "spirit"
+      ],
+      "out": "hades"
+    },
+    {
+      "in": [
+        "hades",
+        "cerberus",
+        "ghost",
+        "labyrinth"
+      ],
+      "out": "underworld"
+    },
+    {
+      "in": [
+        "heracles",
+        "hydra",
+        "minotaur",
+        "cerberus"
+      ],
+      "out": "twelve_labors"
+    },
+    {
+      "in": [
+        "golden_fleece",
+        "odyssey",
+        "ship",
+        "star"
+      ],
+      "out": "argo"
+    },
+    {
+      "in": [
+        "merlin",
+        "excalibur",
+        "stone",
+        "spell_book"
+      ],
+      "out": "camelot"
+    },
+    {
+      "in": [
+        "werewolf",
+        "thor",
+        "fire",
+        "ship"
+      ],
+      "out": "ragnarok"
+    },
+    {
+      "in": [
+        "holy_grail",
+        "excalibur",
+        "merlin",
+        "olympus"
+      ],
+      "out": "legend"
+    },
+    {
+      "in": [
+        "spell_book",
+        "fire",
+        "swamp",
+        "mushroom"
+      ],
+      "out": "witches_sabbath"
+    },
+    {
+      "in": [
+        "zodiac",
+        "fate",
+        "star",
+        "clock"
+      ],
+      "out": "horoscope"
+    },
+    {
+      "in": [
+        "cursed_gold",
+        "mummy",
+        "pyramid",
+        "fate"
+      ],
+      "out": "pharaohs_curse"
+    },
+    {
+      "in": [
+        "zeus",
+        "poseidon",
+        "hades",
+        "olympus",
+        "underworld"
+      ],
+      "out": "greek_pantheon"
+    },
+    {
+      "in": [
+        "world_egg",
+        "primordial_soup",
+        "black_hole",
+        "mist",
+        "spirit"
+      ],
+      "out": "chaos"
+    },
+    {
+      "in": [
+        "chaos",
+        "world_egg",
+        "gaia",
+        "spirit",
+        "sun"
+      ],
+      "out": "cosmogony"
+    },
+    {
+      "in": [
+        "elixir",
+        "ambrosia",
+        "holy_grail",
+        "philosophers_stone",
+        "immortality"
+      ],
+      "out": "elysium"
+    },
+    {
+      "in": [
+        "book",
+        "unicorn",
+        "phoenix",
+        "mermaid",
+        "dragon"
+      ],
+      "out": "bestiary"
+    }
+  ]
+}

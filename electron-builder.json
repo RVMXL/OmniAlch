@@ -21,8 +21,9 @@
     "artifactName": "OmniAlch-${version}-win-${arch}-portable.${ext}"
   },
   "nsis": {
-    "oneClick": true,
+    "oneClick": false,
     "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
     "deleteAppDataOnUninstall": false,
     "artifactName": "OmniAlch-${version}-win-${arch}-setup.${ext}"
   },

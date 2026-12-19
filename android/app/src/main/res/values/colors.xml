@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- OmniAlch palette, kept in sync with src/styles.css (:root variables).
+         Defining the colorPrimary/colorAccent pair locally also pins the
+         Capacitor-library defaults to the game theme. -->
+    <color name="colorPrimary">#a889f7</color>
+    <color name="colorPrimaryDark">#0d0a1f</color>
+    <color name="colorAccent">#ffd76e</color>
+    <!-- window background: everything the WebView does not cover (system bar
+         margins in edge-to-edge mode, cutout area) must be painted in the
+         app background color, otherwise Android shows default gray bars -->
+    <color name="omnialch_bg">#0d0a1f</color>
+    <color name="omnialch_bg_2">#14102b</color>
+</resources>

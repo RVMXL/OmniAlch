@@ -5,6 +5,16 @@
 All notable changes to OmniAlch are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] — 2026-12-19
+
+### Added
+- New content pack "Epoch of Myths": 80 elements and 80 recipes (40 two-slot, 25 three-slot, 10 four-slot, 5 five-slot) — spirits, creatures, gods and heroes of Greek, Norse, Slavic and Egyptian myths, from the first Spirit and the Sphinx up to Ragnarök, Chaos and the Greek Pantheon. Total: 332 elements and 332 canonical recipes across three epochs.
+- The Windows installer now runs the classic setup wizard: the installation directory can be chosen (previously it installed to %LOCALAPPDATA% without asking).
+
+### Fixed
+- Android: the zones around the game (status bar, camera cutout, navigation-bar margins in edge-to-edge mode) are painted in the app's background color instead of the system gray — no more gray bars in landscape.
+- Landscape layout rebuilt: the altar keeps the whole left column and is sized by the available height; the action buttons, status line and the recent-discoveries log stack to its right; the header and controls shrink on short landscape screens. Fixes the squeezed altar and the clipped log row on rotated phones.
+
 ## [1.2.0] — 2026-12-19
 
 ### Added

@@ -152,12 +152,6 @@ body {
   }
 }
 
-/* low landscape phones: keep the altar inside the viewport height */
-@media (orientation: landscape) and (max-height: 560px) {
-  .layout { gap: 10px; padding: 10px; }
-  .altar { width: min(38vw, 300px, 40dvh); }
-}
-
 /* ---------- library ---------- */
 
 .library {
@@ -579,4 +573,59 @@ body {
   .slot { width: 56px; height: 56px; }
   .slot-icon { font-size: 20px; }
   .craft-btn { width: 78px; height: 78px; font-size: 28px; }
+}
+
+/* ---------- landscape (desktops and rotated phones) ----------
+   Kept at the END of the file: it must override the base .stage/.altar/
+   .altar-wrap rules above, not the other way around. The stage becomes a
+   grid — the altar keeps the whole left column (sized by the available
+   height), actions/status/log stack up to its right, the library stays on
+   the far right. Nothing gets squeezed or clipped on short screens. */
+
+@media (orientation: landscape) {
+  .stage {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-areas:
+      "altar actions"
+      "altar status"
+      "altar log";
+    column-gap: 22px;
+    row-gap: 8px;
+    align-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+  /* the wrap is a plain container here: its children join the stage grid */
+  .altar-wrap { display: contents; }
+  .altar {
+    grid-area: altar;
+    /* fills the available height, capped for tall desktop windows */
+    width: min(320px, 64dvh);
+  }
+  .altar-actions { grid-area: actions; justify-content: center; }
+  .status { grid-area: status; }
+  .log { grid-area: log; max-height: none; }
+}
+
+/* short landscape phones: compact the header and controls so the game
+   area keeps as much height as possible */
+@media (orientation: landscape) and (max-height: 560px) {
+  .layout {
+    gap: 10px;
+    padding: 10px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  .header { padding: 6px 12px; gap: 10px; }
+  .brand img { width: 26px; height: 26px; }
+  .brand h1 { font-size: 16px; letter-spacing: 1px; }
+  .tagline { display: none; }
+  .chip { padding: 4px 9px; font-size: 11px; }
+  .icon-btn { width: 32px; height: 32px; font-size: 15px; }
+  .btn { padding: 7px 14px; font-size: 13px; }
+  .slot { width: 54px; height: 54px; }
+  .slot-icon { font-size: 20px; }
+  .slot-name { display: none; }
+  .craft-btn { width: 74px; height: 74px; font-size: 26px; }
 }
