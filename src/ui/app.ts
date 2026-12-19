@@ -1,0 +1,757 @@
+import { SynthesisEngine } from '../core/engine';
+import { categoryName, t } from '../core/i18n';
+import { aiInvent } from '../core/ai';
+import { sfx } from '../core/audio';
+import {
+  EPOCH_CLOSE_BONUS,
+  HINT_COST,
+  ProgressionManager,
+} from '../core/progression';
+import { exportSave, importSave, persistSave } from '../core/storage';
+import type { ElementDef, ElementSource, EpochInfo, Lang } from '../core/types';
+import { colorForCategory, Fx } from './fx';
+
+const RARITY_BADGE = { common: 'rarity_common', rare: 'rarity_rare', epic: 'rarity_epic' } as const;
+
+export class App {
+  private fx: Fx;
+  private epochs: EpochInfo[];
+  private slots: (string | null)[];
+  private log: string[] = [];
+  private filter: string = 'all';
+  private search = '';
+  private refs: Record<string, HTMLElement> = {};
+
+  constructor(private engine: SynthesisEngine, private prog: ProgressionManager) {
+    this.fx = new Fx(document.getElementById('fx') as HTMLCanvasElement);
+    this.epochs = engine.buildEpochs();
+    this.slots = new Array(this.prog.altarSlots()).fill(null);
+  }
+
+  private get lang(): Lang {
+    return this.prog.state.lang;
+  }
+
+  init(): void {
+    sfx.enabled = this.prog.state.sound;
+    document.documentElement.lang = this.lang;
+    (document.getElementById('app') as HTMLElement).innerHTML = `
+      <header class="header">
+        <div class="brand">
+          <img src="./icons/favicon.png" alt="" onerror="this.style.display='none'">
+          <div>
+            <h1>OmniAlch</h1>
+            <span class="tagline"></span>
+          </div>
+        </div>
+        <div class="hud">
+          <span class="chip chip-points" title=""></span>
+          <span class="chip chip-epoch"></span>
+        </div>
+        <nav class="actions">
+          <button class="icon-btn" data-act="encyclopedia" title=""></button>
+          <button class="icon-btn" data-act="upgrades" title=""></button>
+          <button class="icon-btn" data-act="settings" title=""></button>
+        </nav>
+      </header>
+      <main class="layout">
+        <section class="stage">
+          <div class="altar-wrap">
+            <div class="altar" id="altar"></div>
+            <div class="altar-actions">
+              <button class="btn btn-ghost" id="btn-clear"></button>
+              <button class="btn btn-gold hidden" id="btn-hint"></button>
+            </div>
+            <div class="status" id="status"></div>
+          </div>
+          <div class="log" id="log"></div>
+        </section>
+        <aside class="library">
+          <div class="lib-head">
+            <input type="search" id="search" autocomplete="off">
+            <div class="chips" id="chips"></div>
+          </div>
+          <div class="lib-grid" id="lib-grid"></div>
+        </aside>
+      </main>
+      <div class="modal-root" id="modal-root"></div>
+      <div class="toasts" id="toasts"></div>
+    `;
+
+    this.refs = {
+      altar: document.getElementById('altar')!,
+      status: document.getElementById('status')!,
+      log: document.getElementById('log')!,
+      search: document.getElementById('search') as HTMLInputElement,
+      chips: document.getElementById('chips')!,
+      libGrid: document.getElementById('lib-grid')!,
+      modalRoot: document.getElementById('modal-root')!,
+      toasts: document.getElementById('toasts')!,
+      btnClear: document.getElementById('btn-clear')!,
+      btnHint: document.getElementById('btn-hint')!,
+    };
+
+    // header actions
+    document.querySelectorAll('.icon-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        const act = (b as HTMLElement).dataset.act;
+        if (act === 'encyclopedia') this.openEncyclopedia();
+        if (act === 'upgrades') this.openUpgrades();
+        if (act === 'settings') this.openSettings();
+      });
+    });
+
+    this.refs.search.addEventListener('input', () => {
+      this.search = (this.refs.search as HTMLInputElement).value;
+      this.renderLibrary();
+    });
+    this.refs.btnClear.addEventListener('click', () => {
+      this.slots = this.slots.map(() => null);
+      sfx.remove();
+      this.renderAltar();
+    });
+    this.refs.btnHint.addEventListener('click', () => this.useHint());
+
+    this.renderAll();
+  }
+
+  // ---------- rendering ----------
+
+  renderAll(): void {
+    this.renderHeader();
+    this.renderAltar();
+    this.renderChips();
+    this.renderLibrary();
+    this.renderLog();
+    (this.refs.search as HTMLInputElement).placeholder = t(this.lang, 'search_placeholder');
+    this.refs.btnClear.textContent = t(this.lang, 'clear');
+    this.updateHintButton();
+  }
+
+  renderHeader(): void {
+    const s = this.prog.state;
+    const pointsEl = document.querySelector('.chip-points') as HTMLElement;
+    pointsEl.textContent = `✦ ${s.points} ${t(this.lang, 'points')}`;
+    pointsEl.title = t(this.lang, 'points');
+
+    // current epoch: the first not-closed one
+    const progress = this.prog.epochProgress(this.epochs);
+    const cur = progress.find((p) => !p.closed) ?? progress[0];
+    const epochEl = document.querySelector('.chip-epoch') as HTMLElement;
+    if (cur) {
+      const name = this.lang === 'ru' ? cur.epoch.ru : cur.epoch.en;
+      epochEl.textContent = `${cur.closed ? '✔' : '🌿'} ${name} · ${Math.round(cur.ratio * 100)}%`;
+    }
+    document.querySelector('.tagline')!.textContent = t(this.lang, 'tagline');
+
+    const acts: Record<string, string> = {
+      encyclopedia: '📖',
+      upgrades: '⚗️',
+      settings: '⚙️',
+    };
+    const titles: Record<string, string> = {
+      encyclopedia: t(this.lang, 'encyclopedia'),
+      upgrades: t(this.lang, 'upgrades'),
+      settings: t(this.lang, 'settings'),
+    };
+    document.querySelectorAll('.icon-btn').forEach((b) => {
+      const el = b as HTMLElement;
+      el.textContent = acts[el.dataset.act ?? ''] ?? '?';
+      el.title = titles[el.dataset.act ?? ''] ?? '';
+      el.setAttribute('aria-label', titles[el.dataset.act ?? ''] ?? '');
+    });
+  }
+
+  discoveredElements(): ElementDef[] {
+    const s = this.prog.state;
+    return [...s.discovered]
+      .map((id) => this.engine.get(id))
+      .filter((el): el is ElementDef => Boolean(el))
+      .sort((a, b) => {
+        const pa = a.personal ? 1 : 0;
+        const pb = b.personal ? 1 : 0;
+        if (pa !== pb) return pa - pb;
+        return (this.lang === 'ru' ? a.ru : a.en).localeCompare(this.lang === 'ru' ? b.ru : b.en);
+      });
+  }
+
+  renderChips(): void {
+    const cats = new Set<string>();
+    for (const el of this.discoveredElements()) cats.add(el.category);
+    const chips: { key: string; label: string }[] = [
+      { key: 'all', label: t(this.lang, 'filter_all') },
+      ...[...cats].sort().map((c) => ({ key: c, label: categoryName(this.lang, c) })),
+    ];
+    this.refs.chips.innerHTML = '';
+    for (const c of chips) {
+      const b = document.createElement('button');
+      b.className = 'chip chip-filter' + (this.filter === c.key ? ' active' : '');
+      b.textContent = c.label;
+      b.addEventListener('click', () => {
+        this.filter = c.key;
+        this.renderChips();
+        this.renderLibrary();
+      });
+      this.refs.chips.appendChild(b);
+    }
+  }
+
+  renderLibrary(): void {
+    const grid = this.refs.libGrid;
+    grid.innerHTML = '';
+    const q = this.search.trim().toLowerCase();
+    for (const el of this.discoveredElements()) {
+      if (this.filter !== 'all' && el.category !== this.filter) continue;
+      const name = this.lang === 'ru' ? el.ru : el.en;
+      if (q && !name.toLowerCase().includes(q) && !el.id.includes(q)) continue;
+      const card = document.createElement('button');
+      card.className = 'card' + (el.personal ? ' personal' : '');
+      card.innerHTML = `<span class="card-icon">${el.icon}</span><span class="card-name"></span>${el.personal ? '<span class="card-mark" title=""></span>' : ''}`;
+      (card.querySelector('.card-name') as HTMLElement).textContent = name;
+      if (el.personal) {
+        (card.querySelector('.card-mark') as HTMLElement).textContent = el.source === 'ai' ? '🤖' : '✨';
+        (card.querySelector('.card-mark') as HTMLElement).title = t(this.lang, 'personal_log');
+      }
+      card.addEventListener('pointerdown', (ev) => this.dragStart(ev, el.id, card));
+      card.addEventListener('click', () => this.addToFirstSlot(el.id));
+      grid.appendChild(card);
+    }
+    if (!grid.children.length) {
+      const empty = document.createElement('div');
+      empty.className = 'lib-empty';
+      empty.textContent = '—';
+      grid.appendChild(empty);
+    }
+  }
+
+  renderAltar(): void {
+    const altar = this.refs.altar;
+    altar.innerHTML = '';
+    const n = this.slots.length;
+    for (let i = 0; i < n; i++) {
+      const id = this.slots[i];
+      const slot = document.createElement('button');
+      slot.className = 'slot' + (id ? ' filled' : '');
+      slot.dataset.idx = String(i);
+      const angle = (i / n) * Math.PI * 2 - Math.PI / 2;
+      const r = 40;
+      slot.style.left = `${50 + Math.cos(angle) * r}%`;
+      slot.style.top = `${50 + Math.sin(angle) * r}%`;
+      if (id) {
+        const el = this.engine.get(id);
+        if (el) {
+          slot.innerHTML = `<span class="slot-icon">${el.icon}</span><span class="slot-name"></span>`;
+          (slot.querySelector('.slot-name') as HTMLElement).textContent =
+            this.lang === 'ru' ? el.ru : el.en;
+          slot.classList.add('cat-' + el.category);
+        }
+      } else {
+        slot.textContent = '+';
+        slot.classList.add('empty');
+      }
+      slot.addEventListener('click', () => {
+        if (this.slots[i]) {
+          this.slots[i] = null;
+          sfx.remove();
+          this.renderAltar();
+        }
+      });
+      altar.appendChild(slot);
+    }
+    const craft = document.createElement('button');
+    craft.className = 'craft-btn';
+    craft.id = 'craft-btn';
+    craft.textContent = '✦';
+    craft.title = t(this.lang, 'craft');
+    craft.setAttribute('aria-label', t(this.lang, 'craft'));
+    craft.addEventListener('click', () => void this.craft());
+    altar.appendChild(craft);
+    this.refs.btnHint.classList.toggle('hidden', !this.prog.state.upgrades.oracle);
+  }
+
+  renderLog(): void {
+    const wrap = this.refs.log;
+    wrap.innerHTML = '';
+    if (!this.log.length) return;
+    for (const id of [...this.log].reverse().slice(0, 8)) {
+      const el = this.engine.get(id);
+      if (!el) continue;
+      const chip = document.createElement('span');
+      chip.className = 'log-chip';
+      chip.textContent = `${el.icon} ${this.lang === 'ru' ? el.ru : el.en}`;
+      wrap.appendChild(chip);
+    }
+  }
+
+  private updateHintButton(): void {
+    this.refs.btnHint.textContent = `🔮 ${t(this.lang, 'hint_button')} · ${HINT_COST}✦`;
+  }
+
+  // ---------- synthesis ----------
+
+  addToFirstSlot(id: string): void {
+    const idx = this.slots.findIndex((s) => s === null);
+    if (idx === -1) {
+      this.toast(t(this.lang, 'altar_full'));
+      sfx.error();
+      return;
+    }
+    this.slots[idx] = id;
+    sfx.place();
+    this.renderAltar();
+  }
+
+  private setStatus(msg: string): void {
+    this.refs.status.textContent = msg;
+  }
+
+  async craft(): Promise<void> {
+    const filled = this.slots.filter((s): s is string => s !== null);
+    if (filled.length < 2) {
+      this.setStatus(t(this.lang, 'altar_empty'));
+      sfx.error();
+      return;
+    }
+
+    const s = this.prog.state;
+    let result = this.engine.canonicalLookup(filled)
+      ? { element: this.engine.canonicalLookup(filled)!, source: 'canonical' as ElementSource }
+      : null;
+    let source: ElementSource;
+
+    if (result) {
+      source = 'canonical';
+    } else if (s.ai.enabled && s.ai.apiKey) {
+      const invented = await aiInvent(filled, this.engine.resolve(filled), s.ai, this.lang);
+      if (invented) {
+        const existing = this.engine.get(invented.id);
+        if (existing) {
+          result = { element: existing, source: existing.source ?? 'ai' };
+        } else {
+          this.engine.registerPersonal([invented]);
+          s.personal.push(invented);
+          result = { element: invented, source: 'ai' };
+        }
+        source = 'ai';
+      } else {
+        const offline = this.engine.combineOffline(filled, s.upgrades.catalyst);
+        result = offline;
+        source = offline.source;
+      }
+    } else {
+      const offline = this.engine.combineOffline(filled, s.upgrades.catalyst);
+      result = offline;
+      source = offline.source;
+    }
+
+    const el = result.element;
+    s.stats.crafts += 1;
+    const isNew = !s.discovered.includes(el.id);
+    let gained = 0;
+    if (isNew) {
+      s.discovered.push(el.id);
+      s.stats.discoveries += 1;
+      gained = this.prog.discoverPoints(el.rarity, source);
+      this.prog.addPoints(gained);
+      this.log.push(el.id);
+      if (!s.personal.some((p) => p.id === el.id) && el.personal) s.personal.push(el);
+    }
+
+    persistSave(s);
+    this.slots = this.slots.map(() => null);
+    this.renderAll();
+    this.showResult(el, source, isNew, gained);
+
+    // epoch closing check
+    const closed = this.prog.checkEpochClose(this.epochs);
+    if (closed.length) {
+      persistSave(s);
+      for (const ep of closed) {
+        this.toast(`✔ ${this.lang === 'ru' ? ep.ru : ep.en}: ${t(this.lang, 'epoch_done', { n: EPOCH_CLOSE_BONUS })}`);
+      }
+      this.renderHeader();
+    }
+  }
+
+  private altarCenter(): { x: number; y: number } {
+    const rect = this.refs.altar.getBoundingClientRect();
+    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  }
+
+  private showResult(el: ElementDef, source: ElementSource, isNew: boolean, gained: number): void {
+    const { x, y } = this.altarCenter();
+    const color = colorForCategory(el.category);
+    if (isNew) {
+      sfx.discover(el.rarity ?? 'common');
+      this.fx.burst(x, y, { color, count: 42, power: 7, emojis: [el.icon] });
+      this.openDiscovery(el, source, gained);
+    } else {
+      sfx.success(el.rarity ?? 'common');
+      this.fx.burst(x, y, { color, count: 20, power: 5, emojis: [el.icon] });
+      this.setStatus(`${el.icon} ${this.lang === 'ru' ? el.ru : el.en} · ${t(this.lang, 'toast_known')}`);
+    }
+    if (gained > 0) this.renderHeader();
+  }
+
+  private useHint(): void {
+    if (!this.prog.spendHint()) {
+      this.toast(t(this.lang, 'not_enough'));
+      sfx.error();
+      return;
+    }
+    const hint = this.prog.findHint(this.engine);
+    if (!hint) {
+      this.prog.state.points += HINT_COST;
+      this.prog.state.stats.hintsUsed -= 1;
+      this.toast(t(this.lang, 'no_hints'));
+      this.renderHeader();
+      persistSave(this.prog.state);
+      return;
+    }
+    sfx.hint();
+    persistSave(this.prog.state);
+    this.renderHeader();
+    const names = hint.map((id) => this.engine.name(id, this.lang)).join(' + ');
+    this.toast(`🔮 ${names}`);
+  }
+
+  // ---------- drag & drop ----------
+
+  private dragStart(ev: PointerEvent, id: string, card: HTMLElement): void {
+    ev.preventDefault();
+    const startX = ev.clientX;
+    const startY = ev.clientY;
+    let dragging = false;
+    let ghost: HTMLElement | null = null;
+    const move = (e: PointerEvent) => {
+      if (!dragging && Math.hypot(e.clientX - startX, e.clientY - startY) < 10) return;
+      if (!dragging) {
+        dragging = true;
+        ghost = card.cloneNode(true) as HTMLElement;
+        ghost.className = 'card ghost';
+        document.body.appendChild(ghost);
+      }
+      (ghost as HTMLElement).style.left = e.clientX + 'px';
+      (ghost as HTMLElement).style.top = e.clientY + 'px';
+      const slot = document.elementFromPoint(e.clientX, e.clientY)?.closest('.slot') as HTMLElement | null;
+      document.querySelectorAll('.slot.hover').forEach((s) => s.classList.remove('hover'));
+      if (slot) slot.classList.add('hover');
+    };
+    const up = (e: PointerEvent) => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      ghost?.remove();
+      document.querySelectorAll('.slot.hover').forEach((s) => s.classList.remove('hover'));
+      if (dragging) {
+        const slot = document.elementFromPoint(e.clientX, e.clientY)?.closest('.slot') as HTMLElement | null;
+        if (slot) {
+          const idx = Number(slot.dataset.idx);
+          if (!Number.isNaN(idx)) {
+            this.slots[idx] = id;
+            sfx.place();
+            this.renderAltar();
+          }
+        }
+      }
+      // click (no drag) is handled by the card's click listener
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  }
+
+  // ---------- toasts ----------
+
+  toast(msg: string): void {
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    this.refs.toasts.appendChild(el);
+    setTimeout(() => el.classList.add('show'), 10);
+    setTimeout(() => {
+      el.classList.remove('show');
+      setTimeout(() => el.remove(), 400);
+    }, 3400);
+  }
+
+  // ---------- modals ----------
+
+  private modal(title: string): { overlay: HTMLElement; body: HTMLElement } {
+    const overlay = document.createElement('div');
+    overlay.className = 'overlay';
+    const card = document.createElement('div');
+    card.className = 'modal';
+    const close = document.createElement('button');
+    close.className = 'modal-close';
+    close.textContent = '✕';
+    close.title = t(this.lang, 'close');
+    close.addEventListener('click', () => overlay.remove());
+    overlay.addEventListener('click', (ev) => {
+      if (ev.target === overlay) overlay.remove();
+    });
+    const h = document.createElement('h2');
+    h.textContent = title;
+    const body = document.createElement('div');
+    body.className = 'modal-body';
+    card.append(close, h, body);
+    overlay.appendChild(card);
+    this.refs.modalRoot.appendChild(overlay);
+    return { overlay, body };
+  }
+
+  private openDiscovery(el: ElementDef, source: ElementSource, gained: number): void {
+    const { overlay, body } = this.modal(t(this.lang, 'discovery_title'));
+    overlay.classList.add('discovery');
+    const name = this.lang === 'ru' ? el.ru : el.en;
+    const desc = this.lang === 'ru' ? el.descRu : el.descEn;
+    body.innerHTML = `
+      <div class="disc-icon">${el.icon}</div>
+      <div class="disc-name"></div>
+      <div class="disc-badges">
+        <span class="badge badge-cat"></span>
+        <span class="badge badge-rarity rarity-${el.rarity ?? 'common'}"></span>
+        <span class="badge badge-src"></span>
+      </div>
+      ${desc ? `<p class="disc-desc"></p>` : ''}
+      <div class="disc-points">+${gained} ✦</div>
+    `;
+    (body.querySelector('.disc-name') as HTMLElement).textContent = name;
+    (body.querySelector('.badge-cat') as HTMLElement).textContent = categoryName(this.lang, el.category);
+    (body.querySelector('.badge-rarity') as HTMLElement).textContent = t(this.lang, RARITY_BADGE[el.rarity ?? 'common']);
+    (body.querySelector('.badge-src') as HTMLElement).textContent = t(this.lang, 'source_' + source);
+    if (desc) (body.querySelector('.disc-desc') as HTMLElement).textContent = desc;
+    const btn = document.createElement('button');
+    btn.className = 'btn btn-primary';
+    btn.textContent = t(this.lang, 'continue_btn');
+    btn.addEventListener('click', () => overlay.remove());
+    body.appendChild(btn);
+  }
+
+  private openUpgrades(): void {
+    const { overlay, body } = this.modal(t(this.lang, 'upgrades'));
+    const s = this.prog.state;
+    const list = document.createElement('div');
+    list.className = 'upgrade-list';
+    for (const u of this.prog.upgradesView()) {
+      const row = document.createElement('div');
+      row.className = 'upgrade-row';
+      const info = document.createElement('div');
+      info.className = 'upgrade-info';
+      const slotsNow = this.prog.altarSlots();
+      const descParams: Record<string, string | number> =
+        u.id === 'altar' ? { n: slotsNow } : u.id === 'oracle' ? { n: HINT_COST } : {};
+      info.innerHTML = `<strong></strong><span></span>`;
+      (info.querySelector('strong') as HTMLElement).textContent = t(this.lang, u.key);
+      (info.querySelector('span') as HTMLElement).textContent = t(this.lang, u.key + '_desc', descParams);
+      const btn = document.createElement('button');
+      btn.className = 'btn btn-primary';
+      if (u.owned) {
+        btn.textContent = u.id === 'altar' ? t(this.lang, 'maxed') : t(this.lang, 'owned');
+        btn.disabled = true;
+        btn.classList.add('owned');
+      } else {
+        btn.textContent = `${t(this.lang, 'buy')} · ${u.cost}✦`;
+        btn.addEventListener('click', () => {
+          if (this.prog.buy(u.id)) {
+            sfx.upgrade();
+            persistSave(s);
+            this.slots = new Array(this.prog.altarSlots()).fill(null).map((_, i) => this.slots[i] ?? null);
+            this.renderAll();
+            overlay.remove();
+            this.toast(`⚗️ ${t(this.lang, u.key)}`);
+          } else {
+            this.toast(t(this.lang, 'not_enough'));
+            sfx.error();
+          }
+        });
+      }
+      row.append(info, btn);
+      list.appendChild(row);
+    }
+    body.appendChild(list);
+
+    // epoch progress
+    const h = document.createElement('h3');
+    h.textContent = t(this.lang, 'epoch_progress');
+    body.appendChild(h);
+    for (const p of this.prog.epochProgress(this.epochs)) {
+      const row = document.createElement('div');
+      row.className = 'epoch-row';
+      const label = document.createElement('div');
+      label.className = 'epoch-label';
+      label.textContent = `${p.closed ? '✔ ' : ''}${this.lang === 'ru' ? p.epoch.ru : p.epoch.en} · ${p.found}/${p.total}`;
+      const bar = document.createElement('div');
+      bar.className = 'bar' + (p.closed ? ' closed' : '');
+      const fill = document.createElement('div');
+      fill.style.width = `${Math.round(p.ratio * 100)}%`;
+      bar.appendChild(fill);
+      row.append(label, bar);
+      body.appendChild(row);
+    }
+  }
+
+  private openEncyclopedia(): void {
+    const { overlay, body } = this.modal(t(this.lang, 'encyclopedia'));
+    const tabs = document.createElement('div');
+    tabs.className = 'tabs';
+    const grid = document.createElement('div');
+    grid.className = 'enc-grid';
+
+    const canonical = [...this.engine.allElements().values()].filter((e) => !e.personal);
+    const render = (mode: 'canonical' | 'personal') => {
+      tabs.querySelectorAll('button').forEach((b) => b.classList.toggle('active', (b as HTMLElement).dataset.mode === mode));
+      grid.innerHTML = '';
+      if (mode === 'canonical') {
+        const known = new Set(this.prog.state.discovered);
+        for (const el of canonical.sort((a, b) => Number(known.has(b.id)) - Number(known.has(a.id)))) {
+          const cell = document.createElement('div');
+          cell.className = 'enc-cell' + (known.has(el.id) ? '' : ' locked');
+          if (known.has(el.id)) {
+            cell.innerHTML = `<span class="enc-icon">${el.icon}</span><span class="enc-name"></span>`;
+            (cell.querySelector('.enc-name') as HTMLElement).textContent = this.lang === 'ru' ? el.ru : el.en;
+          } else {
+            cell.innerHTML = `<span class="enc-icon">❓</span><span class="enc-name">${t(this.lang, 'enc_locked')}</span>`;
+          }
+          grid.appendChild(cell);
+        }
+      } else {
+        const personal = this.engine.personalList();
+        if (!personal.length) {
+          const empty = document.createElement('div');
+          empty.className = 'enc-empty';
+          empty.textContent = t(this.lang, 'enc_empty');
+          grid.appendChild(empty);
+        }
+        for (const el of personal) {
+          const cell = document.createElement('div');
+          cell.className = 'enc-cell personal';
+          cell.innerHTML = `<span class="enc-icon">${el.icon}</span><span class="enc-name"></span><span class="enc-mark">${el.source === 'ai' ? '🤖' : '✨'}</span>`;
+          (cell.querySelector('.enc-name') as HTMLElement).textContent = this.lang === 'ru' ? el.ru : el.en;
+          grid.appendChild(cell);
+        }
+      }
+    };
+    for (const [mode, label] of [['canonical', t(this.lang, 'enc_canonical')], ['personal', t(this.lang, 'enc_personal')]] as const) {
+      const b = document.createElement('button');
+      b.className = 'chip chip-filter';
+      b.dataset.mode = mode;
+      b.textContent = label;
+      b.addEventListener('click', () => render(mode));
+      tabs.appendChild(b);
+    }
+    body.append(tabs, grid);
+    render('canonical');
+    void overlay;
+  }
+
+  private openSettings(): void {
+    const { overlay, body } = this.modal(t(this.lang, 'settings'));
+    const s = this.prog.state;
+    body.innerHTML = `
+      <label class="field"><span></span>
+        <select id="set-lang"><option value="en">English</option><option value="ru">Русский</option></select>
+      </label>
+      <label class="field row"><span></span><input type="checkbox" id="set-sound"></label>
+      <div class="field row">
+        <button class="btn btn-ghost" id="btn-export"></button>
+        <label class="btn btn-ghost file-btn"><span></span><input type="file" id="file-import" accept="application/json" hidden></label>
+      </div>
+      <h3></h3>
+      <label class="field row"><span></span><input type="checkbox" id="set-ai"></label>
+      <label class="field"><span></span><input type="text" id="set-ai-url" spellcheck="false"></label>
+      <label class="field"><span></span><input type="password" id="set-ai-key" autocomplete="off"></label>
+      <label class="field"><span></span><input type="text" id="set-ai-model" spellcheck="false"></label>
+      <p class="hint-text"></p>
+      <h3></h3>
+      <div class="stats" id="set-stats"></div>
+      <button class="btn btn-danger" id="btn-reset"></button>
+    `;
+    const q = <T extends HTMLElement>(sel: string) => body.querySelector(sel) as T;
+
+    q('.field span').textContent = t(this.lang, 'language');
+    const rows = body.querySelectorAll<HTMLElement>('.field.row span');
+    rows[0].textContent = t(this.lang, 'sound');
+    q<HTMLSelectElement>('#set-lang').value = s.lang;
+    q<HTMLSelectElement>('#set-lang').addEventListener('change', (ev) => {
+      s.lang = (ev.target as HTMLSelectElement).value as Lang;
+      persistSave(s);
+      document.documentElement.lang = s.lang;
+      this.filter = 'all';
+      this.renderAll();
+      overlay.remove();
+      this.openSettings();
+    });
+    q<HTMLInputElement>('#set-sound').checked = s.sound;
+    q<HTMLInputElement>('#set-sound').addEventListener('change', (ev) => {
+      s.sound = (ev.target as HTMLInputElement).checked;
+      sfx.enabled = s.sound;
+      persistSave(s);
+    });
+
+    const exportBtn = q<HTMLButtonElement>('#btn-export');
+    exportBtn.textContent = t(this.lang, 'export_save');
+    exportBtn.addEventListener('click', () => exportSave(s));
+    const importLabel = q<HTMLLabelElement>('.file-btn span');
+    importLabel.textContent = t(this.lang, 'import_save');
+    q<HTMLInputElement>('#file-import').addEventListener('change', async (ev) => {
+      const file = (ev.target as HTMLInputElement).files?.[0];
+      if (!file) return;
+      try {
+        const imported = await importSave(file);
+        Object.assign(this.prog.state, imported);
+        this.engine.registerPersonal(imported.personal);
+        sfx.enabled = this.prog.state.sound;
+        this.slots = new Array(this.prog.altarSlots()).fill(null);
+        persistSave(this.prog.state);
+        this.renderAll();
+        overlay.remove();
+        this.toast('💾 ✔');
+      } catch {
+        this.toast(t(this.lang, 'import_error'));
+        sfx.error();
+      }
+    });
+
+    const h1 = body.querySelectorAll<HTMLElement>('h3')[0];
+    h1.textContent = t(this.lang, 'ai_section');
+    const aiRows = body.querySelectorAll<HTMLElement>('.field:not(.row) span');
+    aiRows[0].textContent = t(this.lang, 'ai_url');
+    aiRows[1].textContent = t(this.lang, 'ai_key');
+    aiRows[2].textContent = t(this.lang, 'ai_model');
+    q<HTMLInputElement>('#set-ai').checked = s.ai.enabled;
+    q<HTMLInputElement>('#set-ai').addEventListener('change', (ev) => {
+      s.ai.enabled = (ev.target as HTMLInputElement).checked;
+      persistSave(s);
+    });
+    q<HTMLInputElement>('#set-ai-url').value = s.ai.apiUrl;
+    q<HTMLInputElement>('#set-ai-url').addEventListener('change', (ev) => {
+      s.ai.apiUrl = (ev.target as HTMLInputElement).value.trim() || s.ai.apiUrl;
+      persistSave(s);
+    });
+    q<HTMLInputElement>('#set-ai-key').value = s.ai.apiKey;
+    q<HTMLInputElement>('#set-ai-key').addEventListener('change', (ev) => {
+      s.ai.apiKey = (ev.target as HTMLInputElement).value.trim();
+      persistSave(s);
+    });
+    q<HTMLInputElement>('#set-ai-model').value = s.ai.model;
+    q<HTMLInputElement>('#set-ai-model').addEventListener('change', (ev) => {
+      s.ai.model = (ev.target as HTMLInputElement).value.trim() || s.ai.model;
+      persistSave(s);
+    });
+    q('.hint-text').textContent = t(this.lang, 'ai_note');
+
+    const h2 = body.querySelectorAll<HTMLElement>('h3')[1];
+    h2.textContent = t(this.lang, 'stats_title');
+    q('#set-stats').innerHTML = `
+      <div>⚗️ ${t(this.lang, 'stats_crafts')}: <b>${s.stats.crafts}</b></div>
+      <div>📖 ${t(this.lang, 'stats_discoveries')}: <b>${s.stats.discoveries}</b></div>
+      <div>✨ ${t(this.lang, 'stats_personal')}: <b>${s.personal.length}</b></div>
+    `;
+    const resetBtn = q<HTMLButtonElement>('#btn-reset');
+    resetBtn.textContent = t(this.lang, 'reset');
+    resetBtn.addEventListener('click', () => {
+      if (!confirm(t(this.lang, 'reset_confirm'))) return;
+      localStorage.removeItem('omnialch_save_v1');
+      location.reload();
+    });
+  }
+}
