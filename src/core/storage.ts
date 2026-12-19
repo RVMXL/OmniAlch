@@ -9,6 +9,7 @@ export function defaultSave(lang: Lang = 'en'): SaveData {
     v: SAVE_VERSION,
     lang,
     sound: true,
+    showPersonal: true,
     points: 0,
     upgrades: { altar: 0, oracle: false, catalyst: false },
     discovered: [],
@@ -44,6 +45,7 @@ export function normalize(raw: unknown): SaveData {
   const r = raw as Partial<SaveData>;
   if (r.lang === 'ru' || r.lang === 'en') d.lang = r.lang;
   if (typeof r.sound === 'boolean') d.sound = r.sound;
+  if (typeof r.showPersonal === 'boolean') d.showPersonal = r.showPersonal;
   if (typeof r.points === 'number' && r.points >= 0) d.points = Math.floor(r.points);
   if (r.upgrades && typeof r.upgrades === 'object') {
     d.upgrades.altar = Math.max(0, Math.min(3, Math.floor((r.upgrades as SaveData['upgrades']).altar ?? 0)));

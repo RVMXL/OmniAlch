@@ -21,7 +21,7 @@
 - Start: **Air, Earth, Fire, Water** and a **2-slot** altar.
 - New discoveries earn **Aether** (progress currency).
 - Upgrades: **Altar Expansion** ×3 (unlocks the 3rd, 4th and 5th slots), **Oracle** (hints for undiscovered canonical recipes), **Catalyst** (rare/epic hybrids appear more often).
-- Epochs: discover ~80% of an epoch's elements to close it for a bonus. Two content packs at launch: **Epoch of Nature** (96 elements, 92 recipes) and **Epoch of Progress** (76 elements, 80 recipes) — 172 canonical elements and 172 recipes in total, including 3-, 4- and 5-slot combinations.
+- Epochs: discover ~80% of an epoch's elements to close it for a bonus. Two content packs at launch: **Epoch of Nature** (96 elements, 92 recipes) and **Epoch of Progress** (156 elements, 160 recipes) — 252 canonical elements and 252 recipes in total, including 3-, 4- and 5-slot combinations.
 - Encyclopedia: every canonical element has its place; your invented hybrids get their own section.
 - Save lives in `localStorage`, with one-click export/import to `.json`.
 - RU / EN localization, drag-and-drop + tap crafting, particle effects, Web Audio synthesized sounds (no audio assets).
@@ -34,10 +34,10 @@ Grab builds from the [Releases](https://github.com/RVMXL/OmniAlch/releases) page
 |---|---|
 | `OmniAlch-vX.Y.Z.apk` | Android — signed; updates install over the previous version without uninstalling |
 | `OmniAlch-web-vX.Y.Z.zip` | Any browser — static build, open `index.html` |
-| `OmniAlch-X.Y.Z-setup.exe` | Windows — installer (Electron) |
-| `OmniAlch-X.Y.Z-win-x64.zip` | Windows — portable (Electron) |
-| `OmniAlch-X.Y.Z-linux-x64.AppImage` | Linux — AppImage (Electron) |
-| `OmniAlch-X.Y.Z-linux-x64.zip` | Linux — portable (Electron) |
+| `OmniAlch-X.Y.Z-win-x64-setup.exe` | Windows — installer (win-x64, Electron) |
+| `OmniAlch-X.Y.Z-win-x64-portable.zip` | Windows — portable (win-x64, Electron) |
+| `OmniAlch-X.Y.Z-linux-x86_64.AppImage` | Linux — AppImage (Electron) |
+| `OmniAlch-X.Y.Z-linux-x64-portable.zip` | Linux — portable (Electron) |
 
 ## Adding content packs
 
@@ -93,7 +93,7 @@ src/ui/              app.ts (altar, library, modals), fx.ts (particles)
 electron/            desktop shell (Electron main process, app:// scheme)
 android/             Capacitor platform (icons included)
 .github/workflows/   CI and Release
-docs/                RECIPE_PROMPT.md — content pack generation template
+docs/                RECIPE_PROMPT.md (content pack template), RELEASE-*.md / RELEASE-*.ru.md (per-release notes)
 ```
 
 Changelog — [CHANGELOG.md](CHANGELOG.md).

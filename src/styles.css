@@ -122,8 +122,11 @@ body {
 
 .layout {
   display: grid;
-  grid-template-columns: 340px 1fr;
+  /* horizontal screens (desktop and landscape phones): the altar sits on
+     the left, the ingredient library on the right */
+  grid-template-columns: minmax(0, 1fr) 340px;
   grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "stage library";
   gap: 16px;
   padding: 16px;
   padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
@@ -134,7 +137,10 @@ body {
   min-height: 0;
 }
 
-@media (max-width: 900px) {
+.stage { grid-area: stage; }
+.library { grid-area: library; }
+
+@media (max-width: 900px) and (orientation: portrait) {
   .layout {
     grid-template-columns: 1fr;
     /* the altar (stage) keeps its natural height, the library takes
@@ -144,8 +150,12 @@ body {
     padding: 10px;
     padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
   }
-  .library { grid-area: library; }
-  .stage { grid-area: stage; }
+}
+
+/* low landscape phones: keep the altar inside the viewport height */
+@media (orientation: landscape) and (max-height: 560px) {
+  .layout { gap: 10px; padding: 10px; }
+  .altar { width: min(38vw, 300px, 40dvh); }
 }
 
 /* ---------- library ---------- */
@@ -162,6 +172,19 @@ body {
 }
 
 .lib-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
+
+.lib-search-row { display: flex; gap: 8px; align-items: center; }
+.lib-search-row #search { flex: 1; min-width: 0; }
+
+.chip-toggle {
+  flex-shrink: 0;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  opacity: 0.45;
+}
+.chip-toggle.active { background: rgba(255, 215, 110, 0.14); border-color: rgba(255, 215, 110, 0.4); opacity: 1; }
 
 #search {
   width: 100%;
@@ -203,10 +226,13 @@ body {
   cursor: grab;
   color: var(--text);
   transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s;
-  touch-action: none;
+  /* vertical swipes scroll the library natively; a drag is picked up by
+     long-press (see dragStart in app.ts) */
+  touch-action: pan-y;
 }
 .card:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: 0 4px 18px rgba(168, 137, 247, 0.25); }
 .card:active { cursor: grabbing; }
+.card.dragging { opacity: 0.45; }
 .card-icon { font-size: 24px; line-height: 1; filter: drop-shadow(0 0 6px rgba(168, 137, 247, 0.5)); }
 .card-name { font-size: 11px; text-align: center; line-height: 1.2; color: var(--text-dim); }
 .card.personal { border-color: rgba(255, 215, 110, 0.35); }
@@ -459,10 +485,23 @@ body {
 
 .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
 .enc-grid {
+  display: flex;
+  flex-direction: column;
+}
+.enc-group {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
   gap: 8px;
 }
+.enc-group-title {
+  margin: 14px 0 8px;
+  font-size: 13px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+}
+.enc-group-title:first-child { margin-top: 0; }
 .enc-cell {
   position: relative;
   display: flex;

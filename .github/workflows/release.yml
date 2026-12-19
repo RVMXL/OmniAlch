@@ -171,6 +171,21 @@ jobs:
       - name: Generate release notes from CHANGELOG EN/RU
         run: node scripts/makeReleaseBody.mjs "${{ github.ref_name }}" release_notes.md
 
+      - name: Commit translation docs if missing or changed
+        run: |
+          CHANGED=$(git status --porcelain -- docs/ | grep 'RELEASE-.*\.md' || true)
+          if [ -n "$CHANGED" ]; then
+            git add docs/RELEASE-*.md docs/RELEASE-*.ru.md
+            # author the docs commit as the person who pushed the tag
+            NAME=$(git log -1 --format='%an' "$GITHUB_SHA")
+            EMAIL=$(git log -1 --format='%ae' "$GITHUB_SHA")
+            git -c user.name="$NAME" -c user.email="$EMAIL" \
+              commit -m "docs: release notes ${GITHUB_REF_NAME} (auto)"
+            git push origin "HEAD:main" || echo "WARN: could not push docs commit to main"
+          else
+            echo "docs/RELEASE-* are up to date"
+          fi
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:

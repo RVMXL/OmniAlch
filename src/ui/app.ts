@@ -68,7 +68,10 @@ export class App {
         </section>
         <aside class="library">
           <div class="lib-head">
-            <input type="search" id="search" autocomplete="off">
+            <div class="lib-search-row">
+              <input type="search" id="search" autocomplete="off">
+              <button class="chip chip-toggle" id="toggle-personal" title=""></button>
+            </div>
             <div class="chips" id="chips"></div>
           </div>
           <div class="lib-grid" id="lib-grid"></div>
@@ -83,6 +86,7 @@ export class App {
       status: document.getElementById('status')!,
       log: document.getElementById('log')!,
       search: document.getElementById('search') as HTMLInputElement,
+      togglePersonal: document.getElementById('toggle-personal')!,
       chips: document.getElementById('chips')!,
       libGrid: document.getElementById('lib-grid')!,
       modalRoot: document.getElementById('modal-root')!,
@@ -105,6 +109,16 @@ export class App {
       this.search = (this.refs.search as HTMLInputElement).value;
       this.renderLibrary();
     });
+    this.refs.togglePersonal.addEventListener('click', () => {
+      const s = this.prog.state;
+      s.showPersonal = !s.showPersonal;
+      if (this.filter !== 'all' && !this.visibleElements().some((el) => el.category === this.filter)) {
+        this.filter = 'all';
+      }
+      persistSave(s);
+      this.renderChips();
+      this.renderLibrary();
+    });
     this.refs.btnClear.addEventListener('click', () => {
       this.slots = this.slots.map(() => null);
       sfx.remove();
@@ -123,6 +137,7 @@ export class App {
     this.renderChips();
     this.renderLibrary();
     this.renderLog();
+    this.renderPersonalToggle();
     (this.refs.search as HTMLInputElement).placeholder = t(this.lang, 'search_placeholder');
     this.refs.btnClear.textContent = t(this.lang, 'clear');
     this.updateHintButton();
@@ -175,9 +190,25 @@ export class App {
       });
   }
 
+  /** Discovered elements visible in the library (personal ones may be hidden). */
+  visibleElements(): ElementDef[] {
+    const show = this.prog.state.showPersonal;
+    return this.discoveredElements().filter((el) => show || !el.personal);
+  }
+
+  renderPersonalToggle(): void {
+    const s = this.prog.state;
+    const count = this.discoveredElements().filter((el) => el.personal).length;
+    const btn = this.refs.togglePersonal as HTMLElement;
+    btn.textContent = `✨ ${count}`;
+    btn.classList.toggle('active', s.showPersonal);
+    btn.title = t(this.lang, 'toggle_personal');
+    btn.setAttribute('aria-label', t(this.lang, 'toggle_personal'));
+  }
+
   renderChips(): void {
     const cats = new Set<string>();
-    for (const el of this.discoveredElements()) cats.add(el.category);
+    for (const el of this.visibleElements()) cats.add(el.category);
     const chips: { key: string; label: string }[] = [
       { key: 'all', label: t(this.lang, 'filter_all') },
       ...[...cats].sort().map((c) => ({ key: c, label: categoryName(this.lang, c) })),
@@ -200,7 +231,7 @@ export class App {
     const grid = this.refs.libGrid;
     grid.innerHTML = '';
     const q = this.search.trim().toLowerCase();
-    for (const el of this.discoveredElements()) {
+    for (const el of this.visibleElements()) {
       if (this.filter !== 'all' && el.category !== this.filter) continue;
       const name = this.lang === 'ru' ? el.ru : el.en;
       if (q && !name.toLowerCase().includes(q) && !el.id.includes(q)) continue;
@@ -418,19 +449,67 @@ export class App {
 
   // ---------- drag & drop ----------
 
+  /**
+   * Drag an element out of the library.
+   *
+   * Touch gestures must not fight with native scrolling of the library:
+   * a quick swipe is left to the browser (touch-action: pan-y), and only a
+   * long-press (~230 ms without movement) picks the card up. Mouse drags
+   * start as soon as the pointer moves a few pixels, as before.
+   */
   private dragStart(ev: PointerEvent, id: string, card: HTMLElement): void {
-    ev.preventDefault();
+    if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+    const isTouch = ev.pointerType === 'touch';
     const startX = ev.clientX;
     const startY = ev.clientY;
     let dragging = false;
     let ghost: HTMLElement | null = null;
+    let holdTimer = 0;
+
+    const startDrag = () => {
+      if (dragging) return;
+      dragging = true;
+      window.clearTimeout(holdTimer);
+      ghost = card.cloneNode(true) as HTMLElement;
+      ghost.className = 'card ghost';
+      document.body.appendChild(ghost);
+      card.classList.add('dragging');
+      document.body.classList.add('is-dragging');
+      try {
+        card.setPointerCapture(ev.pointerId);
+      } catch {
+        /* pointer already gone — the move/up handlers will clean up */
+      }
+    };
+
+    const cleanup = () => {
+      window.clearTimeout(holdTimer);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', cancel);
+      card.removeEventListener('touchmove', blockScroll);
+      card.classList.remove('dragging');
+      document.body.classList.remove('is-dragging');
+      ghost?.remove();
+      document.querySelectorAll('.slot.hover').forEach((s) => s.classList.remove('hover'));
+    };
+
+    // While a drag is active the finger must not scroll the library.
+    const blockScroll = (e: TouchEvent) => {
+      if (dragging) e.preventDefault();
+    };
+    card.addEventListener('touchmove', blockScroll, { passive: false });
+
     const move = (e: PointerEvent) => {
-      if (!dragging && Math.hypot(e.clientX - startX, e.clientY - startY) < 10) return;
       if (!dragging) {
-        dragging = true;
-        ghost = card.cloneNode(true) as HTMLElement;
-        ghost.className = 'card ghost';
-        document.body.appendChild(ghost);
+        const dist = Math.hypot(e.clientX - startX, e.clientY - startY);
+        if (isTouch) {
+          // any early movement = a scroll gesture, drop the drag intent
+          if (dist > 8) cleanup();
+          return;
+        }
+        if (dist < 6) return;
+        startDrag();
       }
       (ghost as HTMLElement).style.left = e.clientX + 'px';
       (ghost as HTMLElement).style.top = e.clientY + 'px';
@@ -438,26 +517,28 @@ export class App {
       document.querySelectorAll('.slot.hover').forEach((s) => s.classList.remove('hover'));
       if (slot) slot.classList.add('hover');
     };
+
+    const cancel = () => cleanup();
+
     const up = (e: PointerEvent) => {
-      window.removeEventListener('pointermove', move);
-      window.removeEventListener('pointerup', up);
-      ghost?.remove();
-      document.querySelectorAll('.slot.hover').forEach((s) => s.classList.remove('hover'));
-      if (dragging) {
-        const slot = document.elementFromPoint(e.clientX, e.clientY)?.closest('.slot') as HTMLElement | null;
-        if (slot) {
-          const idx = Number(slot.dataset.idx);
-          if (!Number.isNaN(idx)) {
-            this.slots[idx] = id;
-            sfx.place();
-            this.renderAltar();
-          }
+      const wasDragging = dragging;
+      cleanup();
+      if (!wasDragging) return; // tap — handled by the card's click listener
+      const slot = document.elementFromPoint(e.clientX, e.clientY)?.closest('.slot') as HTMLElement | null;
+      if (slot) {
+        const idx = Number(slot.dataset.idx);
+        if (!Number.isNaN(idx)) {
+          this.slots[idx] = id;
+          sfx.place();
+          this.renderAltar();
         }
       }
-      // click (no drag) is handled by the card's click listener
     };
+
+    if (isTouch) holdTimer = window.setTimeout(startDrag, 230);
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', cancel);
   }
 
   // ---------- toasts ----------
@@ -540,9 +621,11 @@ export class App {
       const slotsNow = this.prog.altarSlots();
       const descParams: Record<string, string | number> =
         u.id === 'altar' ? { n: slotsNow } : u.id === 'oracle' ? { n: HINT_COST } : {};
+      // upgrade keys are "<id>_name" in progression.ts, descriptions "<id>_desc"
+      const descKey = u.key.replace(/_name$/, '') + '_desc';
       info.innerHTML = `<strong></strong><span></span>`;
       (info.querySelector('strong') as HTMLElement).textContent = t(this.lang, u.key);
-      (info.querySelector('span') as HTMLElement).textContent = t(this.lang, u.key + '_desc', descParams);
+      (info.querySelector('span') as HTMLElement).textContent = t(this.lang, descKey, descParams);
       const btn = document.createElement('button');
       btn.className = 'btn btn-primary';
       if (u.owned) {
@@ -603,16 +686,39 @@ export class App {
       grid.innerHTML = '';
       if (mode === 'canonical') {
         const known = new Set(this.prog.state.discovered);
-        for (const el of canonical.sort((a, b) => Number(known.has(b.id)) - Number(known.has(a.id)))) {
-          const cell = document.createElement('div');
-          cell.className = 'enc-cell' + (known.has(el.id) ? '' : ' locked');
-          if (known.has(el.id)) {
-            cell.innerHTML = `<span class="enc-icon">${el.icon}</span><span class="enc-name"></span>`;
-            (cell.querySelector('.enc-name') as HTMLElement).textContent = this.lang === 'ru' ? el.ru : el.en;
-          } else {
-            cell.innerHTML = `<span class="enc-icon">❓</span><span class="enc-name">${t(this.lang, 'enc_locked')}</span>`;
+        // group canonical elements by category
+        const groups = new Map<string, ElementDef[]>();
+        for (const el of canonical) {
+          const list = groups.get(el.category) ?? [];
+          list.push(el);
+          groups.set(el.category, list);
+        }
+        const byName = (a: ElementDef, b: ElementDef) =>
+          (this.lang === 'ru' ? a.ru : a.en).localeCompare(this.lang === 'ru' ? b.ru : b.en);
+        const cats = [...groups.keys()].sort((a, b) =>
+          categoryName(this.lang, a).localeCompare(categoryName(this.lang, b)),
+        );
+        for (const cat of cats) {
+          const list = groups.get(cat)!;
+          const found = list.filter((el) => known.has(el.id)).length;
+          const title = document.createElement('h3');
+          title.className = 'enc-group-title';
+          title.textContent = `${categoryName(this.lang, cat)} · ${found}/${list.length}`;
+          grid.appendChild(title);
+          const group = document.createElement('div');
+          group.className = 'enc-group';
+          for (const el of [...list].sort((a, b) => Number(known.has(b.id)) - Number(known.has(a.id)) || byName(a, b))) {
+            const cell = document.createElement('div');
+            cell.className = 'enc-cell' + (known.has(el.id) ? '' : ' locked');
+            if (known.has(el.id)) {
+              cell.innerHTML = `<span class="enc-icon">${el.icon}</span><span class="enc-name"></span>`;
+              (cell.querySelector('.enc-name') as HTMLElement).textContent = this.lang === 'ru' ? el.ru : el.en;
+            } else {
+              cell.innerHTML = `<span class="enc-icon">❓</span><span class="enc-name">${t(this.lang, 'enc_locked')}</span>`;
+            }
+            group.appendChild(cell);
           }
-          grid.appendChild(cell);
+          grid.appendChild(group);
         }
       } else {
         const personal = this.engine.personalList();

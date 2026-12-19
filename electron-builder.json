@@ -18,21 +18,20 @@
       { "target": "zip", "arch": ["x64"] }
     ],
     "icon": "build/icon.ico",
-    "artifactName": "OmniAlch-${version}-win-${arch}.${ext}"
+    "artifactName": "OmniAlch-${version}-win-${arch}-portable.${ext}"
   },
   "nsis": {
     "oneClick": true,
     "perMachine": false,
     "deleteAppDataOnUninstall": false,
-    "artifactName": "OmniAlch-${version}-setup.${ext}"
+    "artifactName": "OmniAlch-${version}-win-${arch}-setup.${ext}"
   },
   "linux": {
     "target": [
-      { "target": "AppImage", "arch": ["x64"] },
-      { "target": "zip", "arch": ["x64"] }
+      { "target": "AppImage", "arch": ["x64"], "artifactName": "OmniAlch-${version}-linux-${arch}.${ext}" },
+      { "target": "zip", "arch": ["x64"], "artifactName": "OmniAlch-${version}-linux-${arch}-portable.${ext}" }
     ],
     "icon": "build/icon.png",
-    "category": "Game",
-    "artifactName": "OmniAlch-${version}-linux-${arch}.${ext}"
+    "category": "Game"
   }
 }

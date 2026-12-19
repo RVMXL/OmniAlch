@@ -1,166 +1,3470 @@
 {
   "pack": "02_progress",
-  "epoch": { "en": "Epoch of Progress", "ru": "Эпоха Прогресса" },
+  "epoch": {
+    "en": "Epoch of Progress",
+    "ru": "Эпоха Прогресса"
+  },
   "elements": [
-    { "id": "tool", "en": "Tool", "ru": "Инструмент", "icon": "🔧", "category": "Technology", "tags": { "state": 0, "temp": 0, "tech": 2, "life": 0, "magic": 0 } },
-    { "id": "wheel", "en": "Wheel", "ru": "Колесо", "icon": "☸️", "category": "Technology", "tags": { "state": 1, "temp": 0, "tech": 2, "life": 0, "magic": 0 } },
-    { "id": "plough", "en": "Plough", "ru": "Плуг", "icon": "🚜", "category": "Technology", "tags": { "state": 1, "temp": 0, "tech": 2, "life": 1, "magic": 0 } },
-    { "id": "pottery", "en": "Pottery", "ru": "Керамика", "icon": "🏺", "category": "Technology", "tags": { "state": 3, "temp": 1, "tech": 2, "life": 0, "magic": 0 } },
-    { "id": "flour", "en": "Flour", "ru": "Мука", "icon": "🌾", "category": "Technology", "tags": { "state": 2, "temp": 0, "tech": 1, "life": 1, "magic": 0 } },
-    { "id": "dough", "en": "Dough", "ru": "Тесто", "icon": "🫓", "category": "Technology", "tags": { "state": 2, "temp": 0, "tech": 1, "life": 1, "magic": 0 } },
-    { "id": "bread", "en": "Bread", "ru": "Хлеб", "icon": "🍞", "category": "Technology", "tags": { "state": 1, "temp": 1, "tech": 1, "life": 1, "magic": 0 } },
-    { "id": "toast", "en": "Toast", "ru": "Тост", "icon": "🥖", "category": "Technology", "tags": { "state": 1, "temp": 2, "tech": 1, "life": 1, "magic": 0 } },
-    { "id": "sandwich", "en": "Sandwich", "ru": "Сэндвич", "icon": "🥪", "category": "Technology", "tags": { "state": 1, "temp": 0, "tech": 1, "life": 1, "magic": 0 } },
-    { "id": "paper", "en": "Paper", "ru": "Бумага", "icon": "📜", "category": "Technology", "tags": { "state": 1, "temp": 0, "tech": 1, "life": 0, "magic": 0 } },
-    { "id": "ink", "en": "Ink", "ru": "Чернила", "icon": "🖋️", "category": "Technology", "tags": { "state": 2, "temp": 0, "tech": 1, "life": 0, "magic": 1 } },
-    { "id": "book", "en": "Book", "ru": "Книга", "icon": "📕", "category": "Technology", "tags": { "state": 1, "temp": 0, "tech": 2, "life": 0, "magic": 1 } },
-    { "id": "printing_press", "en": "Printing Press", "ru": "Типография", "icon": "🖨️", "category": "Technology", "tags": { "state": 1, "temp": 1, "tech": 3, "life": 0, "magic": 0 } },
-    { "id": "newspaper", "en": "Newspaper", "ru": "Газета", "icon": "📰", "category": "Technology", "tags": { "state": 1, "temp": 0, "tech": 2, "life": 0, "magic": 0 } },
-    { "id": "glasses", "en": "Glasses", "ru": "Очки", "icon": "👓", "category": "Technology", "tags": { "state": 1, "temp": 0, "tech": 2, "life": 0, "magic": 0 } },
-    { "id": "knowledge", "en": "Knowledge", "ru": "Знание", "icon": "🧠", "category": "Technology", "tags": { "state": 0, "temp": 0, "tech": 1, "life": 1, "magic": 2 } },
-    { "id": "map", "en": "Map", "ru": "Карта", "icon": "🗺️", "category": "Technology", "tags": { "state": 1, "temp": 0, "tech": 1, "life": 0, "magic": 1 } },
-    { "id": "compass", "en": "Compass", "ru": "Компас", "icon": "🧭", "category": "Technology", "tags": { "state": 1, "temp": 0, "tech": 2, "life": 0, "magic": 1 } },
-    { "id": "clock", "en": "Clock", "ru": "Часы", "icon": "🕰️", "category": "Technology", "tags": { "state": 1, "temp": 0, "tech": 2, "life": 0, "magic": 1 } },
-    { "id": "calendar", "en": "Calendar", "ru": "Календарь", "icon": "📅", "category": "Technology", "tags": { "state": 1, "temp": 0, "tech": 1, "life": 0, "magic": 1 } },
-    { "id": "expedition", "en": "Expedition", "ru": "Экспедиция", "icon": "⛺", "category": "Technology", "tags": { "state": 1, "temp": 0, "tech": 2, "life": 1, "magic": 1 } },
-    { "id": "magnet", "en": "Magnet", "ru": "Магнит", "icon": "🧲", "category": "Technology", "tags": { "state": 3, "temp": 0, "tech": 2, "life": 0, "magic": 0 } },
-    { "id": "wire", "en": "Wire", "ru": "Проволока", "icon": "〰️", "category": "Technology", "tags": { "state": 3, "temp": 0, "tech": 2, "life": 0, "magic": 0 } },
-    { "id": "electricity", "en": "Electricity", "ru": "Электричество", "icon": "🔌", "category": "Technology", "tags": { "state": 0, "temp": 1, "tech": 3, "life": 0, "magic": 0 } },
-    { "id": "battery", "en": "Battery", "ru": "Батарейка", "icon": "🔋", "category": "Technology", "tags": { "state": 2, "temp": 0, "tech": 3, "life": 0, "magic": 0 } },
-    { "id": "flashlight", "en": "Flashlight", "ru": "Фонарик", "icon": "🔦", "category": "Technology", "tags": { "state": 1, "temp": 0, "tech": 3, "life": 0, "magic": 0 } },
-    { "id": "disco", "en": "Disco", "ru": "Дискотека", "icon": "🪩", "category": "Technology", "tags": { "state": 1, "temp": 1, "tech": 2, "life": 1, "magic": 1 } },
-    { "id": "electric_sheep", "en": "Electric Sheep", "ru": "Электрическая овца", "icon": "🐑", "category": "Life", "rarity": "rare", "tags": { "state": 1, "temp": 0, "tech": 3, "life": 2, "magic": 2 } },
-    { "id": "electric_eel", "en": "Electric Eel", "ru": "Электрический угорь", "icon": "🐠", "category": "Life", "tags": { "state": 2, "temp": 0, "tech": 1, "life": 3, "magic": 1 } },
-    { "id": "light_bulb", "en": "Light Bulb", "ru": "Лампочка", "icon": "💡", "category": "Technology", "tags": { "state": 1, "temp": 1, "tech": 3, "life": 0, "magic": 0 } },
-    { "id": "furnace", "en": "Furnace", "ru": "Печь", "icon": "🏮", "category": "Technology", "tags": { "state": 3, "temp": 3, "tech": 2, "life": 0, "magic": 0 } },
-    { "id": "steam_engine", "en": "Steam Engine", "ru": "Паровой двигатель", "icon": "🚂", "category": "Technology", "tags": { "state": 1, "temp": 2, "tech": 3, "life": 0, "magic": 0 } },
-    { "id": "train", "en": "Train", "ru": "Поезд", "icon": "🚆", "category": "Technology", "tags": { "state": 1, "temp": 1, "tech": 3, "life": 0, "magic": 0 } },
-    { "id": "ship", "en": "Ship", "ru": "Корабль", "icon": "🚢", "category": "Technology", "tags": { "state": 2, "temp": 0, "tech": 2, "life": 0, "magic": 0 } },
-    { "id": "fuel", "en": "Fuel", "ru": "Топливо", "icon": "⛽", "category": "Technology", "tags": { "state": 3, "temp": 2, "tech": 2, "life": 0, "magic": 0 } },
-    { "id": "car", "en": "Car", "ru": "Автомобиль", "icon": "🚗", "category": "Technology", "tags": { "state": 1, "temp": 1, "tech": 3, "life": 0, "magic": 0 } },
-    { "id": "airplane", "en": "Airplane", "ru": "Самолёт", "icon": "✈️", "category": "Technology", "tags": { "state": 1, "temp": 1, "tech": 3, "life": 0, "magic": 0 } },
-    { "id": "rocket", "en": "Rocket", "ru": "Ракета", "icon": "🚀", "category": "Technology", "tags": { "state": 0, "temp": 3, "tech": 3, "life": 0, "magic": 0 } },
-    { "id": "satellite", "en": "Satellite", "ru": "Спутник", "icon": "🛰️", "category": "Cosmos", "tags": { "state": 1, "temp": 0, "tech": 3, "life": 0, "magic": 1 } },
-    { "id": "space_station", "en": "Space Station", "ru": "Орбитальная станция", "icon": "🌠", "category": "Cosmos", "rarity": "rare", "tags": { "state": 1, "temp": 0, "tech": 3, "life": 0, "magic": 1 } },
-    { "id": "moon_base", "en": "Moon Base", "ru": "Лунная база", "icon": "🌕", "category": "Cosmos", "rarity": "rare", "tags": { "state": 2, "temp": 0, "tech": 3, "life": 1, "magic": 1 } },
-    { "id": "mars_colony", "en": "Mars Colony", "ru": "Колония на Марсе", "icon": "🪐", "category": "Cosmos", "rarity": "epic", "tags": { "state": 2, "temp": 1, "tech": 3, "life": 1, "magic": 1 } },
-    { "id": "telescope", "en": "Telescope", "ru": "Телескоп", "icon": "🔭", "category": "Cosmos", "tags": { "state": 1, "temp": 0, "tech": 2, "life": 0, "magic": 2 } },
-    { "id": "galaxy", "en": "Galaxy", "ru": "Галактика", "icon": "🌌", "category": "Cosmos", "tags": { "state": 1, "temp": 0, "tech": 1, "life": 0, "magic": 3 } },
-    { "id": "nebula", "en": "Nebula", "ru": "Туманность", "icon": "💫", "category": "Cosmos", "tags": { "state": 1, "temp": 0, "tech": 1, "life": 0, "magic": 3 } },
-    { "id": "alien", "en": "Alien", "ru": "Пришелец", "icon": "👽", "category": "Cosmos", "rarity": "rare", "tags": { "state": 1, "temp": 1, "tech": 1, "life": 2, "magic": 3 } },
-    { "id": "ufo", "en": "UFO", "ru": "НЛО", "icon": "🛸", "category": "Cosmos", "rarity": "epic", "tags": { "state": 1, "temp": 1, "tech": 3, "life": 1, "magic": 3 } },
-    { "id": "dyson_sphere", "en": "Dyson Sphere", "ru": "Сфера Дайсона", "icon": "🌟", "category": "Cosmos", "rarity": "epic", "tags": { "state": 0, "temp": 3, "tech": 3, "life": 0, "magic": 2 } },
-    { "id": "terraforming", "en": "Terraforming", "ru": "Терраформирование", "icon": "🌍", "category": "Technology", "rarity": "epic", "tags": { "state": 2, "temp": 1, "tech": 3, "life": 3, "magic": 1 } },
-    { "id": "silicon", "en": "Silicon", "ru": "Кремний", "icon": "💠", "category": "Technology", "tags": { "state": 3, "temp": 0, "tech": 2, "life": 0, "magic": 0 } },
-    { "id": "circuit", "en": "Circuit", "ru": "Микросхема", "icon": "🔗", "category": "Technology", "tags": { "state": 3, "temp": 0, "tech": 3, "life": 0, "magic": 0 } },
-    { "id": "computer", "en": "Computer", "ru": "Компьютер", "icon": "💻", "category": "Technology", "tags": { "state": 1, "temp": 1, "tech": 3, "life": 0, "magic": 1 } },
-    { "id": "internet", "en": "Internet", "ru": "Интернет", "icon": "🌐", "category": "Technology", "tags": { "state": 1, "temp": 0, "tech": 3, "life": 0, "magic": 1 } },
-    { "id": "ai", "en": "Artificial Intelligence", "ru": "Искусственный интеллект", "icon": "🤖", "category": "Technology", "rarity": "rare", "tags": { "state": 0, "temp": 0, "tech": 3, "life": 1, "magic": 2 } },
-    { "id": "robot", "en": "Robot", "ru": "Робот", "icon": "🦾", "category": "Technology", "tags": { "state": 1, "temp": 0, "tech": 3, "life": 1, "magic": 1 } },
-    { "id": "cyborg", "en": "Cyborg", "ru": "Киборг", "icon": "🦿", "category": "Technology", "rarity": "rare", "tags": { "state": 1, "temp": 0, "tech": 3, "life": 2, "magic": 1 } },
-    { "id": "phone", "en": "Smartphone", "ru": "Смартфон", "icon": "📱", "category": "Technology", "tags": { "state": 1, "temp": 0, "tech": 3, "life": 0, "magic": 0 } },
-    { "id": "camera", "en": "Camera", "ru": "Фотоаппарат", "icon": "📷", "category": "Technology", "tags": { "state": 1, "temp": 0, "tech": 2, "life": 0, "magic": 1 } },
-    { "id": "selfie", "en": "Selfie", "ru": "Селфи", "icon": "🤳", "category": "Technology", "tags": { "state": 1, "temp": 0, "tech": 2, "life": 1, "magic": 1 } },
-    { "id": "radio", "en": "Radio", "ru": "Радио", "icon": "📻", "category": "Technology", "tags": { "state": 1, "temp": 1, "tech": 3, "life": 0, "magic": 0 } },
-    { "id": "tv", "en": "TV", "ru": "Телевизор", "icon": "📺", "category": "Technology", "tags": { "state": 1, "temp": 0, "tech": 3, "life": 0, "magic": 1 } },
-    { "id": "fridge", "en": "Fridge", "ru": "Холодильник", "icon": "🥶", "category": "Technology", "tags": { "state": 3, "temp": 0, "tech": 3, "life": 0, "magic": 0 } },
-    { "id": "gunpowder", "en": "Gunpowder", "ru": "Порох", "icon": "🧨", "category": "Technology", "tags": { "state": 3, "temp": 2, "tech": 2, "life": 0, "magic": 1 } },
-    { "id": "bomb", "en": "Bomb", "ru": "Бомба", "icon": "💣", "category": "Technology", "rarity": "rare", "tags": { "state": 1, "temp": 3, "tech": 2, "life": 0, "magic": 1 } },
-    { "id": "reactor", "en": "Nuclear Reactor", "ru": "Ядерный реактор", "icon": "☢️", "category": "Technology", "rarity": "epic", "tags": { "state": 3, "temp": 3, "tech": 3, "life": 0, "magic": 1 } },
-    { "id": "power_plant", "en": "Power Plant", "ru": "Электростанция", "icon": "🏭", "category": "Technology", "tags": { "state": 1, "temp": 2, "tech": 3, "life": 0, "magic": 0 } },
-    { "id": "laser", "en": "Laser", "ru": "Лазер", "icon": "🔆", "category": "Technology", "rarity": "rare", "tags": { "state": 0, "temp": 2, "tech": 3, "life": 0, "magic": 1 } },
-    { "id": "hologram", "en": "Hologram", "ru": "Голограмма", "icon": "✨", "category": "Technology", "rarity": "epic", "tags": { "state": 1, "temp": 0, "tech": 3, "life": 0, "magic": 3 } },
-    { "id": "quantum_computer", "en": "Quantum Computer", "ru": "Квантовый компьютер", "icon": "♾️", "category": "Technology", "rarity": "epic", "tags": { "state": 1, "temp": 0, "tech": 3, "life": 0, "magic": 3 } },
-    { "id": "virtual_world", "en": "Virtual World", "ru": "Виртуальный мир", "icon": "🥽", "category": "Technology", "rarity": "epic", "tags": { "state": 1, "temp": 0, "tech": 3, "life": 1, "magic": 3 } },
-    { "id": "time_machine", "en": "Time Machine", "ru": "Машина времени", "icon": "⏱️", "category": "Mysticism", "rarity": "epic", "tags": { "state": 1, "temp": 0, "tech": 3, "life": 0, "magic": 3 } },
-    { "id": "technological_singularity", "en": "Technological Singularity", "ru": "Технологическая сингулярность", "icon": "👁️", "category": "Technology", "rarity": "epic", "tags": { "state": 0, "temp": 0, "tech": 3, "life": 1, "magic": 3 } },
-    { "id": "microscope", "en": "Microscope", "ru": "Микроскоп", "icon": "🔬", "category": "Technology", "tags": { "state": 1, "temp": 0, "tech": 2, "life": 1, "magic": 1 } },
-    { "id": "vaccine", "en": "Vaccine", "ru": "Вакцина", "icon": "💉", "category": "Technology", "rarity": "rare", "tags": { "state": 2, "temp": 0, "tech": 2, "life": 3, "magic": 1 } },
-    { "id": "medicine", "en": "Medicine", "ru": "Лекарство", "icon": "💊", "category": "Technology", "tags": { "state": 2, "temp": 0, "tech": 1, "life": 2, "magic": 1 } },
-    { "id": "university", "en": "University", "ru": "Университет", "icon": "🎓", "category": "Technology", "tags": { "state": 1, "temp": 0, "tech": 2, "life": 2, "magic": 1 } }
+    {
+      "id": "tool",
+      "en": "Tool",
+      "ru": "Инструмент",
+      "icon": "🔧",
+      "category": "Technology",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 2,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "wheel",
+      "en": "Wheel",
+      "ru": "Колесо",
+      "icon": "☸️",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 2,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "plough",
+      "en": "Plough",
+      "ru": "Плуг",
+      "icon": "🚜",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 2,
+        "life": 1,
+        "magic": 0
+      }
+    },
+    {
+      "id": "pottery",
+      "en": "Pottery",
+      "ru": "Керамика",
+      "icon": "🏺",
+      "category": "Technology",
+      "tags": {
+        "state": 3,
+        "temp": 1,
+        "tech": 2,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "flour",
+      "en": "Flour",
+      "ru": "Мука",
+      "icon": "🌾",
+      "category": "Technology",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 1,
+        "life": 1,
+        "magic": 0
+      }
+    },
+    {
+      "id": "dough",
+      "en": "Dough",
+      "ru": "Тесто",
+      "icon": "🫓",
+      "category": "Technology",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 1,
+        "life": 1,
+        "magic": 0
+      }
+    },
+    {
+      "id": "bread",
+      "en": "Bread",
+      "ru": "Хлеб",
+      "icon": "🍞",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 1,
+        "life": 1,
+        "magic": 0
+      }
+    },
+    {
+      "id": "toast",
+      "en": "Toast",
+      "ru": "Тост",
+      "icon": "🥖",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 2,
+        "tech": 1,
+        "life": 1,
+        "magic": 0
+      }
+    },
+    {
+      "id": "sandwich",
+      "en": "Sandwich",
+      "ru": "Сэндвич",
+      "icon": "🥪",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 1,
+        "life": 1,
+        "magic": 0
+      }
+    },
+    {
+      "id": "paper",
+      "en": "Paper",
+      "ru": "Бумага",
+      "icon": "📜",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 1,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "ink",
+      "en": "Ink",
+      "ru": "Чернила",
+      "icon": "🖋️",
+      "category": "Technology",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 1,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "book",
+      "en": "Book",
+      "ru": "Книга",
+      "icon": "📕",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 2,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "printing_press",
+      "en": "Printing Press",
+      "ru": "Типография",
+      "icon": "🖨️",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 3,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "newspaper",
+      "en": "Newspaper",
+      "ru": "Газета",
+      "icon": "📰",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 2,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "glasses",
+      "en": "Glasses",
+      "ru": "Очки",
+      "icon": "👓",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 2,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "knowledge",
+      "en": "Knowledge",
+      "ru": "Знание",
+      "icon": "🧠",
+      "category": "Technology",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 1,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "map",
+      "en": "Map",
+      "ru": "Карта",
+      "icon": "🗺️",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 1,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "compass",
+      "en": "Compass",
+      "ru": "Компас",
+      "icon": "🧭",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 2,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "clock",
+      "en": "Clock",
+      "ru": "Часы",
+      "icon": "🕰️",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 2,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "calendar",
+      "en": "Calendar",
+      "ru": "Календарь",
+      "icon": "📅",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 1,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "expedition",
+      "en": "Expedition",
+      "ru": "Экспедиция",
+      "icon": "⛺",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 2,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "magnet",
+      "en": "Magnet",
+      "ru": "Магнит",
+      "icon": "🧲",
+      "category": "Technology",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 2,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "wire",
+      "en": "Wire",
+      "ru": "Проволока",
+      "icon": "〰️",
+      "category": "Technology",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 2,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "electricity",
+      "en": "Electricity",
+      "ru": "Электричество",
+      "icon": "🔌",
+      "category": "Technology",
+      "tags": {
+        "state": 0,
+        "temp": 1,
+        "tech": 3,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "battery",
+      "en": "Battery",
+      "ru": "Батарейка",
+      "icon": "🔋",
+      "category": "Technology",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "flashlight",
+      "en": "Flashlight",
+      "ru": "Фонарик",
+      "icon": "🔦",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "disco",
+      "en": "Disco",
+      "ru": "Дискотека",
+      "icon": "🪩",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 2,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "electric_sheep",
+      "en": "Electric Sheep",
+      "ru": "Электрическая овца",
+      "icon": "🐑",
+      "category": "Life",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 2,
+        "magic": 2
+      }
+    },
+    {
+      "id": "electric_eel",
+      "en": "Electric Eel",
+      "ru": "Электрический угорь",
+      "icon": "🐠",
+      "category": "Life",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 1,
+        "life": 3,
+        "magic": 1
+      }
+    },
+    {
+      "id": "light_bulb",
+      "en": "Light Bulb",
+      "ru": "Лампочка",
+      "icon": "💡",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 3,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "furnace",
+      "en": "Furnace",
+      "ru": "Печь",
+      "icon": "🏮",
+      "category": "Technology",
+      "tags": {
+        "state": 3,
+        "temp": 3,
+        "tech": 2,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "steam_engine",
+      "en": "Steam Engine",
+      "ru": "Паровой двигатель",
+      "icon": "🚂",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 2,
+        "tech": 3,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "train",
+      "en": "Train",
+      "ru": "Поезд",
+      "icon": "🚆",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 3,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "ship",
+      "en": "Ship",
+      "ru": "Корабль",
+      "icon": "🚢",
+      "category": "Technology",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 2,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "fuel",
+      "en": "Fuel",
+      "ru": "Топливо",
+      "icon": "⛽",
+      "category": "Technology",
+      "tags": {
+        "state": 3,
+        "temp": 2,
+        "tech": 2,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "car",
+      "en": "Car",
+      "ru": "Автомобиль",
+      "icon": "🚗",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 3,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "airplane",
+      "en": "Airplane",
+      "ru": "Самолёт",
+      "icon": "✈️",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 3,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "rocket",
+      "en": "Rocket",
+      "ru": "Ракета",
+      "icon": "🚀",
+      "category": "Technology",
+      "tags": {
+        "state": 0,
+        "temp": 3,
+        "tech": 3,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "satellite",
+      "en": "Satellite",
+      "ru": "Спутник",
+      "icon": "🛰️",
+      "category": "Cosmos",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "space_station",
+      "en": "Space Station",
+      "ru": "Орбитальная станция",
+      "icon": "🌠",
+      "category": "Cosmos",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "moon_base",
+      "en": "Moon Base",
+      "ru": "Лунная база",
+      "icon": "🌕",
+      "category": "Cosmos",
+      "rarity": "rare",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 3,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "mars_colony",
+      "en": "Mars Colony",
+      "ru": "Колония на Марсе",
+      "icon": "🪐",
+      "category": "Cosmos",
+      "rarity": "epic",
+      "tags": {
+        "state": 2,
+        "temp": 1,
+        "tech": 3,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "telescope",
+      "en": "Telescope",
+      "ru": "Телескоп",
+      "icon": "🔭",
+      "category": "Cosmos",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 2,
+        "life": 0,
+        "magic": 2
+      }
+    },
+    {
+      "id": "galaxy",
+      "en": "Galaxy",
+      "ru": "Галактика",
+      "icon": "🌌",
+      "category": "Cosmos",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 1,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "nebula",
+      "en": "Nebula",
+      "ru": "Туманность",
+      "icon": "💫",
+      "category": "Cosmos",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 1,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "alien",
+      "en": "Alien",
+      "ru": "Пришелец",
+      "icon": "👽",
+      "category": "Cosmos",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 1,
+        "life": 2,
+        "magic": 3
+      }
+    },
+    {
+      "id": "ufo",
+      "en": "UFO",
+      "ru": "НЛО",
+      "icon": "🛸",
+      "category": "Cosmos",
+      "rarity": "epic",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 3,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "dyson_sphere",
+      "en": "Dyson Sphere",
+      "ru": "Сфера Дайсона",
+      "icon": "🌟",
+      "category": "Cosmos",
+      "rarity": "epic",
+      "tags": {
+        "state": 0,
+        "temp": 3,
+        "tech": 3,
+        "life": 0,
+        "magic": 2
+      }
+    },
+    {
+      "id": "terraforming",
+      "en": "Terraforming",
+      "ru": "Терраформирование",
+      "icon": "🌍",
+      "category": "Technology",
+      "rarity": "epic",
+      "tags": {
+        "state": 2,
+        "temp": 1,
+        "tech": 3,
+        "life": 3,
+        "magic": 1
+      }
+    },
+    {
+      "id": "silicon",
+      "en": "Silicon",
+      "ru": "Кремний",
+      "icon": "💠",
+      "category": "Technology",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 2,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "circuit",
+      "en": "Circuit",
+      "ru": "Микросхема",
+      "icon": "🔗",
+      "category": "Technology",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "computer",
+      "en": "Computer",
+      "ru": "Компьютер",
+      "icon": "💻",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 3,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "internet",
+      "en": "Internet",
+      "ru": "Интернет",
+      "icon": "🌐",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "ai",
+      "en": "Artificial Intelligence",
+      "ru": "Искусственный интеллект",
+      "icon": "🤖",
+      "category": "Technology",
+      "rarity": "rare",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 3,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "robot",
+      "en": "Robot",
+      "ru": "Робот",
+      "icon": "🦾",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "cyborg",
+      "en": "Cyborg",
+      "ru": "Киборг",
+      "icon": "🦿",
+      "category": "Technology",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 2,
+        "magic": 1
+      }
+    },
+    {
+      "id": "phone",
+      "en": "Smartphone",
+      "ru": "Смартфон",
+      "icon": "📱",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "camera",
+      "en": "Camera",
+      "ru": "Фотоаппарат",
+      "icon": "📷",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 2,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "selfie",
+      "en": "Selfie",
+      "ru": "Селфи",
+      "icon": "🤳",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 2,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "radio",
+      "en": "Radio",
+      "ru": "Радио",
+      "icon": "📻",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 3,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "tv",
+      "en": "TV",
+      "ru": "Телевизор",
+      "icon": "📺",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "fridge",
+      "en": "Fridge",
+      "ru": "Холодильник",
+      "icon": "🥶",
+      "category": "Technology",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "gunpowder",
+      "en": "Gunpowder",
+      "ru": "Порох",
+      "icon": "🧨",
+      "category": "Technology",
+      "tags": {
+        "state": 3,
+        "temp": 2,
+        "tech": 2,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "bomb",
+      "en": "Bomb",
+      "ru": "Бомба",
+      "icon": "💣",
+      "category": "Technology",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 3,
+        "tech": 2,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "reactor",
+      "en": "Nuclear Reactor",
+      "ru": "Ядерный реактор",
+      "icon": "☢️",
+      "category": "Technology",
+      "rarity": "epic",
+      "tags": {
+        "state": 3,
+        "temp": 3,
+        "tech": 3,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "power_plant",
+      "en": "Power Plant",
+      "ru": "Электростанция",
+      "icon": "🏭",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 2,
+        "tech": 3,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "laser",
+      "en": "Laser",
+      "ru": "Лазер",
+      "icon": "🔆",
+      "category": "Technology",
+      "rarity": "rare",
+      "tags": {
+        "state": 0,
+        "temp": 2,
+        "tech": 3,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "hologram",
+      "en": "Hologram",
+      "ru": "Голограмма",
+      "icon": "✨",
+      "category": "Technology",
+      "rarity": "epic",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "quantum_computer",
+      "en": "Quantum Computer",
+      "ru": "Квантовый компьютер",
+      "icon": "♾️",
+      "category": "Technology",
+      "rarity": "epic",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "virtual_world",
+      "en": "Virtual World",
+      "ru": "Виртуальный мир",
+      "icon": "🥽",
+      "category": "Technology",
+      "rarity": "epic",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "time_machine",
+      "en": "Time Machine",
+      "ru": "Машина времени",
+      "icon": "⏱️",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "technological_singularity",
+      "en": "Technological Singularity",
+      "ru": "Технологическая сингулярность",
+      "icon": "👁️",
+      "category": "Technology",
+      "rarity": "epic",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 3,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "microscope",
+      "en": "Microscope",
+      "ru": "Микроскоп",
+      "icon": "🔬",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 2,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "vaccine",
+      "en": "Vaccine",
+      "ru": "Вакцина",
+      "icon": "💉",
+      "category": "Technology",
+      "rarity": "rare",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 2,
+        "life": 3,
+        "magic": 1
+      }
+    },
+    {
+      "id": "medicine",
+      "en": "Medicine",
+      "ru": "Лекарство",
+      "icon": "💊",
+      "category": "Technology",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 1,
+        "life": 2,
+        "magic": 1
+      }
+    },
+    {
+      "id": "university",
+      "en": "University",
+      "ru": "Университет",
+      "icon": "🎓",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 2,
+        "life": 2,
+        "magic": 1
+      }
+    },
+    {
+      "id": "solar_panel",
+      "en": "Solar Panel",
+      "ru": "Солнечная панель",
+      "icon": "🪫",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 3,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "fan",
+      "en": "Fan",
+      "ru": "Вентилятор",
+      "icon": "🪭",
+      "category": "Technology",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 2,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "gear",
+      "en": "Gear",
+      "ru": "Шестерня",
+      "icon": "⚙️",
+      "category": "Technology",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 2,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "forge",
+      "en": "Forge",
+      "ru": "Кузница",
+      "icon": "⚒️",
+      "category": "Technology",
+      "tags": {
+        "state": 3,
+        "temp": 3,
+        "tech": 2,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "cable",
+      "en": "Cable",
+      "ru": "Кабель",
+      "icon": "🧵",
+      "category": "Technology",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 2,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "mirror",
+      "en": "Mirror",
+      "ru": "Зеркало",
+      "icon": "🪞",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 2,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "fear",
+      "en": "Fear",
+      "ru": "Страх",
+      "icon": "😱",
+      "category": "Mysticism",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "surveillance",
+      "en": "Surveillance Camera",
+      "ru": "Видеонаблюдение",
+      "icon": "📹",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "alarm_clock",
+      "en": "Alarm Clock",
+      "ru": "Будильник",
+      "icon": "⏰",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "pie",
+      "en": "Pie",
+      "ru": "Пирог",
+      "icon": "🥧",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 1,
+        "life": 1,
+        "magic": 0
+      }
+    },
+    {
+      "id": "juice",
+      "en": "Juice",
+      "ru": "Сок",
+      "icon": "🧃",
+      "category": "Technology",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 1,
+        "life": 1,
+        "magic": 0
+      }
+    },
+    {
+      "id": "perfume",
+      "en": "Perfume",
+      "ru": "Духи",
+      "icon": "🧴",
+      "category": "Technology",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 1,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "speaker",
+      "en": "Speaker",
+      "ru": "Динамик",
+      "icon": "🔊",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "podcast",
+      "en": "Podcast",
+      "ru": "Подкаст",
+      "icon": "🎙️",
+      "category": "Technology",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 2,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "microphone",
+      "en": "Microphone",
+      "ru": "Микрофон",
+      "icon": "🎤",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "shield",
+      "en": "Shield",
+      "ru": "Щит",
+      "icon": "🛡️",
+      "category": "Technology",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 2,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "steel",
+      "en": "Steel",
+      "ru": "Сталь",
+      "icon": "⚔️",
+      "category": "Technology",
+      "tags": {
+        "state": 3,
+        "temp": 1,
+        "tech": 2,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "bicycle",
+      "en": "Bicycle",
+      "ru": "Велосипед",
+      "icon": "🚲",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 2,
+        "life": 1,
+        "magic": 0
+      }
+    },
+    {
+      "id": "battleship",
+      "en": "Battleship",
+      "ru": "Линкор",
+      "icon": "⚓",
+      "category": "Technology",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "tank",
+      "en": "Tank",
+      "ru": "Танк",
+      "icon": "🪖",
+      "category": "Technology",
+      "tags": {
+        "state": 2,
+        "temp": 1,
+        "tech": 3,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "hydrogen",
+      "en": "Hydrogen",
+      "ru": "Водород",
+      "icon": "⚛️",
+      "category": "Technology",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 2,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "airship",
+      "en": "Airship",
+      "ru": "Дирижабль",
+      "icon": "🎈",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 2,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "wristwatch",
+      "en": "Wristwatch",
+      "ru": "Наручные часы",
+      "icon": "⌚",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 1,
+        "magic": 0
+      }
+    },
+    {
+      "id": "fiber_optics",
+      "en": "Fiber Optics",
+      "ru": "Оптоволокно",
+      "icon": "✳️",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "datacenter",
+      "en": "Data Center",
+      "ru": "Дата-центр",
+      "icon": "🗄️",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "cloud_storage",
+      "en": "Cloud Storage",
+      "ru": "Облачное хранилище",
+      "icon": "💾",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "video_call",
+      "en": "Video Call",
+      "ru": "Видеозвонок",
+      "icon": "📞",
+      "category": "Technology",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 3,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "social_network",
+      "en": "Social Network",
+      "ru": "Социальная сеть",
+      "icon": "👍",
+      "category": "Technology",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 3,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "influencer",
+      "en": "Influencer",
+      "ru": "Блогер",
+      "icon": "😎",
+      "category": "Technology",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 2,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "banknote",
+      "en": "Banknote",
+      "ru": "Банкнота",
+      "icon": "💵",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 2,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "crypto",
+      "en": "Cryptocurrency",
+      "ru": "Криптовалюта",
+      "icon": "🔐",
+      "category": "Technology",
+      "rarity": "rare",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 2
+      }
+    },
+    {
+      "id": "mining_farm",
+      "en": "Mining Farm",
+      "ru": "Майнинг-ферма",
+      "icon": "⛏️",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 2,
+        "tech": 3,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "app",
+      "en": "Mobile App",
+      "ru": "Приложение",
+      "icon": "📲",
+      "category": "Technology",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 3,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "like",
+      "en": "Like",
+      "ru": "Лайк",
+      "icon": "❤️",
+      "category": "Technology",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 2,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "fame",
+      "en": "Fame",
+      "ru": "Слава",
+      "icon": "📢",
+      "category": "Technology",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 1,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "game_console",
+      "en": "Game Console",
+      "ru": "Игровая консоль",
+      "icon": "🎮",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "npc",
+      "en": "NPC",
+      "ru": "NPC",
+      "icon": "🎭",
+      "category": "Technology",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "online_game",
+      "en": "Online Game",
+      "ru": "Онлайн-игра",
+      "icon": "🕹️",
+      "category": "Technology",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 3,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "microtransaction",
+      "en": "Microtransaction",
+      "ru": "Микротранзакция",
+      "icon": "💳",
+      "category": "Technology",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 3,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "coffee",
+      "en": "Coffee",
+      "ru": "Кофе",
+      "icon": "☕",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 2,
+        "tech": 1,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "programmer",
+      "en": "Programmer",
+      "ru": "Программист",
+      "icon": "🤓",
+      "category": "Technology",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 3,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "open_source",
+      "en": "Open Source",
+      "ru": "Открытый код",
+      "icon": "🐧",
+      "category": "Technology",
+      "rarity": "rare",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 3,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "chatbot",
+      "en": "Chatbot",
+      "ru": "Чат-бот",
+      "icon": "💬",
+      "category": "Technology",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 2
+      }
+    },
+    {
+      "id": "fake_news",
+      "en": "Fake News",
+      "ru": "Фейк",
+      "icon": "🤥",
+      "category": "Technology",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 2,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "face_recognition",
+      "en": "Face Recognition",
+      "ru": "Распознавание лиц",
+      "icon": "👤",
+      "category": "Technology",
+      "rarity": "rare",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 3,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "gps",
+      "en": "GPS Navigator",
+      "ru": "Навигатор",
+      "icon": "📍",
+      "category": "Technology",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 2
+      }
+    },
+    {
+      "id": "autopilot",
+      "en": "Autopilot",
+      "ru": "Автопилот",
+      "icon": "🛞",
+      "category": "Technology",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 2
+      }
+    },
+    {
+      "id": "space_tourism",
+      "en": "Space Tourism",
+      "ru": "Космический туризм",
+      "icon": "🧑‍🚀",
+      "category": "Cosmos",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 3,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "drone",
+      "en": "Drone",
+      "ru": "Дрон",
+      "icon": "🚁",
+      "category": "Technology",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "printer_3d",
+      "en": "3D Printer",
+      "ru": "3D-принтер",
+      "icon": "🛠️",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 2,
+        "tech": 3,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "nanobots",
+      "en": "Nanobots",
+      "ru": "Нанороботы",
+      "icon": "🫧",
+      "category": "Technology",
+      "rarity": "rare",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 2
+      }
+    },
+    {
+      "id": "gene_editing",
+      "en": "Gene Editing",
+      "ru": "Редактирование генов",
+      "icon": "🧫",
+      "category": "Technology",
+      "rarity": "rare",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 3,
+        "life": 2,
+        "magic": 1
+      }
+    },
+    {
+      "id": "jurassic_park",
+      "en": "Jurassic Park",
+      "ru": "Парк юрского периода",
+      "icon": "🦖",
+      "category": "Life",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 2,
+        "life": 3,
+        "magic": 1
+      }
+    },
+    {
+      "id": "gmo",
+      "en": "GMO",
+      "ru": "ГМО",
+      "icon": "🍅",
+      "category": "Life",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 2,
+        "life": 2,
+        "magic": 1
+      }
+    },
+    {
+      "id": "mooc",
+      "en": "Online Courses",
+      "ru": "Онлайн-курсы",
+      "icon": "📚",
+      "category": "Technology",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 2,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "science",
+      "en": "Science",
+      "ru": "Наука",
+      "icon": "🥼",
+      "category": "Technology",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 2,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "research_grant",
+      "en": "Research Grant",
+      "ru": "Научный грант",
+      "icon": "💰",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 2,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "bureaucracy",
+      "en": "Bureaucracy",
+      "ru": "Бюрократия",
+      "icon": "📋",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 2,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "coffee_shop",
+      "en": "Coffee Shop",
+      "ru": "Кофейня",
+      "icon": "🏪",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 2,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "radio_station",
+      "en": "Radio Station",
+      "ru": "Радиостанция",
+      "icon": "🔉",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "breakfast",
+      "en": "Breakfast",
+      "ru": "Завтрак",
+      "icon": "🥐",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 1,
+        "life": 1,
+        "magic": 0
+      }
+    },
+    {
+      "id": "observatory",
+      "en": "Observatory",
+      "ru": "Обсерватория",
+      "icon": "🏛️",
+      "category": "Cosmos",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 2,
+        "life": 0,
+        "magic": 2
+      }
+    },
+    {
+      "id": "seti",
+      "en": "SETI",
+      "ru": "Поиск внеземного разума",
+      "icon": "🎧",
+      "category": "Cosmos",
+      "rarity": "rare",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 2,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "clinical_trials",
+      "en": "Clinical Trials",
+      "ru": "Клинические испытания",
+      "icon": "🩺",
+      "category": "Technology",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 2,
+        "life": 2,
+        "magic": 1
+      }
+    },
+    {
+      "id": "hydro_plant",
+      "en": "Hydroelectric Plant",
+      "ru": "Гидроэлектростанция",
+      "icon": "💦",
+      "category": "Technology",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "ride_hailing",
+      "en": "Ride Hailing",
+      "ru": "Такси-агрегатор",
+      "icon": "🚕",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "android",
+      "en": "Android",
+      "ru": "Андроид",
+      "icon": "🧍",
+      "category": "Technology",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "metaverse",
+      "en": "Metaverse",
+      "ru": "Метавселенная",
+      "icon": "🪄",
+      "category": "Technology",
+      "rarity": "epic",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 3,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "satellite_internet",
+      "en": "Satellite Internet",
+      "ru": "Спутниковый интернет",
+      "icon": "📡",
+      "category": "Cosmos",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "immortality",
+      "en": "Immortality",
+      "ru": "Бессмертие",
+      "icon": "🧿",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 2,
+        "life": 2,
+        "magic": 3
+      }
+    },
+    {
+      "id": "fintech",
+      "en": "Fintech",
+      "ru": "Финтех",
+      "icon": "🏦",
+      "category": "Technology",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "talk_show",
+      "en": "Talk Show",
+      "ru": "Ток-шоу",
+      "icon": "🎬",
+      "category": "Technology",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 2,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "full_dive",
+      "en": "Full Dive",
+      "ru": "Полное погружение",
+      "icon": "🧘",
+      "category": "Technology",
+      "rarity": "epic",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 3,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "paradox",
+      "en": "Paradox",
+      "ru": "Парадокс",
+      "icon": "🔃",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 1,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "eden",
+      "en": "Eden",
+      "ru": "Эдем",
+      "icon": "🌺",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 1,
+        "life": 2,
+        "magic": 3
+      }
+    },
+    {
+      "id": "gods_engine",
+      "en": "Gods' Engine",
+      "ru": "Движок богов",
+      "icon": "🔯",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 2,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "stellar_engineering",
+      "en": "Stellar Engineering",
+      "ru": "Звёздная инженерия",
+      "icon": "✴️",
+      "category": "Cosmos",
+      "rarity": "epic",
+      "tags": {
+        "state": 1,
+        "temp": 3,
+        "tech": 3,
+        "life": 0,
+        "magic": 2
+      }
+    },
+    {
+      "id": "posthuman",
+      "en": "Posthuman",
+      "ru": "Постчеловек",
+      "icon": "🧑‍🔬",
+      "category": "Life",
+      "rarity": "epic",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 3,
+        "life": 2,
+        "magic": 2
+      }
+    },
+    {
+      "id": "economic_singularity",
+      "en": "Economic Singularity",
+      "ru": "Экономическая сингулярность",
+      "icon": "📈",
+      "category": "Technology",
+      "rarity": "epic",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 3,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "simulation_escape",
+      "en": "Simulation Escape",
+      "ru": "Побег из симуляции",
+      "icon": "🚪",
+      "category": "Technology",
+      "rarity": "epic",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 3,
+        "life": 1,
+        "magic": 3
+      }
+    }
   ],
   "recipes": [
-    { "in": ["tree", "stone"], "out": "tool" },
-    { "in": ["tree", "tool"], "out": "wheel" },
-    { "in": ["beast", "tool"], "out": "plough" },
-    { "in": ["clay", "tool"], "out": "pottery" },
-    { "in": ["seeds", "tool"], "out": "flour" },
-    { "in": ["flour", "water"], "out": "dough" },
-    { "in": ["dough", "fire"], "out": "bread" },
-    { "in": ["bread", "honey"], "out": "sandwich" },
-    { "in": ["bread", "fire"], "out": "toast" },
-    { "in": ["tree", "water"], "out": "paper" },
-    { "in": ["blood", "paper"], "out": "ink" },
-    { "in": ["ink", "paper"], "out": "book" },
-    { "in": ["book", "wheel"], "out": "printing_press" },
-    { "in": ["paper", "printing_press"], "out": "newspaper" },
-    { "in": ["glass", "tool"], "out": "glasses" },
-    { "in": ["book", "glasses"], "out": "knowledge" },
-    { "in": ["paper", "mountain"], "out": "map" },
-    { "in": ["magnet", "map"], "out": "compass" },
-    { "in": ["sand", "wheel"], "out": "clock" },
-    { "in": ["clock", "sun"], "out": "calendar" },
-    { "in": ["compass", "ship"], "out": "expedition" },
-    { "in": ["metal", "meteor"], "out": "magnet" },
-    { "in": ["metal", "tool"], "out": "wire" },
-    { "in": ["lightning", "metal"], "out": "electricity" },
-    { "in": ["electricity", "fruit"], "out": "battery" },
-    { "in": ["battery", "light_bulb"], "out": "flashlight" },
-    { "in": ["rainbow", "light_bulb"], "out": "disco" },
-    { "in": ["battery", "beast"], "out": "electric_sheep" },
-    { "in": ["electricity", "fish"], "out": "electric_eel" },
-    { "in": ["coal", "brick"], "out": "furnace" },
-    { "in": ["furnace", "steam"], "out": "steam_engine" },
-    { "in": ["coal", "metal"], "out": "fuel" },
-    { "in": ["energy", "sand"], "out": "silicon" },
-    { "in": ["electricity", "silicon"], "out": "circuit" },
-    { "in": ["electricity", "glass"], "out": "light_bulb" },
-    { "in": ["glass", "sun"], "out": "rainbow" },
-    { "in": ["beast", "metal"], "out": "golem" },
-    { "in": ["electricity", "sky"], "out": "lightning" },
-    { "in": ["ice", "lava"], "out": "stone" },
-
-    { "in": ["circuit", "electricity", "silicon"], "out": "computer" },
-    { "in": ["cloud", "computer", "energy"], "out": "internet" },
-    { "in": ["computer", "genie", "internet"], "out": "ai" },
-    { "in": ["ai", "ghost", "internet"], "out": "virtual_world" },
-    { "in": ["computer", "golem", "metal"], "out": "robot" },
-    { "in": ["blood", "life", "robot"], "out": "cyborg" },
-    { "in": ["metal", "steam_engine", "wheel"], "out": "train" },
-    { "in": ["sea", "tool", "tree"], "out": "ship" },
-    { "in": ["fuel", "metal", "wheel"], "out": "car" },
-    { "in": ["bird", "metal", "steam_engine"], "out": "airplane" },
-    { "in": ["crystal", "electricity", "light_bulb"], "out": "laser" },
-    { "in": ["laser", "light_bulb", "mist"], "out": "hologram" },
-    { "in": ["black_hole", "computer", "crystal"], "out": "quantum_computer" },
-    { "in": ["cloud", "electricity", "metal"], "out": "radio" },
-    { "in": ["glass", "internet", "radio"], "out": "phone" },
-    { "in": ["electricity", "glass", "rainbow"], "out": "camera" },
-    { "in": ["camera", "hologram", "phone"], "out": "selfie" },
-    { "in": ["camera", "electricity", "radio"], "out": "tv" },
-    { "in": ["electricity", "ice", "metal"], "out": "fridge" },
-    { "in": ["coal", "fire", "sand"], "out": "gunpowder" },
-    { "in": ["fire", "gunpowder", "metal"], "out": "bomb" },
-    { "in": ["black_hole", "energy", "metal"], "out": "reactor" },
-    { "in": ["electricity", "reactor", "steam_engine"], "out": "power_plant" },
-    { "in": ["crystal", "glass", "life"], "out": "microscope" },
-    { "in": ["glass", "metal", "star"], "out": "telescope" },
-    { "in": ["elixir", "life", "microscope"], "out": "vaccine" },
-    { "in": ["elixir", "flower", "honey"], "out": "medicine" },
-    { "in": ["book", "brick", "life"], "out": "university" },
-    { "in": ["galaxy", "mist", "star"], "out": "nebula" },
-    { "in": ["life", "meteor", "nebula"], "out": "alien" },
-    { "in": ["alien", "energy", "metal"], "out": "ufo" },
-
-    { "in": ["energy", "fuel", "metal", "sky"], "out": "rocket" },
-    { "in": ["electricity", "metal", "rocket", "sky"], "out": "satellite" },
-    { "in": ["energy", "rocket", "satellite", "sky"], "out": "space_station" },
-    { "in": ["earth", "metal", "moon", "rocket"], "out": "moon_base" },
-    { "in": ["desert", "earth", "life", "rocket"], "out": "mars_colony" },
-    { "in": ["moon", "sky", "star", "telescope"], "out": "galaxy" },
-    { "in": ["black_hole", "clock", "crystal", "quantum_computer"], "out": "time_machine" },
-    { "in": ["earth", "gaia", "mars_colony", "water"], "out": "terraforming" },
-    { "in": ["ai", "internet", "quantum_computer", "virtual_world"], "out": "technological_singularity" },
-    { "in": ["crystal", "reactor", "satellite", "space_station", "sun"], "out": "dyson_sphere" }
+    {
+      "in": [
+        "tree",
+        "stone"
+      ],
+      "out": "tool"
+    },
+    {
+      "in": [
+        "tree",
+        "tool"
+      ],
+      "out": "wheel"
+    },
+    {
+      "in": [
+        "beast",
+        "tool"
+      ],
+      "out": "plough"
+    },
+    {
+      "in": [
+        "clay",
+        "tool"
+      ],
+      "out": "pottery"
+    },
+    {
+      "in": [
+        "seeds",
+        "tool"
+      ],
+      "out": "flour"
+    },
+    {
+      "in": [
+        "flour",
+        "water"
+      ],
+      "out": "dough"
+    },
+    {
+      "in": [
+        "dough",
+        "fire"
+      ],
+      "out": "bread"
+    },
+    {
+      "in": [
+        "bread",
+        "honey"
+      ],
+      "out": "sandwich"
+    },
+    {
+      "in": [
+        "bread",
+        "fire"
+      ],
+      "out": "toast"
+    },
+    {
+      "in": [
+        "tree",
+        "water"
+      ],
+      "out": "paper"
+    },
+    {
+      "in": [
+        "blood",
+        "paper"
+      ],
+      "out": "ink"
+    },
+    {
+      "in": [
+        "ink",
+        "paper"
+      ],
+      "out": "book"
+    },
+    {
+      "in": [
+        "book",
+        "wheel"
+      ],
+      "out": "printing_press"
+    },
+    {
+      "in": [
+        "paper",
+        "printing_press"
+      ],
+      "out": "newspaper"
+    },
+    {
+      "in": [
+        "glass",
+        "tool"
+      ],
+      "out": "glasses"
+    },
+    {
+      "in": [
+        "book",
+        "glasses"
+      ],
+      "out": "knowledge"
+    },
+    {
+      "in": [
+        "paper",
+        "mountain"
+      ],
+      "out": "map"
+    },
+    {
+      "in": [
+        "magnet",
+        "map"
+      ],
+      "out": "compass"
+    },
+    {
+      "in": [
+        "sand",
+        "wheel"
+      ],
+      "out": "clock"
+    },
+    {
+      "in": [
+        "clock",
+        "sun"
+      ],
+      "out": "calendar"
+    },
+    {
+      "in": [
+        "compass",
+        "ship"
+      ],
+      "out": "expedition"
+    },
+    {
+      "in": [
+        "metal",
+        "meteor"
+      ],
+      "out": "magnet"
+    },
+    {
+      "in": [
+        "metal",
+        "tool"
+      ],
+      "out": "wire"
+    },
+    {
+      "in": [
+        "lightning",
+        "metal"
+      ],
+      "out": "electricity"
+    },
+    {
+      "in": [
+        "electricity",
+        "fruit"
+      ],
+      "out": "battery"
+    },
+    {
+      "in": [
+        "battery",
+        "light_bulb"
+      ],
+      "out": "flashlight"
+    },
+    {
+      "in": [
+        "rainbow",
+        "light_bulb"
+      ],
+      "out": "disco"
+    },
+    {
+      "in": [
+        "battery",
+        "beast"
+      ],
+      "out": "electric_sheep"
+    },
+    {
+      "in": [
+        "electricity",
+        "fish"
+      ],
+      "out": "electric_eel"
+    },
+    {
+      "in": [
+        "coal",
+        "brick"
+      ],
+      "out": "furnace"
+    },
+    {
+      "in": [
+        "furnace",
+        "steam"
+      ],
+      "out": "steam_engine"
+    },
+    {
+      "in": [
+        "coal",
+        "metal"
+      ],
+      "out": "fuel"
+    },
+    {
+      "in": [
+        "energy",
+        "sand"
+      ],
+      "out": "silicon"
+    },
+    {
+      "in": [
+        "electricity",
+        "silicon"
+      ],
+      "out": "circuit"
+    },
+    {
+      "in": [
+        "electricity",
+        "glass"
+      ],
+      "out": "light_bulb"
+    },
+    {
+      "in": [
+        "glass",
+        "sun"
+      ],
+      "out": "rainbow"
+    },
+    {
+      "in": [
+        "beast",
+        "metal"
+      ],
+      "out": "golem"
+    },
+    {
+      "in": [
+        "electricity",
+        "sky"
+      ],
+      "out": "lightning"
+    },
+    {
+      "in": [
+        "ice",
+        "lava"
+      ],
+      "out": "stone"
+    },
+    {
+      "in": [
+        "circuit",
+        "electricity",
+        "silicon"
+      ],
+      "out": "computer"
+    },
+    {
+      "in": [
+        "cloud",
+        "computer",
+        "energy"
+      ],
+      "out": "internet"
+    },
+    {
+      "in": [
+        "computer",
+        "genie",
+        "internet"
+      ],
+      "out": "ai"
+    },
+    {
+      "in": [
+        "ai",
+        "ghost",
+        "internet"
+      ],
+      "out": "virtual_world"
+    },
+    {
+      "in": [
+        "computer",
+        "golem",
+        "metal"
+      ],
+      "out": "robot"
+    },
+    {
+      "in": [
+        "blood",
+        "life",
+        "robot"
+      ],
+      "out": "cyborg"
+    },
+    {
+      "in": [
+        "metal",
+        "steam_engine",
+        "wheel"
+      ],
+      "out": "train"
+    },
+    {
+      "in": [
+        "sea",
+        "tool",
+        "tree"
+      ],
+      "out": "ship"
+    },
+    {
+      "in": [
+        "fuel",
+        "metal",
+        "wheel"
+      ],
+      "out": "car"
+    },
+    {
+      "in": [
+        "bird",
+        "metal",
+        "steam_engine"
+      ],
+      "out": "airplane"
+    },
+    {
+      "in": [
+        "crystal",
+        "electricity",
+        "light_bulb"
+      ],
+      "out": "laser"
+    },
+    {
+      "in": [
+        "laser",
+        "light_bulb",
+        "mist"
+      ],
+      "out": "hologram"
+    },
+    {
+      "in": [
+        "black_hole",
+        "computer",
+        "crystal"
+      ],
+      "out": "quantum_computer"
+    },
+    {
+      "in": [
+        "cloud",
+        "electricity",
+        "metal"
+      ],
+      "out": "radio"
+    },
+    {
+      "in": [
+        "glass",
+        "internet",
+        "radio"
+      ],
+      "out": "phone"
+    },
+    {
+      "in": [
+        "electricity",
+        "glass",
+        "rainbow"
+      ],
+      "out": "camera"
+    },
+    {
+      "in": [
+        "camera",
+        "hologram",
+        "phone"
+      ],
+      "out": "selfie"
+    },
+    {
+      "in": [
+        "camera",
+        "electricity",
+        "radio"
+      ],
+      "out": "tv"
+    },
+    {
+      "in": [
+        "electricity",
+        "ice",
+        "metal"
+      ],
+      "out": "fridge"
+    },
+    {
+      "in": [
+        "coal",
+        "fire",
+        "sand"
+      ],
+      "out": "gunpowder"
+    },
+    {
+      "in": [
+        "fire",
+        "gunpowder",
+        "metal"
+      ],
+      "out": "bomb"
+    },
+    {
+      "in": [
+        "black_hole",
+        "energy",
+        "metal"
+      ],
+      "out": "reactor"
+    },
+    {
+      "in": [
+        "electricity",
+        "reactor",
+        "steam_engine"
+      ],
+      "out": "power_plant"
+    },
+    {
+      "in": [
+        "crystal",
+        "glass",
+        "life"
+      ],
+      "out": "microscope"
+    },
+    {
+      "in": [
+        "glass",
+        "metal",
+        "star"
+      ],
+      "out": "telescope"
+    },
+    {
+      "in": [
+        "elixir",
+        "life",
+        "microscope"
+      ],
+      "out": "vaccine"
+    },
+    {
+      "in": [
+        "elixir",
+        "flower",
+        "honey"
+      ],
+      "out": "medicine"
+    },
+    {
+      "in": [
+        "book",
+        "brick",
+        "life"
+      ],
+      "out": "university"
+    },
+    {
+      "in": [
+        "galaxy",
+        "mist",
+        "star"
+      ],
+      "out": "nebula"
+    },
+    {
+      "in": [
+        "life",
+        "meteor",
+        "nebula"
+      ],
+      "out": "alien"
+    },
+    {
+      "in": [
+        "alien",
+        "energy",
+        "metal"
+      ],
+      "out": "ufo"
+    },
+    {
+      "in": [
+        "energy",
+        "fuel",
+        "metal",
+        "sky"
+      ],
+      "out": "rocket"
+    },
+    {
+      "in": [
+        "electricity",
+        "metal",
+        "rocket",
+        "sky"
+      ],
+      "out": "satellite"
+    },
+    {
+      "in": [
+        "energy",
+        "rocket",
+        "satellite",
+        "sky"
+      ],
+      "out": "space_station"
+    },
+    {
+      "in": [
+        "earth",
+        "metal",
+        "moon",
+        "rocket"
+      ],
+      "out": "moon_base"
+    },
+    {
+      "in": [
+        "desert",
+        "earth",
+        "life",
+        "rocket"
+      ],
+      "out": "mars_colony"
+    },
+    {
+      "in": [
+        "moon",
+        "sky",
+        "star",
+        "telescope"
+      ],
+      "out": "galaxy"
+    },
+    {
+      "in": [
+        "black_hole",
+        "clock",
+        "crystal",
+        "quantum_computer"
+      ],
+      "out": "time_machine"
+    },
+    {
+      "in": [
+        "earth",
+        "gaia",
+        "mars_colony",
+        "water"
+      ],
+      "out": "terraforming"
+    },
+    {
+      "in": [
+        "ai",
+        "internet",
+        "quantum_computer",
+        "virtual_world"
+      ],
+      "out": "technological_singularity"
+    },
+    {
+      "in": [
+        "crystal",
+        "reactor",
+        "satellite",
+        "space_station",
+        "sun"
+      ],
+      "out": "dyson_sphere"
+    },
+    {
+      "in": [
+        "silicon",
+        "sun"
+      ],
+      "out": "solar_panel"
+    },
+    {
+      "in": [
+        "air",
+        "tool"
+      ],
+      "out": "fan"
+    },
+    {
+      "in": [
+        "metal",
+        "wheel"
+      ],
+      "out": "gear"
+    },
+    {
+      "in": [
+        "fire",
+        "metal"
+      ],
+      "out": "forge"
+    },
+    {
+      "in": [
+        "metal",
+        "wire"
+      ],
+      "out": "cable"
+    },
+    {
+      "in": [
+        "glass",
+        "metal"
+      ],
+      "out": "mirror"
+    },
+    {
+      "in": [
+        "mirror",
+        "ghost"
+      ],
+      "out": "fear"
+    },
+    {
+      "in": [
+        "camera",
+        "clock"
+      ],
+      "out": "surveillance"
+    },
+    {
+      "in": [
+        "clock",
+        "computer"
+      ],
+      "out": "alarm_clock"
+    },
+    {
+      "in": [
+        "dough",
+        "fruit"
+      ],
+      "out": "pie"
+    },
+    {
+      "in": [
+        "glass",
+        "fruit"
+      ],
+      "out": "juice"
+    },
+    {
+      "in": [
+        "flower",
+        "glass"
+      ],
+      "out": "perfume"
+    },
+    {
+      "in": [
+        "magnet",
+        "electricity"
+      ],
+      "out": "speaker"
+    },
+    {
+      "in": [
+        "speaker",
+        "internet"
+      ],
+      "out": "podcast"
+    },
+    {
+      "in": [
+        "wire",
+        "speaker"
+      ],
+      "out": "microphone"
+    },
+    {
+      "in": [
+        "forge",
+        "metal"
+      ],
+      "out": "shield"
+    },
+    {
+      "in": [
+        "metal",
+        "furnace"
+      ],
+      "out": "steel"
+    },
+    {
+      "in": [
+        "steel",
+        "wheel"
+      ],
+      "out": "bicycle"
+    },
+    {
+      "in": [
+        "steel",
+        "ship"
+      ],
+      "out": "battleship"
+    },
+    {
+      "in": [
+        "steel",
+        "car"
+      ],
+      "out": "tank"
+    },
+    {
+      "in": [
+        "electricity",
+        "water"
+      ],
+      "out": "hydrogen"
+    },
+    {
+      "in": [
+        "hydrogen",
+        "air"
+      ],
+      "out": "airship"
+    },
+    {
+      "in": [
+        "steel",
+        "clock"
+      ],
+      "out": "wristwatch"
+    },
+    {
+      "in": [
+        "laser",
+        "glass"
+      ],
+      "out": "fiber_optics"
+    },
+    {
+      "in": [
+        "computer",
+        "fridge"
+      ],
+      "out": "datacenter"
+    },
+    {
+      "in": [
+        "datacenter",
+        "internet"
+      ],
+      "out": "cloud_storage"
+    },
+    {
+      "in": [
+        "phone",
+        "camera"
+      ],
+      "out": "video_call"
+    },
+    {
+      "in": [
+        "phone",
+        "internet"
+      ],
+      "out": "social_network"
+    },
+    {
+      "in": [
+        "social_network",
+        "selfie"
+      ],
+      "out": "influencer"
+    },
+    {
+      "in": [
+        "gold",
+        "paper"
+      ],
+      "out": "banknote"
+    },
+    {
+      "in": [
+        "banknote",
+        "computer"
+      ],
+      "out": "crypto"
+    },
+    {
+      "in": [
+        "crypto",
+        "datacenter"
+      ],
+      "out": "mining_farm"
+    },
+    {
+      "in": [
+        "phone",
+        "computer"
+      ],
+      "out": "app"
+    },
+    {
+      "in": [
+        "app",
+        "social_network"
+      ],
+      "out": "like"
+    },
+    {
+      "in": [
+        "like",
+        "influencer"
+      ],
+      "out": "fame"
+    },
+    {
+      "in": [
+        "computer",
+        "tv"
+      ],
+      "out": "game_console"
+    },
+    {
+      "in": [
+        "game_console",
+        "ai"
+      ],
+      "out": "npc"
+    },
+    {
+      "in": [
+        "game_console",
+        "internet"
+      ],
+      "out": "online_game"
+    },
+    {
+      "in": [
+        "banknote",
+        "online_game"
+      ],
+      "out": "microtransaction"
+    },
+    {
+      "in": [
+        "seeds",
+        "fire"
+      ],
+      "out": "coffee"
+    },
+    {
+      "in": [
+        "coffee",
+        "computer",
+        "knowledge"
+      ],
+      "out": "programmer"
+    },
+    {
+      "in": [
+        "programmer",
+        "internet",
+        "coffee"
+      ],
+      "out": "open_source"
+    },
+    {
+      "in": [
+        "ai",
+        "robot",
+        "internet"
+      ],
+      "out": "chatbot"
+    },
+    {
+      "in": [
+        "chatbot",
+        "social_network",
+        "fame"
+      ],
+      "out": "fake_news"
+    },
+    {
+      "in": [
+        "camera",
+        "ai",
+        "phone"
+      ],
+      "out": "face_recognition"
+    },
+    {
+      "in": [
+        "satellite",
+        "camera",
+        "internet"
+      ],
+      "out": "gps"
+    },
+    {
+      "in": [
+        "gps",
+        "car",
+        "ai"
+      ],
+      "out": "autopilot"
+    },
+    {
+      "in": [
+        "rocket",
+        "banknote",
+        "autopilot"
+      ],
+      "out": "space_tourism"
+    },
+    {
+      "in": [
+        "fan",
+        "camera",
+        "battery"
+      ],
+      "out": "drone"
+    },
+    {
+      "in": [
+        "computer",
+        "forge",
+        "laser"
+      ],
+      "out": "printer_3d"
+    },
+    {
+      "in": [
+        "printer_3d",
+        "ai",
+        "steel"
+      ],
+      "out": "nanobots"
+    },
+    {
+      "in": [
+        "microscope",
+        "vaccine",
+        "ai"
+      ],
+      "out": "gene_editing"
+    },
+    {
+      "in": [
+        "gene_editing",
+        "dinosaur",
+        "university"
+      ],
+      "out": "jurassic_park"
+    },
+    {
+      "in": [
+        "gene_editing",
+        "fruit",
+        "knowledge"
+      ],
+      "out": "gmo"
+    },
+    {
+      "in": [
+        "university",
+        "internet",
+        "book"
+      ],
+      "out": "mooc"
+    },
+    {
+      "in": [
+        "glasses",
+        "book",
+        "knowledge"
+      ],
+      "out": "science"
+    },
+    {
+      "in": [
+        "science",
+        "banknote",
+        "university"
+      ],
+      "out": "research_grant"
+    },
+    {
+      "in": [
+        "banknote",
+        "clock",
+        "printing_press"
+      ],
+      "out": "bureaucracy"
+    },
+    {
+      "in": [
+        "coffee",
+        "clock",
+        "banknote"
+      ],
+      "out": "coffee_shop"
+    },
+    {
+      "in": [
+        "microphone",
+        "speaker",
+        "radio"
+      ],
+      "out": "radio_station"
+    },
+    {
+      "in": [
+        "sandwich",
+        "coffee",
+        "clock"
+      ],
+      "out": "breakfast"
+    },
+    {
+      "in": [
+        "telescope",
+        "university",
+        "science"
+      ],
+      "out": "observatory"
+    },
+    {
+      "in": [
+        "observatory",
+        "galaxy",
+        "ai"
+      ],
+      "out": "seti"
+    },
+    {
+      "in": [
+        "vaccine",
+        "medicine",
+        "university"
+      ],
+      "out": "clinical_trials"
+    },
+    {
+      "in": [
+        "electricity",
+        "water",
+        "metal"
+      ],
+      "out": "hydro_plant"
+    },
+    {
+      "in": [
+        "ai",
+        "phone",
+        "gps",
+        "banknote"
+      ],
+      "out": "ride_hailing"
+    },
+    {
+      "in": [
+        "robot",
+        "ai",
+        "steel",
+        "battery"
+      ],
+      "out": "android"
+    },
+    {
+      "in": [
+        "quantum_computer",
+        "ai",
+        "datacenter",
+        "internet"
+      ],
+      "out": "metaverse"
+    },
+    {
+      "in": [
+        "satellite",
+        "rocket",
+        "banknote",
+        "sky"
+      ],
+      "out": "satellite_internet"
+    },
+    {
+      "in": [
+        "gene_editing",
+        "vaccine",
+        "ai",
+        "university"
+      ],
+      "out": "immortality"
+    },
+    {
+      "in": [
+        "banknote",
+        "datacenter",
+        "crypto",
+        "internet"
+      ],
+      "out": "fintech"
+    },
+    {
+      "in": [
+        "tv",
+        "microphone",
+        "speaker",
+        "fame"
+      ],
+      "out": "talk_show"
+    },
+    {
+      "in": [
+        "game_console",
+        "virtual_world",
+        "hologram",
+        "internet"
+      ],
+      "out": "full_dive"
+    },
+    {
+      "in": [
+        "time_machine",
+        "ai",
+        "clock",
+        "philosophers_stone"
+      ],
+      "out": "paradox"
+    },
+    {
+      "in": [
+        "terraforming",
+        "gaia",
+        "sun",
+        "water"
+      ],
+      "out": "eden"
+    },
+    {
+      "in": [
+        "ai",
+        "quantum_computer",
+        "time_machine",
+        "black_hole",
+        "philosophers_stone"
+      ],
+      "out": "gods_engine"
+    },
+    {
+      "in": [
+        "dyson_sphere",
+        "ai",
+        "reactor",
+        "black_hole",
+        "energy"
+      ],
+      "out": "stellar_engineering"
+    },
+    {
+      "in": [
+        "robot",
+        "ai",
+        "cyborg",
+        "gene_editing",
+        "internet"
+      ],
+      "out": "posthuman"
+    },
+    {
+      "in": [
+        "banknote",
+        "crypto",
+        "fintech",
+        "ai",
+        "datacenter"
+      ],
+      "out": "economic_singularity"
+    },
+    {
+      "in": [
+        "game_console",
+        "full_dive",
+        "hologram",
+        "ai",
+        "virtual_world"
+      ],
+      "out": "simulation_escape"
+    }
   ]
 }

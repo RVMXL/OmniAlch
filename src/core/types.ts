@@ -59,6 +59,8 @@ export interface SaveData {
   v: number;
   lang: Lang;
   sound: boolean;
+  /** library shows personal (procedural/AI) hybrids */
+  showPersonal: boolean;
   points: number;
   upgrades: Upgrades;
   discovered: string[];
