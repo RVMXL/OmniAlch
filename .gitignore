@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Logs & misc
+*.log
+.DS_Store
+
+# Android build artifacts (regenerated in CI)
+android/app/build/
+android/.gradle/
+android/build/
+android/local.properties
+android/capacitor-cordova-android-plugins/
+android/app/src/main/assets/public/
+
+# Signing keys — never commit. Keys live only in GitHub Secrets.
+*.keystore
+*.jks
+*.p12
+*.pem
+keystore/
+secrets/

@@ -1,0 +1,11 @@
+{
+  "appId": "com.rvmxl.omnialch",
+  "appName": "OmniAlch",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
