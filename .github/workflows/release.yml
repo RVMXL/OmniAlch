@@ -1,0 +1,125 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ github.ref_type == 'tag' && github.ref_name || 'dev' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate recipe base
+        run: node scripts/validateRecipes.js --ci
+
+      - name: Typecheck
+        run: npm run check
+
+      - name: Build web bundle
+        run: npm run build
+
+      - name: Pack web build
+        run: |
+          mkdir -p output
+          (cd dist && zip -qr ../output/OmniAlch-web-${VERSION}.zip .)
+        env:
+          VERSION: ${{ github.ref_type == 'tag' && github.ref_name || format('dev-{0}', github.run_number) }}
+
+      - name: Sync Capacitor Android platform
+        run: npx cap sync android
+
+      - name: Stamp Android version from tag
+        run: |
+          VER="${{ github.ref_type == 'tag' && github.ref_name || format('dev-{0}', github.run_number) }}"
+          VER="${VER#v}"
+          sed -i "s/versionCode .*/versionCode ${{ github.run_number }}/" android/app/build.gradle
+          sed -i "s/versionName \".*\"/versionName \"$VER\"/" android/app/build.gradle
+          grep -n "versionCode\|versionName" android/app/build.gradle
+
+      - name: Decode signing keystore
+        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/omnialch.p12"
+
+      - name: Build release APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Sign APK
+        run: |
+          BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n1)"
+          echo "Using build-tools: $BT"
+          "$BT/zipalign" -f 4 \
+            android/app/build/outputs/apk/release/app-release-unsigned.apk \
+            output/OmniAlch-${{ github.ref_type == 'tag' && github.ref_name || format('dev-{0}', github.run_number) }}-aligned.apk
+          "$BT/apksigner" sign \
+            --ks "$RUNNER_TEMP/omnialch.p12" \
+            --ks-key-alias "${{ secrets.KEY_ALIAS }}" \
+            --ks-pass "pass:${{ secrets.KEYSTORE_PASSWORD }}" \
+            --key-pass "pass:${{ secrets.KEY_PASSWORD }}" \
+            --out output/OmniAlch-${{ github.ref_type == 'tag' && github.ref_name || format('dev-{0}', github.run_number) }}.apk \
+            output/OmniAlch-${{ github.ref_type == 'tag' && github.ref_name || format('dev-{0}', github.run_number) }}-aligned.apk
+          rm -f output/*-aligned.apk
+          "$BT/apksigner" verify output/OmniAlch-*.apk
+          sha256sum output/*
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: omnialch-builds
+          path: output/
+          retention-days: 14
+
+      - name: Create GitHub Release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            output/OmniAlch-*.apk
+            output/OmniAlch-web-*.zip
+          body: |
+            **English** · Russian version: [CHANGELOG.ru.md](https://github.com/RVMXL/OmniAlch/blob/main/CHANGELOG.ru.md)
+
+            Initial release of OmniAlch — an endless mystical alchemy puzzle.
+
+            ### Features
+            - Hybrid synthesis engine: canonical recipes first, then a deterministic procedural layer that invents never-seen hybrids for any 2–5 element combination — fully offline
+            - Start pack "Epoch of Nature": 96 elements, 92 recipes (including 3-, 4- and 5-slot combinations)
+            - Altar upgrades: 2 → 3 → 4 → 5 synthesis slots, Oracle hints, Catalyst for rare hybrids
+            - Aether points, epoch progress and closing bonuses
+            - Encyclopedia of canonical elements plus your personal hybrid forge
+            - RU / EN localization, save export/import (.json), localStorage persistence
+            - Optional AI layer: any OpenAI-compatible endpoint (disabled by default)
+            - Drag-and-drop + tap crafting, particle effects, Web Audio synth sounds
+
+            ### Assets
+            - `OmniAlch-vX.Y.Z.apk` — signed Android build (install it; future updates install over it without uninstalling — same signature)
+            - `OmniAlch-web-vX.Y.Z.zip` — static web build, open `index.html` in any browser or host it anywhere
+
+            ### Install
+            1. Download the APK and open it (allow installing from this source when prompted).
+            2. Updates: install the newer APK on top — progress is kept in local storage.
