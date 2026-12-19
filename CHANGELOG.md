@@ -5,6 +5,14 @@
 All notable changes to OmniAlch are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.3.1] — 2026-12-19
+
+### Security
+- Build dependencies updated to patched versions via npm overrides: `tar` → 8.1.10, `glob` → 14.0.9 (under `@electron/asar`), `minimatch` → 11.0.19, `semver` → 7.8.6. Resolves all 21 Dependabot alerts (18 node-tar path-traversal/DoS advisories, 2 minimatch, 1 glob). Development dependencies only — the runtime packages shipped inside the apps are unaffected. `npm audit` is now clean.
+
+### Changed
+- Android: landscape mode is now fully immersive — the status and navigation bars are hidden; swipe from the screen edge to bring them back temporarily (they overlay the game and auto-hide again). In portrait the bars stay visible, painted in the game background color.
+
 ## [1.3.0] — 2026-12-19
 
 ### Added
