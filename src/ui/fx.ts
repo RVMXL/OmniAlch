@@ -103,9 +103,14 @@ export class Fx {
         ctx.textBaseline = 'middle';
         ctx.fillText(p.emoji, 0, 0);
       } else {
-        ctx.shadowColor = p.color;
-        ctx.shadowBlur = 8;
+        // soft halo + core instead of ctx.shadowBlur — shadowBlur is a heavy
+        // GPU operation on mobile and heated devices during bursts
         ctx.fillStyle = p.color;
+        ctx.globalAlpha = alpha * 0.25;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = alpha;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();

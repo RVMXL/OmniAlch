@@ -337,7 +337,12 @@ export class App {
   }
 
   private updateHintButton(): void {
-    this.refs.btnHint.textContent = `🔮 ${t(this.lang, 'hint_button')} · ${HINT_COST}✦`;
+    const banked = this.prog.state.hintBank.length;
+    this.refs.btnHint.textContent =
+      `🔮 ${t(this.lang, 'hint_button')} · ${HINT_COST}✦` + (banked ? ` · 📜${banked}` : '');
+    const title = banked ? t(this.lang, 'hint_bank', { n: banked }) : t(this.lang, 'hint_button');
+    this.refs.btnHint.title = title;
+    this.refs.btnHint.setAttribute('aria-label', title);
   }
 
   // ---------- synthesis ----------
@@ -415,6 +420,7 @@ export class App {
       if (!s.personal.some((p) => p.id === el.id) && el.personal) s.personal.push(el);
     }
 
+    this.cleanHintBank();
     persistSave(s);
     this.slots = this.slots.map(() => null);
     this.renderAll();
@@ -451,6 +457,17 @@ export class App {
     if (gained > 0) this.renderHeader();
   }
 
+  /** Drop banked hints whose recipe has already been crafted (by any means). */
+  private cleanHintBank(): void {
+    const s = this.prog.state;
+    if (!s.hintBank.length) return;
+    const discovered = new Set(s.discovered);
+    s.hintBank = s.hintBank.filter((key) => {
+      const out = this.engine.canonicalLookup(key.split('+'));
+      return !!out && !discovered.has(out.id);
+    });
+  }
+
   private useHint(): void {
     if (!this.prog.spendHint()) {
       this.toast(t(this.lang, 'not_enough'));
@@ -466,9 +483,13 @@ export class App {
       persistSave(this.prog.state);
       return;
     }
+    // the bought hint goes into the bank: the Oracle reveals it now, and the
+    // Homunculus spends it later — regardless of slot-tier progress
+    this.prog.state.hintBank.push(SynthesisEngine.comboKey(hint));
     sfx.hint();
     persistSave(this.prog.state);
     this.renderHeader();
+    this.updateHintButton();
     const names = hint.map((id) => this.engine.name(id, this.lang)).join(' + ');
     this.toast(`🔮 ${names}`);
   }
@@ -493,7 +514,31 @@ export class App {
       return;
     }
 
-    // Endgame assist: tiers whose canonical recipes are (almost) all crafted.
+    // 1) Spend banked Oracle hints first — regardless of tier progress.
+    this.cleanHintBank();
+    const bank = s.hintBank;
+    const knownOut = new Set(s.discovered);
+    for (let i = 0; i < bank.length; i++) {
+      const ins = bank[i].split('+');
+      const out = this.engine.canonicalLookup(ins);
+      if (!out || knownOut.has(out.id)) continue;
+      if (!ins.every((id) => knownOut.has(id))) continue;
+      const missing = ins.filter((id) => !inAltar.has(id));
+      if (!missing.length || missing.length > take) continue;
+      // the altar must not hold unrelated elements — otherwise the exact
+      // completion would never synthesize into the recipe
+      if (![...inAltar].every((id) => ins.includes(id))) continue;
+      bank.splice(i, 1);
+      for (const id of missing) this.addToFirstSlot(id);
+      const names = ins.map((id) => this.engine.name(id, this.lang)).join(' + ');
+      this.setStatus(`⏩ 🔮 ${names}`);
+      sfx.place();
+      this.updateHintButton();
+      persistSave(s);
+      return;
+    }
+
+    // 2) Endgame assist: tiers whose canonical recipes are (almost) all crafted.
     const smart = this.engine.smartTiers(s.discovered, HOMUNCULUS_SMART_THRESHOLD);
     const candidates = this.engine
       .openRecipes(s.discovered)

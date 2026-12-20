@@ -1,0 +1,1251 @@
+{
+  "epoch": {
+    "en": "Epoch of Humankind",
+    "ru": "Эпоха Человека"
+  },
+  "elements": [
+    {
+      "id": "human",
+      "en": "Human",
+      "ru": "Человек",
+      "icon": "🧑",
+      "category": "Life",
+      "rarity": "common",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 1,
+        "life": 3,
+        "magic": 0
+      }
+    },
+    {
+      "id": "hunter",
+      "en": "Hunter",
+      "ru": "Охотник",
+      "icon": "🏹",
+      "category": "Life",
+      "rarity": "common",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 1,
+        "life": 3,
+        "magic": 0
+      }
+    },
+    {
+      "id": "fisher",
+      "en": "Fisher",
+      "ru": "Рыболов",
+      "icon": "🎣",
+      "category": "Life",
+      "rarity": "common",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 1,
+        "life": 3,
+        "magic": 0
+      }
+    },
+    {
+      "id": "farmer",
+      "en": "Farmer",
+      "ru": "Земледелец",
+      "icon": "👨‍🌾",
+      "category": "Life",
+      "rarity": "common",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 2,
+        "life": 3,
+        "magic": 0
+      }
+    },
+    {
+      "id": "baker",
+      "en": "Baker",
+      "ru": "Пекарь",
+      "icon": "🥖",
+      "category": "Life",
+      "rarity": "common",
+      "tags": {
+        "state": 1,
+        "temp": 2,
+        "tech": 1,
+        "life": 2,
+        "magic": 0
+      }
+    },
+    {
+      "id": "miner",
+      "en": "Miner",
+      "ru": "Шахтёр",
+      "icon": "⛏️",
+      "category": "Technology",
+      "rarity": "common",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 2,
+        "life": 2,
+        "magic": 0
+      }
+    },
+    {
+      "id": "blacksmith",
+      "en": "Blacksmith",
+      "ru": "Кузнец",
+      "icon": "🔨",
+      "category": "Technology",
+      "rarity": "common",
+      "tags": {
+        "state": 3,
+        "temp": 2,
+        "tech": 2,
+        "life": 2,
+        "magic": 0
+      }
+    },
+    {
+      "id": "sword",
+      "en": "Sword",
+      "ru": "Меч",
+      "icon": "🗡️",
+      "category": "Technology",
+      "rarity": "common",
+      "tags": {
+        "state": 3,
+        "temp": 1,
+        "tech": 2,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "warrior",
+      "en": "Warrior",
+      "ru": "Воин",
+      "icon": "⚔️",
+      "category": "Life",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 2,
+        "tech": 1,
+        "life": 2,
+        "magic": 1
+      }
+    },
+    {
+      "id": "knight",
+      "en": "Knight",
+      "ru": "Рыцарь",
+      "icon": "⚜️",
+      "category": "Life",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 2,
+        "tech": 2,
+        "life": 2,
+        "magic": 1
+      }
+    },
+    {
+      "id": "dragonslayer",
+      "en": "Dragonslayer",
+      "ru": "Змееборец",
+      "icon": "🔱",
+      "category": "Life",
+      "rarity": "epic",
+      "tags": {
+        "state": 1,
+        "temp": 2,
+        "tech": 1,
+        "life": 2,
+        "magic": 2
+      }
+    },
+    {
+      "id": "sailor",
+      "en": "Sailor",
+      "ru": "Моряк",
+      "icon": "⚓",
+      "category": "Life",
+      "rarity": "common",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 2,
+        "life": 2,
+        "magic": 0
+      }
+    },
+    {
+      "id": "captain",
+      "en": "Captain",
+      "ru": "Капитан",
+      "icon": "🎖️",
+      "category": "Life",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 3,
+        "life": 2,
+        "magic": 0
+      }
+    },
+    {
+      "id": "pirate",
+      "en": "Pirate",
+      "ru": "Пират",
+      "icon": "🏴‍☠️",
+      "category": "Life",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 2,
+        "life": 2,
+        "magic": 1
+      }
+    },
+    {
+      "id": "explorer",
+      "en": "Explorer",
+      "ru": "Путешественник",
+      "icon": "🧭",
+      "category": "Life",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 2,
+        "life": 2,
+        "magic": 1
+      }
+    },
+    {
+      "id": "merchant",
+      "en": "Merchant",
+      "ru": "Купец",
+      "icon": "💰",
+      "category": "Life",
+      "rarity": "common",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 2,
+        "life": 2,
+        "magic": 0
+      }
+    },
+    {
+      "id": "noble",
+      "en": "Noble",
+      "ru": "Дворянин",
+      "icon": "🎩",
+      "category": "Life",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 1,
+        "life": 2,
+        "magic": 1
+      }
+    },
+    {
+      "id": "king",
+      "en": "King",
+      "ru": "Король",
+      "icon": "👑",
+      "category": "Life",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 1,
+        "life": 2,
+        "magic": 1
+      }
+    },
+    {
+      "id": "bard",
+      "en": "Bard",
+      "ru": "Бард",
+      "icon": "🎻",
+      "category": "Life",
+      "rarity": "common",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 1,
+        "life": 3,
+        "magic": 1
+      }
+    },
+    {
+      "id": "poet",
+      "en": "Poet",
+      "ru": "Поэт",
+      "icon": "📜",
+      "category": "Life",
+      "rarity": "common",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 1,
+        "life": 3,
+        "magic": 1
+      }
+    },
+    {
+      "id": "singer",
+      "en": "Singer",
+      "ru": "Певец",
+      "icon": "🎤",
+      "category": "Life",
+      "rarity": "common",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 1,
+        "life": 3,
+        "magic": 1
+      }
+    },
+    {
+      "id": "actor",
+      "en": "Actor",
+      "ru": "Актёр",
+      "icon": "🎭",
+      "category": "Life",
+      "rarity": "common",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 1,
+        "life": 3,
+        "magic": 1
+      }
+    },
+    {
+      "id": "artist",
+      "en": "Artist",
+      "ru": "Художник",
+      "icon": "🎨",
+      "category": "Life",
+      "rarity": "common",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 1,
+        "life": 3,
+        "magic": 1
+      }
+    },
+    {
+      "id": "writer",
+      "en": "Writer",
+      "ru": "Писатель",
+      "icon": "✍️",
+      "category": "Life",
+      "rarity": "common",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 2,
+        "life": 3,
+        "magic": 1
+      }
+    },
+    {
+      "id": "journalist",
+      "en": "Journalist",
+      "ru": "Журналист",
+      "icon": "📰",
+      "category": "Life",
+      "rarity": "common",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 2,
+        "life": 3,
+        "magic": 0
+      }
+    },
+    {
+      "id": "student",
+      "en": "Student",
+      "ru": "Студент",
+      "icon": "🎒",
+      "category": "Life",
+      "rarity": "common",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 2,
+        "life": 3,
+        "magic": 0
+      }
+    },
+    {
+      "id": "professor",
+      "en": "Professor",
+      "ru": "Профессор",
+      "icon": "🎓",
+      "category": "Life",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 2,
+        "life": 3,
+        "magic": 1
+      }
+    },
+    {
+      "id": "scientist",
+      "en": "Scientist",
+      "ru": "Учёный",
+      "icon": "🔬",
+      "category": "Life",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 3,
+        "life": 2,
+        "magic": 0
+      }
+    },
+    {
+      "id": "engineer",
+      "en": "Engineer",
+      "ru": "Инженер",
+      "icon": "⚙️",
+      "category": "Technology",
+      "rarity": "common",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 3,
+        "life": 1,
+        "magic": 0
+      }
+    },
+    {
+      "id": "astronomer",
+      "en": "Astronomer",
+      "ru": "Астроном",
+      "icon": "🔭",
+      "category": "Cosmos",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 2,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "cosmonaut",
+      "en": "Cosmonaut",
+      "ru": "Космонавт",
+      "icon": "🚀",
+      "category": "Cosmos",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 3,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "time_traveler",
+      "en": "Time Traveler",
+      "ru": "Путешественник во времени",
+      "icon": "🕰️",
+      "category": "Cosmos",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 2,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "doctor",
+      "en": "Doctor",
+      "ru": "Врач",
+      "icon": "⚕️",
+      "category": "Life",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 2,
+        "life": 3,
+        "magic": 0
+      }
+    },
+    {
+      "id": "hacker",
+      "en": "Hacker",
+      "ru": "Хакер",
+      "icon": "💻",
+      "category": "Technology",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 3,
+        "life": 2,
+        "magic": 1
+      }
+    },
+    {
+      "id": "potter",
+      "en": "Potter",
+      "ru": "Гончар",
+      "icon": "🏺",
+      "category": "Technology",
+      "rarity": "common",
+      "tags": {
+        "state": 3,
+        "temp": 2,
+        "tech": 1,
+        "life": 2,
+        "magic": 0
+      }
+    },
+    {
+      "id": "statue",
+      "en": "Statue",
+      "ru": "Статуя",
+      "icon": "🗿",
+      "category": "Life",
+      "rarity": "common",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 1,
+        "life": 1,
+        "magic": 0
+      }
+    },
+    {
+      "id": "dog",
+      "en": "Dog",
+      "ru": "Собака",
+      "icon": "🐕",
+      "category": "Life",
+      "rarity": "common",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 0,
+        "life": 3,
+        "magic": 0
+      }
+    },
+    {
+      "id": "friendship",
+      "en": "Friendship",
+      "ru": "Дружба",
+      "icon": "🤝",
+      "category": "Life",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 0,
+        "life": 3,
+        "magic": 0
+      }
+    },
+    {
+      "id": "thief",
+      "en": "Thief",
+      "ru": "Вор",
+      "icon": "🥷",
+      "category": "Life",
+      "rarity": "common",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 1,
+        "life": 2,
+        "magic": 1
+      }
+    },
+    {
+      "id": "alchemist",
+      "en": "Alchemist",
+      "ru": "Алхимик",
+      "icon": "⚗️",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 2,
+        "life": 2,
+        "magic": 2
+      }
+    },
+    {
+      "id": "mage",
+      "en": "Mage",
+      "ru": "Маг",
+      "icon": "🧙",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 1,
+        "life": 2,
+        "magic": 3
+      }
+    },
+    {
+      "id": "necromancer",
+      "en": "Necromancer",
+      "ru": "Некромант",
+      "icon": "💀",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "lich",
+      "en": "Lich",
+      "ru": "Лич",
+      "icon": "🦴",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "medium",
+      "en": "Medium",
+      "ru": "Медиум",
+      "icon": "🧿",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 0,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "monk",
+      "en": "Monk",
+      "ru": "Монах",
+      "icon": "🪷",
+      "category": "Mysticism",
+      "rarity": "common",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 0,
+        "life": 2,
+        "magic": 2
+      }
+    },
+    {
+      "id": "saint",
+      "en": "Saint",
+      "ru": "Святой",
+      "icon": "😇",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 0,
+        "life": 2,
+        "magic": 3
+      }
+    },
+    {
+      "id": "prophet",
+      "en": "Prophet",
+      "ru": "Пророк",
+      "icon": "🕊️",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 0,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "vampire_hunter",
+      "en": "Vampire Hunter",
+      "ru": "Охотник на вампиров",
+      "icon": "🧄",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 0,
+        "life": 2,
+        "magic": 2
+      }
+    },
+    {
+      "id": "dragonrider",
+      "en": "Dragon Rider",
+      "ru": "Всадник дракона",
+      "icon": "🐲",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 2,
+        "tech": 0,
+        "life": 2,
+        "magic": 3
+      }
+    },
+    {
+      "id": "demigod",
+      "en": "Demigod",
+      "ru": "Полубог",
+      "icon": "🦸",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 1,
+        "life": 2,
+        "magic": 3
+      }
+    },
+    {
+      "id": "king_arthur",
+      "en": "King Arthur",
+      "ru": "Король Артур",
+      "icon": "♞",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 1,
+        "life": 2,
+        "magic": 3
+      }
+    },
+    {
+      "id": "creator",
+      "en": "Creator",
+      "ru": "Создатель",
+      "icon": "🌟",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 1,
+        "life": 2,
+        "magic": 3
+      }
+    },
+    {
+      "id": "civilization",
+      "en": "Civilization",
+      "ru": "Цивилизация",
+      "icon": "🏛️",
+      "category": "Life",
+      "rarity": "epic",
+      "tags": {
+        "state": 2,
+        "temp": 1,
+        "tech": 3,
+        "life": 3,
+        "magic": 0
+      }
+    },
+    {
+      "id": "humanity",
+      "en": "Humanity",
+      "ru": "Человечество",
+      "icon": "🌐",
+      "category": "Life",
+      "rarity": "epic",
+      "tags": {
+        "state": 2,
+        "temp": 1,
+        "tech": 2,
+        "life": 3,
+        "magic": 0
+      }
+    },
+    {
+      "id": "equilibrium",
+      "en": "Equilibrium",
+      "ru": "Равновесие",
+      "icon": "☯️",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 2,
+        "temp": 1,
+        "tech": 1,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "avatar",
+      "en": "Avatar",
+      "ru": "Аватар",
+      "icon": "🧘",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 2,
+        "temp": 3,
+        "tech": 1,
+        "life": 2,
+        "magic": 3
+      }
+    }
+  ],
+  "recipes": [
+    {
+      "in": [
+        "beast",
+        "life"
+      ],
+      "out": "human"
+    },
+    {
+      "in": [
+        "human",
+        "beast"
+      ],
+      "out": "hunter"
+    },
+    {
+      "in": [
+        "human",
+        "fish"
+      ],
+      "out": "fisher"
+    },
+    {
+      "in": [
+        "human",
+        "grass"
+      ],
+      "out": "farmer"
+    },
+    {
+      "in": [
+        "human",
+        "bread"
+      ],
+      "out": "baker"
+    },
+    {
+      "in": [
+        "human",
+        "coal"
+      ],
+      "out": "miner"
+    },
+    {
+      "in": [
+        "human",
+        "forge"
+      ],
+      "out": "blacksmith"
+    },
+    {
+      "in": [
+        "blacksmith",
+        "steel"
+      ],
+      "out": "sword"
+    },
+    {
+      "in": [
+        "human",
+        "sword"
+      ],
+      "out": "warrior"
+    },
+    {
+      "in": [
+        "warrior",
+        "shield"
+      ],
+      "out": "knight"
+    },
+    {
+      "in": [
+        "knight",
+        "dragon"
+      ],
+      "out": "dragonslayer"
+    },
+    {
+      "in": [
+        "human",
+        "ship"
+      ],
+      "out": "sailor"
+    },
+    {
+      "in": [
+        "sailor",
+        "map"
+      ],
+      "out": "captain"
+    },
+    {
+      "in": [
+        "sailor",
+        "treasure"
+      ],
+      "out": "pirate"
+    },
+    {
+      "in": [
+        "human",
+        "map"
+      ],
+      "out": "explorer"
+    },
+    {
+      "in": [
+        "human",
+        "banknote"
+      ],
+      "out": "merchant"
+    },
+    {
+      "in": [
+        "human",
+        "jewelry"
+      ],
+      "out": "noble"
+    },
+    {
+      "in": [
+        "noble",
+        "gold"
+      ],
+      "out": "king"
+    },
+    {
+      "in": [
+        "human",
+        "music"
+      ],
+      "out": "bard"
+    },
+    {
+      "in": [
+        "human",
+        "muse"
+      ],
+      "out": "poet"
+    },
+    {
+      "in": [
+        "human",
+        "echo",
+        "music"
+      ],
+      "out": "singer"
+    },
+    {
+      "in": [
+        "human",
+        "mask"
+      ],
+      "out": "actor"
+    },
+    {
+      "in": [
+        "human",
+        "paint"
+      ],
+      "out": "artist"
+    },
+    {
+      "in": [
+        "human",
+        "book"
+      ],
+      "out": "writer"
+    },
+    {
+      "in": [
+        "human",
+        "newspaper"
+      ],
+      "out": "journalist"
+    },
+    {
+      "in": [
+        "human",
+        "university"
+      ],
+      "out": "student"
+    },
+    {
+      "in": [
+        "student",
+        "knowledge"
+      ],
+      "out": "professor"
+    },
+    {
+      "in": [
+        "human",
+        "science"
+      ],
+      "out": "scientist"
+    },
+    {
+      "in": [
+        "human",
+        "gear"
+      ],
+      "out": "engineer"
+    },
+    {
+      "in": [
+        "human",
+        "telescope"
+      ],
+      "out": "astronomer"
+    },
+    {
+      "in": [
+        "human",
+        "rocket"
+      ],
+      "out": "cosmonaut"
+    },
+    {
+      "in": [
+        "human",
+        "time_machine"
+      ],
+      "out": "time_traveler"
+    },
+    {
+      "in": [
+        "human",
+        "medicine"
+      ],
+      "out": "doctor"
+    },
+    {
+      "in": [
+        "human",
+        "computer"
+      ],
+      "out": "hacker"
+    },
+    {
+      "in": [
+        "human",
+        "clay",
+        "fire"
+      ],
+      "out": "potter"
+    },
+    {
+      "in": [
+        "human",
+        "stone"
+      ],
+      "out": "statue"
+    },
+    {
+      "in": [
+        "human",
+        "wolf"
+      ],
+      "out": "dog"
+    },
+    {
+      "in": [
+        "human",
+        "dog"
+      ],
+      "out": "friendship"
+    },
+    {
+      "in": [
+        "human",
+        "shadow"
+      ],
+      "out": "thief"
+    },
+    {
+      "in": [
+        "human",
+        "alembic"
+      ],
+      "out": "alchemist"
+    },
+    {
+      "in": [
+        "human",
+        "spell_book"
+      ],
+      "out": "mage"
+    },
+    {
+      "in": [
+        "mage",
+        "necronomicon"
+      ],
+      "out": "necromancer"
+    },
+    {
+      "in": [
+        "necromancer",
+        "zombie"
+      ],
+      "out": "lich"
+    },
+    {
+      "in": [
+        "human",
+        "ghost"
+      ],
+      "out": "medium"
+    },
+    {
+      "in": [
+        "human",
+        "silence"
+      ],
+      "out": "monk"
+    },
+    {
+      "in": [
+        "human",
+        "miracle"
+      ],
+      "out": "saint"
+    },
+    {
+      "in": [
+        "human",
+        "prophecy"
+      ],
+      "out": "prophet"
+    },
+    {
+      "in": [
+        "human",
+        "vampire"
+      ],
+      "out": "vampire_hunter"
+    },
+    {
+      "in": [
+        "human",
+        "dragon"
+      ],
+      "out": "dragonrider"
+    },
+    {
+      "in": [
+        "human",
+        "ambrosia"
+      ],
+      "out": "demigod"
+    },
+    {
+      "in": [
+        "human",
+        "excalibur"
+      ],
+      "out": "king_arthur"
+    },
+    {
+      "in": [
+        "human",
+        "homunculus"
+      ],
+      "out": "creator"
+    },
+    {
+      "in": [
+        "human",
+        "fire",
+        "wheel",
+        "book"
+      ],
+      "out": "civilization"
+    },
+    {
+      "in": [
+        "human",
+        "civilization"
+      ],
+      "out": "humanity"
+    },
+    {
+      "in": [
+        "fire",
+        "water",
+        "air",
+        "earth"
+      ],
+      "out": "equilibrium"
+    },
+    {
+      "in": [
+        "fire",
+        "water",
+        "air",
+        "earth",
+        "human"
+      ],
+      "out": "avatar"
+    }
+  ]
+}

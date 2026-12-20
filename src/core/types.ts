@@ -76,6 +76,8 @@ export interface SaveData {
   /** Source of invented hybrids for unknown combinations */
   hybrids: HybridMode;
   ai: AISettings;
+  /** Oracle hints bought but not yet laid by the Homunculus (canonical combo keys). */
+  hintBank: string[];
 }
 
 export interface CombineResult {

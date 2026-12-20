@@ -18,6 +18,7 @@ export function defaultSave(lang: Lang = 'en'): SaveData {
     stats: { crafts: 0, discoveries: 0, hintsUsed: 0 },
     hybrids: 'off',
     ai: { ...DEFAULT_AI },
+    hintBank: [],
   };
 }
 
@@ -58,6 +59,9 @@ export function normalize(raw: unknown): SaveData {
   if (Array.isArray(r.discovered)) d.discovered = r.discovered.filter((x) => typeof x === 'string');
   if (Array.isArray(r.personal)) d.personal = r.personal.filter((x) => x && typeof x.id === 'string');
   if (Array.isArray(r.epochClosed)) d.epochClosed = r.epochClosed.filter((x) => typeof x === 'string');
+  if (Array.isArray(r.hintBank)) {
+    d.hintBank = r.hintBank.filter((x) => typeof x === 'string').slice(0, 200);
+  }
   if (r.stats && typeof r.stats === 'object') {
     d.stats.crafts = Math.max(0, Math.floor((r.stats as SaveData['stats']).crafts ?? 0));
     d.stats.discoveries = Math.max(0, Math.floor((r.stats as SaveData['stats']).discoveries ?? 0));

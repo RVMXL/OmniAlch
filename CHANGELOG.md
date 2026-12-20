@@ -5,6 +5,15 @@
 All notable changes to OmniAlch are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.5.0] — 2026-12-21
+
+### Added
+- New content pack **Epoch of Humankind**: 56 elements and 56 recipes built around one hub — the Human (craft him from Beast + Life). Professions and fates: Hunter, Fisher, Farmer, Baker, Miner, Blacksmith → Sword → Warrior → Knight → Dragonslayer, Sailor → Captain / Pirate, Explorer, Merchant, Noble → King, Bard, Poet, Singer, Actor, Artist, Writer, Journalist, Student → Professor, Scientist, Engineer, Astronomer, Cosmonaut, Time Traveler, Doctor, Hacker, Potter, Statue, Dog → Friendship, Thief, Alchemist, Mage → Necromancer → Lich, Medium, Monk, Saint, Prophet, Vampire Hunter, Dragon Rider, Demigod, King Arthur, the Creator — up to Civilization and Humanity. Plus the requested specials: **Fire + Water + Air + Earth = Equilibrium** (the union of the four classical elements) and **Fire + Water + Air + Earth + Human = Avatar** (the master of all four elements). Totals: **518 canonical elements and 520 canonical recipes** across five epochs.
+- **Oracle and Homunculus now work together.** Bought hints are stored in a bank (a 📜 counter appears on the Oracle button), and the Homunculus spends them first — laying out the hinted recipe exactly, regardless of slot-tier progress — and returns to random elements when the bank runs out. Hints whose recipe got crafted by other means are dropped from the bank automatically.
+
+### Changed
+- Performance pass for phones: the altar's breathing glow is now a compositor-only opacity overlay instead of an infinite box-shadow repaint, the header and the library panel no longer use backdrop blur, library card icons use text-shadow instead of drop-shadow filters, and canvas burst particles draw a cheap two-circle halo instead of `ctx.shadowBlur` — noticeably less heat on Android during long sessions and discovery bursts.
+
 ## [1.4.1] — 2026-12-21
 
 ### Changed
