@@ -1,4 +1,4 @@
-import type { Lang, SaveData } from './types';
+import type { HybridMode, Lang, SaveData } from './types';
 import { DEFAULT_AI } from './types';
 
 const SAVE_KEY = 'omnialch_save_v1';
@@ -11,11 +11,12 @@ export function defaultSave(lang: Lang = 'en'): SaveData {
     sound: true,
     showPersonal: true,
     points: 0,
-    upgrades: { altar: 0, oracle: false, catalyst: false },
+    upgrades: { altar: 0, oracle: false, catalyst: false, marker: false, autoAdder: 0 },
     discovered: [],
     personal: [],
     epochClosed: [],
     stats: { crafts: 0, discoveries: 0, hintsUsed: 0 },
+    hybrids: 'off',
     ai: { ...DEFAULT_AI },
   };
 }
@@ -51,6 +52,8 @@ export function normalize(raw: unknown): SaveData {
     d.upgrades.altar = Math.max(0, Math.min(3, Math.floor((r.upgrades as SaveData['upgrades']).altar ?? 0)));
     d.upgrades.oracle = Boolean((r.upgrades as SaveData['upgrades']).oracle);
     d.upgrades.catalyst = Boolean((r.upgrades as SaveData['upgrades']).catalyst);
+    d.upgrades.marker = Boolean((r.upgrades as SaveData['upgrades']).marker);
+    d.upgrades.autoAdder = Math.max(0, Math.min(2, Math.floor((r.upgrades as SaveData['upgrades']).autoAdder ?? 0))) as SaveData['upgrades']['autoAdder'];
   }
   if (Array.isArray(r.discovered)) d.discovered = r.discovered.filter((x) => typeof x === 'string');
   if (Array.isArray(r.personal)) d.personal = r.personal.filter((x) => x && typeof x.id === 'string');
@@ -60,12 +63,20 @@ export function normalize(raw: unknown): SaveData {
     d.stats.discoveries = Math.max(0, Math.floor((r.stats as SaveData['stats']).discoveries ?? 0));
     d.stats.hintsUsed = Math.max(0, Math.floor((r.stats as SaveData['stats']).hintsUsed ?? 0));
   }
+  // hybrid mode: explicit value, or legacy saves with the AI checkbox on -> 'ai'
+  const H: HybridMode[] = ['off', 'builtin', 'ai'];
+  if (r.hybrids && H.includes(r.hybrids)) d.hybrids = r.hybrids;
   if (r.ai && typeof r.ai === 'object') {
-    const a = r.ai as SaveData['ai'];
-    d.ai.enabled = Boolean(a.enabled);
-    if (typeof a.apiUrl === 'string' && a.apiUrl) d.ai.apiUrl = a.apiUrl;
+    const a = r.ai as SaveData['ai'] & { enabled?: boolean };
+    if (typeof a.apiUrl === 'string') d.ai.apiUrl = a.apiUrl;
     if (typeof a.apiKey === 'string') d.ai.apiKey = a.apiKey;
-    if (typeof a.model === 'string' && a.model) d.ai.model = a.model;
+    if (typeof a.model === 'string') d.ai.model = a.model;
+    // drop the legacy pre-filled dummy endpoint + stale default model
+    if (!d.ai.apiKey && d.ai.model === 'gpt-4o-mini') {
+      d.ai.apiUrl = '';
+      d.ai.model = '';
+    }
+    if (a.enabled && a.apiKey) d.hybrids = 'ai';
   }
   return d;
 }

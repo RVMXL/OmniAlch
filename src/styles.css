@@ -230,6 +230,11 @@ body {
 .card-icon { font-size: 24px; line-height: 1; filter: drop-shadow(0 0 6px rgba(168, 137, 247, 0.5)); }
 .card-name { font-size: 11px; text-align: center; line-height: 1.2; color: var(--text-dim); }
 .card.personal { border-color: rgba(255, 215, 110, 0.35); }
+.card.exhausted { opacity: 0.42; filter: grayscale(0.85); }
+.card.exhausted:hover { transform: none; box-shadow: none; }
+.mark-dead { opacity: 0.9; }
+#hybrid-modes { margin: 2px 0 14px; }
+#ai-fields .hint-text { margin-top: 2px; }
 .card-mark { position: absolute; top: 4px; right: 6px; font-size: 10px; }
 .card.ghost {
   position: fixed;

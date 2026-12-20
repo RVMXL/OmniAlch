@@ -8,7 +8,7 @@ import {
   ProgressionManager,
 } from '../core/progression';
 import { exportSave, importSave, persistSave } from '../core/storage';
-import type { ElementDef, ElementSource, EpochInfo, Lang } from '../core/types';
+import type { ElementDef, ElementSource, EpochInfo, HybridMode, Lang } from '../core/types';
 import { colorForCategory, Fx } from './fx';
 
 const RARITY_BADGE = { common: 'rarity_common', rare: 'rarity_rare', epic: 'rarity_epic' } as const;
@@ -61,6 +61,7 @@ export class App {
             <div class="altar-actions">
               <button class="btn btn-ghost" id="btn-clear"></button>
               <button class="btn btn-gold hidden" id="btn-hint"></button>
+              <button class="btn btn-ghost hidden" id="btn-auto"></button>
             </div>
             <div class="status" id="status"></div>
           </div>
@@ -93,6 +94,7 @@ export class App {
       toasts: document.getElementById('toasts')!,
       btnClear: document.getElementById('btn-clear')!,
       btnHint: document.getElementById('btn-hint')!,
+      btnAuto: document.getElementById('btn-auto')!,
     };
 
     // header actions
@@ -125,6 +127,7 @@ export class App {
       this.renderAltar();
     });
     this.refs.btnHint.addEventListener('click', () => this.useHint());
+    this.refs.btnAuto.addEventListener('click', () => this.autoAdd());
 
     this.renderAll();
   }
@@ -141,6 +144,7 @@ export class App {
     (this.refs.search as HTMLInputElement).placeholder = t(this.lang, 'search_placeholder');
     this.refs.btnClear.textContent = t(this.lang, 'clear');
     this.updateHintButton();
+    this.updateAutoButton();
   }
 
   renderHeader(): void {
@@ -231,18 +235,23 @@ export class App {
     const grid = this.refs.libGrid;
     grid.innerHTML = '';
     const q = this.search.trim().toLowerCase();
+    const exhausted = this.prog.state.upgrades.marker
+      ? this.engine.exhaustedIds(this.prog.state.discovered)
+      : null;
     for (const el of this.visibleElements()) {
       if (this.filter !== 'all' && el.category !== this.filter) continue;
       const name = this.lang === 'ru' ? el.ru : el.en;
       if (q && !name.toLowerCase().includes(q) && !el.id.includes(q)) continue;
+      const dead = Boolean(exhausted && !el.personal && exhausted.has(el.id));
       const card = document.createElement('button');
-      card.className = 'card' + (el.personal ? ' personal' : '');
-      card.innerHTML = `<span class="card-icon">${el.icon}</span><span class="card-name"></span>${el.personal ? '<span class="card-mark" title=""></span>' : ''}`;
+      card.className = 'card' + (el.personal ? ' personal' : '') + (dead ? ' exhausted' : '');
+      card.innerHTML = `<span class="card-icon">${el.icon}</span><span class="card-name"></span>${el.personal ? '<span class="card-mark" title=""></span>' : ''}${dead ? '<span class="card-mark mark-dead">💤</span>' : ''}`;
       (card.querySelector('.card-name') as HTMLElement).textContent = name;
       if (el.personal) {
         (card.querySelector('.card-mark') as HTMLElement).textContent = el.source === 'ai' ? '🤖' : '✨';
         (card.querySelector('.card-mark') as HTMLElement).title = t(this.lang, 'personal_log');
       }
+      if (dead) (card.querySelector('.mark-dead') as HTMLElement).title = t(this.lang, 'exhausted_title');
       card.addEventListener('pointerdown', (ev) => this.dragStart(ev, el.id, card));
       card.addEventListener('click', () => this.addToFirstSlot(el.id));
       grid.appendChild(card);
@@ -298,6 +307,17 @@ export class App {
     craft.addEventListener('click', () => void this.craft());
     altar.appendChild(craft);
     this.refs.btnHint.classList.toggle('hidden', !this.prog.state.upgrades.oracle);
+    this.updateAutoButton();
+  }
+
+  private updateAutoButton(): void {
+    const owned = this.prog.state.upgrades.autoAdder >= 1;
+    this.refs.btnAuto.classList.toggle('hidden', !owned);
+    if (owned) {
+      this.refs.btnAuto.textContent = '⏩';
+      this.refs.btnAuto.title = t(this.lang, 'autoadder_name');
+      this.refs.btnAuto.setAttribute('aria-label', t(this.lang, 'autoadder_name'));
+    }
   }
 
   renderLog(): void {
@@ -353,8 +373,13 @@ export class App {
 
     if (result) {
       source = 'canonical';
-    } else if (s.ai.enabled && s.ai.apiKey) {
-      const invented = await aiInvent(filled, this.engine.resolve(filled), s.ai, this.lang);
+    } else if (s.hybrids === 'off') {
+      // hybrid invention is disabled: the mixture fizzles, ingredients stay in place
+      this.setStatus(t(this.lang, 'hybrid_off_result'));
+      sfx.error();
+      return;
+    } else if (s.hybrids === 'ai') {
+      const invented = await aiInvent(filled, this.engine.resolve(filled), s.ai, this.lang, this.engine.existingNames());
       if (invented) {
         const existing = this.engine.get(invented.id);
         if (existing) {
@@ -445,6 +470,52 @@ export class App {
     this.renderHeader();
     const names = hint.map((id) => this.engine.name(id, this.lang)).join(' + ');
     this.toast(`🔮 ${names}`);
+  }
+
+  /**
+   * Homunculus: lays elements into the altar by itself.
+   * Completes open canonical recipes first (smallest combos first —
+   * 2-ingredient recipes, then 3, …), otherwise fills free slots with
+   * elements that can still start a new canonical recipe.
+   */
+  private autoAdd(): void {
+    const cap = this.prog.autoAdderCount();
+    if (!cap) return;
+    const s = this.prog.state;
+    const inAltar = new Set(this.slots.filter((x): x is string => x !== null));
+    const empty = this.slots.filter((x) => x === null).length;
+
+    const candidates = this.engine
+      .openRecipes(s.discovered)
+      .map((r) => ({ r, missing: r.in.filter((id) => !inAltar.has(id)) }))
+      .filter((c) => c.missing.length > 0 && c.missing.length <= Math.min(cap, empty))
+      .sort((a, b) => a.missing.length - b.missing.length);
+    if (candidates.length) {
+      const bestSize = candidates[0].missing.length;
+      const pool = candidates.filter((c) => c.missing.length === bestSize);
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      for (const id of pick.missing) this.addToFirstSlot(id);
+      const names = pick.r.in.map((id) => this.engine.name(id, this.lang)).join(' + ');
+      this.setStatus(`⏩ ${names}`);
+      sfx.place();
+      return;
+    }
+
+    const exhausted = this.engine.exhaustedIds(s.discovered);
+    const usable = this.discoveredElements().filter(
+      (el) => !el.personal && !exhausted.has(el.id) && !inAltar.has(el.id),
+    );
+    for (let i = usable.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [usable[i], usable[j]] = [usable[j], usable[i]];
+    }
+    const take = usable.slice(0, Math.min(cap, empty));
+    if (!take.length) {
+      this.toast(t(this.lang, 'auto_no_ingredients'));
+      return;
+    }
+    for (const el of take) this.addToFirstSlot(el.id);
+    this.setStatus(`⏩ ${t(this.lang, 'auto_filled')}`);
   }
 
   // ---------- drag & drop ----------
@@ -620,7 +691,13 @@ export class App {
       info.className = 'upgrade-info';
       const slotsNow = this.prog.altarSlots();
       const descParams: Record<string, string | number> =
-        u.id === 'altar' ? { n: slotsNow } : u.id === 'oracle' ? { n: HINT_COST } : {};
+        u.id === 'altar'
+          ? { n: slotsNow }
+          : u.id === 'oracle'
+            ? { n: HINT_COST }
+            : u.id === 'autoadder'
+              ? { n: this.prog.autoAdderCount() || 2 }
+              : {};
       // upgrade keys are "<id>_name" in progression.ts, descriptions "<id>_desc"
       const descKey = u.key.replace(/_name$/, '') + '_desc';
       info.innerHTML = `<strong></strong><span></span>`;
@@ -763,11 +840,13 @@ export class App {
         <label class="btn btn-ghost file-btn"><span></span><input type="file" id="file-import" accept="application/json" hidden></label>
       </div>
       <h3></h3>
-      <label class="field row"><span></span><input type="checkbox" id="set-ai"></label>
-      <label class="field"><span></span><input type="text" id="set-ai-url" spellcheck="false"></label>
-      <label class="field"><span></span><input type="password" id="set-ai-key" autocomplete="off"></label>
-      <label class="field"><span></span><input type="text" id="set-ai-model" spellcheck="false"></label>
-      <p class="hint-text"></p>
+      <div class="chips" id="hybrid-modes"></div>
+      <div id="ai-fields">
+        <label class="field"><span></span><input type="text" id="set-ai-url" spellcheck="false"></label>
+        <label class="field"><span></span><input type="password" id="set-ai-key" autocomplete="off"></label>
+        <label class="field"><span></span><input type="text" id="set-ai-model" spellcheck="false"></label>
+        <p class="hint-text"></p>
+      </div>
       <h3></h3>
       <div class="stats" id="set-stats"></div>
       <button class="btn btn-danger" id="btn-reset"></button>
@@ -819,19 +898,42 @@ export class App {
     });
 
     const h1 = body.querySelectorAll<HTMLElement>('h3')[0];
-    h1.textContent = t(this.lang, 'ai_section');
-    const aiRows = body.querySelectorAll<HTMLElement>('.field:not(.row) span');
+    h1.textContent = t(this.lang, 'hybrids_section');
+    const aiRows = body.querySelectorAll<HTMLElement>('#ai-fields .field:not(.row) span');
     aiRows[0].textContent = t(this.lang, 'ai_url');
     aiRows[1].textContent = t(this.lang, 'ai_key');
     aiRows[2].textContent = t(this.lang, 'ai_model');
-    q<HTMLInputElement>('#set-ai').checked = s.ai.enabled;
-    q<HTMLInputElement>('#set-ai').addEventListener('change', (ev) => {
-      s.ai.enabled = (ev.target as HTMLInputElement).checked;
+
+    // hybrid source: off / built-in generator / neural network
+    const modesDiv = q<HTMLDivElement>('#hybrid-modes');
+    const MODES: { key: HybridMode; labelKey: string }[] = [
+      { key: 'off', labelKey: 'hybrid_off' },
+      { key: 'builtin', labelKey: 'hybrid_builtin' },
+      { key: 'ai', labelKey: 'hybrid_ai' },
+    ];
+    const applyMode = (mode: HybridMode) => {
+      s.hybrids = mode;
       persistSave(s);
-    });
-    q<HTMLInputElement>('#set-ai-url').value = s.ai.apiUrl;
-    q<HTMLInputElement>('#set-ai-url').addEventListener('change', (ev) => {
-      s.ai.apiUrl = (ev.target as HTMLInputElement).value.trim() || s.ai.apiUrl;
+      modesDiv.querySelectorAll('button').forEach((b) =>
+        b.classList.toggle('active', (b as HTMLElement).dataset.mode === mode),
+      );
+      q<HTMLDivElement>('#ai-fields').classList.toggle('hidden', mode !== 'ai');
+    };
+    for (const m of MODES) {
+      const b = document.createElement('button');
+      b.className = 'chip chip-filter';
+      b.dataset.mode = m.key;
+      b.textContent = t(this.lang, m.labelKey);
+      b.addEventListener('click', () => applyMode(m.key));
+      modesDiv.appendChild(b);
+    }
+    applyMode(s.hybrids);
+
+    const aiUrl = q<HTMLInputElement>('#set-ai-url');
+    aiUrl.placeholder = t(this.lang, 'ai_url_ph');
+    aiUrl.value = s.ai.apiUrl;
+    aiUrl.addEventListener('change', (ev) => {
+      s.ai.apiUrl = (ev.target as HTMLInputElement).value.trim();
       persistSave(s);
     });
     q<HTMLInputElement>('#set-ai-key').value = s.ai.apiKey;
@@ -839,9 +941,11 @@ export class App {
       s.ai.apiKey = (ev.target as HTMLInputElement).value.trim();
       persistSave(s);
     });
-    q<HTMLInputElement>('#set-ai-model').value = s.ai.model;
-    q<HTMLInputElement>('#set-ai-model').addEventListener('change', (ev) => {
-      s.ai.model = (ev.target as HTMLInputElement).value.trim() || s.ai.model;
+    const aiModel = q<HTMLInputElement>('#set-ai-model');
+    aiModel.placeholder = t(this.lang, 'ai_model_ph');
+    aiModel.value = s.ai.model;
+    aiModel.addEventListener('change', (ev) => {
+      s.ai.model = (ev.target as HTMLInputElement).value.trim();
       persistSave(s);
     });
     q('.hint-text').textContent = t(this.lang, 'ai_note');

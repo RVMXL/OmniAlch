@@ -13,15 +13,15 @@
 | Layer | What happens |
 |---|---|
 | 1. Canonical recipes | Combos are matched against `data/recipes/*.json` (order-insensitive). Highest priority. |
-| 2. Procedural combinator | Unknown combos are analyzed by hidden tags (`state`, `temp`, `tech`, `life`, `magic`) and turned into a deterministic personal hybrid (name, emoji, category, rarity). Works offline, same combo always yields the same element. |
-| 3. AI layer (optional) | In settings you can plug any OpenAI-compatible endpoint; on failure it falls back to layer 2. Disabled by default — the game is 100% playable offline. |
+| 2. Hybrid synthesis (optional, off by default) | In settings you pick the source of invented hybrids: the built-in combinator (unknown combos are analyzed by hidden tags `state`, `temp`, `tech`, `life`, `magic` and turned into a deterministic personal hybrid — works offline, same combo always yields the same element) or a neural network. |
+| 3. Neural network (optional) | Any OpenAI-compatible endpoint (URL + key + model, no pre-filled placeholders); on failure it falls back to the built-in combinator. The game is 100% playable offline. |
 
 ## Gameplay
 
 - Start: **Air, Earth, Fire, Water** and a **2-slot** altar.
 - New discoveries earn **Aether** (progress currency).
-- Upgrades: **Altar Expansion** ×3 (unlocks the 3rd, 4th and 5th slots), **Oracle** (hints for undiscovered canonical recipes), **Catalyst** (rare/epic hybrids appear more often).
-- Epochs: discover ~80% of an epoch's elements to close it for a bonus. Two content packs at launch: **Epoch of Nature** (96 elements, 92 recipes) and **Epoch of Progress** (156 elements, 160 recipes) — 252 canonical elements and 252 recipes in total, including 3-, 4- and 5-slot combinations.
+- Upgrades: **Altar Expansion** ×3 (unlocks the 3rd, 4th and 5th slots), **Oracle** (hints for undiscovered canonical recipes), **Arcane Mark** (dims elements that can no longer start a new canonical recipe), **Homunculus** (lays 2, then up to 5 elements into the altar for you, completing the smallest open recipes first), **Catalyst** (rare/epic hybrids appear more often).
+- Epochs: discover ~80% of an epoch's elements to close it for a bonus. Four content packs: **Epoch of Nature** (96 elements, 92 recipes), **Epoch of Progress** (156/160), **Epoch of Myths** (80/80) and **Epoch of Wonders** (130 elements, 132 recipes) — 462 canonical elements and 464 recipes in total, including 3-, 4- and 5-slot combinations.
 - Encyclopedia: every canonical element has its place; your invented hybrids get their own section.
 - Save lives in `localStorage`, with one-click export/import to `.json`.
 - RU / EN localization, drag-and-drop + tap crafting, particle effects, Web Audio synthesized sounds (no audio assets).
@@ -86,7 +86,7 @@ cd android && ./gradlew assembleRelease
 ## Structure
 
 ```
-data/recipes/        content packs (01_nature.json, 02_progress.json) + index.json
+data/recipes/        content packs (01_nature … 04_wonders.json) + index.json
 scripts/             validateRecipes.js, build.mjs, makeReleaseBody.mjs
 src/core/            synthesisEngine, progressionManager, procedural, ai, storage, i18n, audio
 src/ui/              app.ts (altar, library, modals), fx.ts (particles)

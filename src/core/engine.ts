@@ -1,4 +1,5 @@
 import { generate } from './procedural';
+import type { ProceduralOptions } from './procedural';
 import type { CombineResult, EpochInfo, ElementDef, PackMeta } from './types';
 
 /**
@@ -74,6 +75,46 @@ export class SynthesisEngine {
   }
 
   /**
+   * Canonical recipes whose ingredients are all discovered and whose result
+   * is still unknown. Used by the Oracle hints and the Homunculus auto-adder.
+   */
+  openRecipes(discovered: string[]): { in: string[]; out: string }[] {
+    const known = new Set(discovered);
+    return this.allCanonicalRecipes().filter(
+      (r) => !known.has(r.out) && r.in.every((id) => known.has(id)),
+    );
+  }
+
+  /**
+   * Canonical (non-personal) elements that can no longer contribute to any
+   * undiscovered canonical recipe: every recipe containing them already has
+   * a discovered result. The Arcane Mark dims these in the library.
+   */
+  exhaustedIds(discovered: string[]): Set<string> {
+    const known = new Set(discovered);
+    const canLead = new Set<string>();
+    for (const r of this.allCanonicalRecipes()) {
+      if (!known.has(r.out)) for (const id of r.in) canLead.add(id);
+    }
+    const out = new Set<string>();
+    for (const el of this.elements.values()) {
+      if (el.personal) continue;
+      if (!canLead.has(el.id)) out.add(el.id);
+    }
+    return out;
+  }
+
+  /** Lowercased EN+RU names of every known element, for duplicate-name checks. */
+  existingNames(): Set<string> {
+    const names = new Set<string>();
+    for (const el of this.elements.values()) {
+      names.add(el.en.toLowerCase());
+      names.add(el.ru.toLowerCase());
+    }
+    return names;
+  }
+
+  /**
    * Full offline synthesis: canonical first, then the procedural layer.
    * If the result is a known personal element, it is returned unchanged.
    */
@@ -81,7 +122,11 @@ export class SynthesisEngine {
     const canon = this.canonicalLookup(ids);
     if (canon) return { element: canon, source: 'canonical' };
 
-    const generated = generate(ids, this.resolve(ids), { catalystLevel });
+    const opts: ProceduralOptions = {
+      catalystLevel,
+      existingNames: this.existingNames(),
+    };
+    const generated = generate(ids, this.resolve(ids), opts);
     const existing = this.personal.get(generated.id);
     if (existing) return { element: existing, source: existing.source ?? 'procedural' };
     this.personal.set(generated.id, generated);

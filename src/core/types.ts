@@ -42,17 +42,23 @@ export interface EpochInfo {
 }
 
 export interface AISettings {
-  enabled: boolean;
   apiUrl: string;
   apiKey: string;
   model: string;
 }
+
+/** Where unknown combinations come from. */
+export type HybridMode = 'off' | 'builtin' | 'ai';
 
 export interface Upgrades {
   /** 0..3 extra slots beyond the starting 2 */
   altar: number;
   oracle: boolean;
   catalyst: boolean;
+  /** Arcane Mark: dims elements exhausted for canonical crafting */
+  marker: boolean;
+  /** Homunculus auto-adder: 0 = none, 1 = lays 2, 2 = lays up to 5 */
+  autoAdder: 0 | 1 | 2;
 }
 
 export interface SaveData {
@@ -67,6 +73,8 @@ export interface SaveData {
   personal: ElementDef[];
   epochClosed: string[];
   stats: { crafts: number; discoveries: number; hintsUsed: number };
+  /** Source of invented hybrids for unknown combinations */
+  hybrids: HybridMode;
   ai: AISettings;
 }
 
@@ -76,8 +84,7 @@ export interface CombineResult {
 }
 
 export const DEFAULT_AI: AISettings = {
-  enabled: false,
-  apiUrl: 'https://api.openai.com/v1/chat/completions',
+  apiUrl: '',
   apiKey: '',
-  model: 'gpt-4o-mini',
+  model: '',
 };

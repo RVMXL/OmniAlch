@@ -36,12 +36,13 @@ export async function aiInvent(
   ingredients: ElementDef[],
   settings: AISettings,
   lang: Lang,
+  existingNames?: Set<string>,
 ): Promise<ElementDef | null> {
-  if (!settings.enabled || !settings.apiKey || !settings.apiUrl) return null;
+  if (!settings.apiKey || !settings.apiUrl || !settings.model) return null;
 
   const list = ingredients.map((el, i) => `- ${ids[i]}: ${lang === 'ru' ? el.ru : el.en}`).join('\n');
   const prompt =
-    'You are the invention engine of an alchemy crafting game. Combine the given ingredients into ONE new imaginative element.\n' +
+    'You are the invention engine of an alchemy crafting game. Combine the given ingredients into ONE new imaginative element. Invent a FRESH name, never reuse names of known elements.\n' +
     `Ingredients:\n${list}\n` +
     'Respond with ONLY a JSON object, no extra text:\n' +
     '{"en":"<english name>","ru":"<russian name>","icon":"<single emoji>","category":"<Nature|Life|Mysticism|Cosmos|Technology>","desc_en":"<one short sentence>","desc_ru":"<one short sentence>"}';
@@ -72,6 +73,8 @@ export async function aiInvent(
     const en = (reply.en ?? '').trim();
     const ru = (reply.ru ?? '').trim() || en;
     if (!en) return null;
+    // the model repeated an existing name -> let the offline layer take over
+    if (existingNames && (existingNames.has(en.toLowerCase()) || existingNames.has(ru.toLowerCase()))) return null;
 
     const tags: Record<TagKey, number> = { state: 1, temp: 1, tech: 1, life: 1, magic: 1 };
     const key = [...ids].sort().join('+');

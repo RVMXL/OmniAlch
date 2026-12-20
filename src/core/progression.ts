@@ -12,7 +12,7 @@ export const EPOCH_CLOSE_THRESHOLD = 0.8;
 export const HINT_COST = 15;
 
 export interface UpgradeDef {
-  id: 'altar' | 'oracle' | 'catalyst';
+  id: 'altar' | 'oracle' | 'catalyst' | 'marker' | 'autoadder';
   cost: number;
   key: string;
 }
@@ -20,16 +20,29 @@ export interface UpgradeDef {
 export const UPGRADES: UpgradeDef[] = [
   { id: 'altar', cost: 60, key: 'altar_name' },
   { id: 'oracle', cost: 90, key: 'oracle_name' },
+  { id: 'marker', cost: 140, key: 'marker_name' },
+  { id: 'autoadder', cost: 150, key: 'autoadder_name' },
   { id: 'catalyst', cost: 240, key: 'catalyst_name' },
 ];
 
 const ALTAR_COSTS = [60, 200, 550];
+const AUTOADDER_COSTS = [150, 320];
 
 export class ProgressionManager {
   constructor(public state: SaveData) {}
 
   altarSlots(): number {
     return 2 + Math.min(3, this.state.upgrades.altar);
+  }
+
+  /** How many elements the Homunculus lays at once: 0 (absent), 2 or 5. */
+  autoAdderCount(): 0 | 2 | 5 {
+    return this.state.upgrades.autoAdder === 2 ? 5 : this.state.upgrades.autoAdder === 1 ? 2 : 0;
+  }
+
+  autoAdderCost(): number | null {
+    const lv = this.state.upgrades.autoAdder;
+    return lv < 2 ? AUTOADDER_COSTS[lv] : null;
   }
 
   addPoints(n: number): void {
@@ -48,6 +61,13 @@ export class ProgressionManager {
       if (cost === null || this.state.points < cost) return false;
       this.state.points -= cost;
       this.state.upgrades.altar += 1;
+      return true;
+    }
+    if (id === 'autoadder') {
+      const cost = this.autoAdderCost();
+      if (cost === null || this.state.points < cost) return false;
+      this.state.points -= cost;
+      this.state.upgrades.autoAdder = (this.state.upgrades.autoAdder + 1) as 1 | 2;
       return true;
     }
     const def = UPGRADES.find((u) => u.id === id)!;
@@ -112,8 +132,13 @@ export class ProgressionManager {
     return UPGRADES.map((u) => ({
       id: u.id,
       key: u.key,
-      cost: u.id === 'altar' ? this.altarCost() : u.cost,
-      owned: u.id === 'altar' ? this.state.upgrades.altar >= 3 : this.state.upgrades[u.id],
+      cost: u.id === 'altar' ? this.altarCost() : u.id === 'autoadder' ? this.autoAdderCost() : u.cost,
+      owned:
+        u.id === 'altar'
+          ? this.state.upgrades.altar >= 3
+          : u.id === 'autoadder'
+            ? this.state.upgrades.autoAdder >= 2
+            : this.state.upgrades[u.id],
     }));
   }
 }
