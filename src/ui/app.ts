@@ -5,6 +5,7 @@ import { sfx } from '../core/audio';
 import {
   EPOCH_CLOSE_BONUS,
   HINT_COST,
+  HOMUNCULUS_SMART_THRESHOLD,
   ProgressionManager,
 } from '../core/progression';
 import { exportSave, importSave, persistSave } from '../core/storage';
@@ -474,9 +475,11 @@ export class App {
 
   /**
    * Homunculus: lays elements into the altar by itself.
-   * Completes open canonical recipes first (smallest combos first —
-   * 2-ingredient recipes, then 3, …), otherwise fills free slots with
-   * elements that can still start a new canonical recipe.
+   * Default: random elements that still participate in undiscovered canonical
+   * recipes — the player skips blind tapping but still combines (and discovers)
+   * by hand. Endgame assist: when ~95% of a slot tier's canonical recipes are
+   * already crafted, the homunculus starts completing the remaining recipes of
+   * that tier exactly (smallest combos first).
    */
   private autoAdd(): void {
     const cap = this.prog.autoAdderCount();
@@ -484,11 +487,22 @@ export class App {
     const s = this.prog.state;
     const inAltar = new Set(this.slots.filter((x): x is string => x !== null));
     const empty = this.slots.filter((x) => x === null).length;
+    const take = Math.min(cap, empty);
+    if (take <= 0) {
+      this.toast(t(this.lang, 'altar_full'));
+      return;
+    }
 
+    // Endgame assist: tiers whose canonical recipes are (almost) all crafted.
+    const smart = this.engine.smartTiers(s.discovered, HOMUNCULUS_SMART_THRESHOLD);
     const candidates = this.engine
       .openRecipes(s.discovered)
+      .filter((r) => smart.has(r.in.length))
+      // the altar must not hold unrelated elements — otherwise the exact
+      // completion would never synthesize into the recipe
+      .filter((r) => [...inAltar].every((id) => r.in.includes(id)))
       .map((r) => ({ r, missing: r.in.filter((id) => !inAltar.has(id)) }))
-      .filter((c) => c.missing.length > 0 && c.missing.length <= Math.min(cap, empty))
+      .filter((c) => c.missing.length > 0 && c.missing.length <= take)
       .sort((a, b) => a.missing.length - b.missing.length);
     if (candidates.length) {
       const bestSize = candidates[0].missing.length;
@@ -501,20 +515,29 @@ export class App {
       return;
     }
 
+    // Default: random elements that can still start a new canonical recipe.
+    // Prefer the ingredients of tiers that are not in the endgame zone yet —
+    // the stragglers of smart tiers are handled by the exact completion above.
+    const preferred = new Set<string>();
+    for (const r of this.engine.openRecipes(s.discovered)) {
+      if (smart.has(r.in.length)) continue;
+      for (const id of r.in) preferred.add(id);
+    }
     const exhausted = this.engine.exhaustedIds(s.discovered);
-    const usable = this.discoveredElements().filter(
+    const pool = this.discoveredElements().filter(
       (el) => !el.personal && !exhausted.has(el.id) && !inAltar.has(el.id),
     );
+    const chosen = pool.filter((el) => preferred.has(el.id));
+    const usable = chosen.length ? chosen : pool;
+    if (!usable.length) {
+      this.toast(t(this.lang, 'auto_no_ingredients'));
+      return;
+    }
     for (let i = usable.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [usable[i], usable[j]] = [usable[j], usable[i]];
     }
-    const take = usable.slice(0, Math.min(cap, empty));
-    if (!take.length) {
-      this.toast(t(this.lang, 'auto_no_ingredients'));
-      return;
-    }
-    for (const el of take) this.addToFirstSlot(el.id);
+    for (const el of usable.slice(0, take)) this.addToFirstSlot(el.id);
     this.setStatus(`⏩ ${t(this.lang, 'auto_filled')}`);
   }
 

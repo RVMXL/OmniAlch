@@ -104,6 +104,29 @@ export class SynthesisEngine {
     return out;
   }
 
+  /**
+   * Slot tiers (2..5) whose canonical recipes are almost fully crafted —
+   * within the given threshold (0.95). The Homunculus uses these tiers for
+   * exact completion of the remaining recipes (its endgame assist); the
+   * slack of one recipe keeps small tiers usable (e.g. 14/15 crafted).
+   */
+  smartTiers(discovered: string[], threshold: number): Set<number> {
+    const known = new Set(discovered);
+    const done = new Map<number, number>();
+    const total = new Map<number, number>();
+    for (const r of this.allCanonicalRecipes()) {
+      const n = r.in.length;
+      total.set(n, (total.get(n) ?? 0) + 1);
+      if (known.has(r.out)) done.set(n, (done.get(n) ?? 0) + 1);
+    }
+    const out = new Set<number>();
+    for (const [n, tot] of total) {
+      const slack = Math.max(1, Math.ceil(tot * (1 - threshold)));
+      if (tot - (done.get(n) ?? 0) <= slack) out.add(n);
+    }
+    return out;
+  }
+
   /** Lowercased EN+RU names of every known element, for duplicate-name checks. */
   existingNames(): Set<string> {
     const names = new Set<string>();

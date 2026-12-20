@@ -10,6 +10,9 @@ export const CANON_POINTS: Record<Rarity, number> = { common: 10, rare: 25, epic
 export const EPOCH_CLOSE_BONUS = 100;
 export const EPOCH_CLOSE_THRESHOLD = 0.8;
 export const HINT_COST = 15;
+/** Share of a slot tier's canonical recipes that must be crafted before the
+ * Homunculus starts completing that tier's remaining recipes exactly. */
+export const HOMUNCULUS_SMART_THRESHOLD = 0.95;
 
 export interface UpgradeDef {
   id: 'altar' | 'oracle' | 'catalyst' | 'marker' | 'autoadder';

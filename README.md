@@ -20,7 +20,7 @@
 
 - Start: **Air, Earth, Fire, Water** and a **2-slot** altar.
 - New discoveries earn **Aether** (progress currency).
-- Upgrades: **Altar Expansion** ×3 (unlocks the 3rd, 4th and 5th slots), **Oracle** (hints for undiscovered canonical recipes), **Arcane Mark** (dims elements that can no longer start a new canonical recipe), **Homunculus** (lays 2, then up to 5 elements into the altar for you, completing the smallest open recipes first), **Catalyst** (rare/epic hybrids appear more often).
+- Upgrades: **Altar Expansion** ×3 (unlocks the 3rd, 4th and 5th slots), **Oracle** (hints for undiscovered canonical recipes), **Arcane Mark** (dims elements that can no longer start a new canonical recipe), **Homunculus** (places up to 2, then up to 5 random elements that are still needed for undiscovered canonical recipes — no blind tapping; once 95% of a slot tier's recipes are crafted it starts completing that tier's remaining recipes itself), **Catalyst** (rare/epic hybrids appear more often).
 - Epochs: discover ~80% of an epoch's elements to close it for a bonus. Four content packs: **Epoch of Nature** (96 elements, 92 recipes), **Epoch of Progress** (156/160), **Epoch of Myths** (80/80) and **Epoch of Wonders** (130 elements, 132 recipes) — 462 canonical elements and 464 recipes in total, including 3-, 4- and 5-slot combinations.
 - Encyclopedia: every canonical element has its place; your invented hybrids get their own section.
 - Save lives in `localStorage`, with one-click export/import to `.json`.

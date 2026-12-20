@@ -5,6 +5,12 @@
 All notable changes to OmniAlch are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.4.1] — 2026-12-21
+
+### Changed
+- **Homunculus reworked — convenience instead of a cheat.** By default it now places **random** elements that still participate in undiscovered canonical recipes (level 1 lays up to 2, level 2 fills up to 5 slots): you skip blind tapping, but the combination — and the discovery — stays yours. The exact recipe completion from 1.4.0 remains as an automatic endgame assist and now activates per slot tier: as soon as ~95% of a tier's canonical recipes are crafted (2-, 3-, 4- and 5-slot tiers are tracked separately), the homunculus starts completing the remaining recipes of that tier, smallest combos first.
+- If the altar holds unrelated elements, the exact completion steps aside (a mixed combo would never synthesize into the recipe) and the homunculus fills the free slots randomly instead; a full altar now says so instead of "found nothing suitable".
+
 ## [1.4.0] — 2026-12-21
 
 ### Added
