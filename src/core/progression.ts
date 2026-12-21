@@ -1,4 +1,4 @@
-import type { EpochInfo, Rarity, SaveData, Upgrades } from './types';
+import type { EpochInfo, Rarity, SaveData, Upgrades, HintState } from './types';
 import type { SynthesisEngine } from './engine';
 
 /**
@@ -93,20 +93,71 @@ export class ProgressionManager {
   }
 
   /**
-   * Oracle: find a canonical recipe whose ingredients are all discovered
-   * but whose result is not. Returns the ingredient ids, or null.
+   * Oracle: find a canonical recipe whose ingredients are all discovered,
+   * whose result is not, that fits the altar and is not hinted yet.
+   * Smallest slot size first. Returns the full recipe, or null.
    */
-  findHint(engine: SynthesisEngine): string[] | null {
+  findHint(engine: SynthesisEngine, taken: Set<string> = new Set()): { in: string[]; out: string } | null {
     const known = new Set(this.state.discovered);
     const candidates = engine
       .allCanonicalRecipes()
-      .filter((r) => !known.has(r.out) && r.in.every((id) => known.has(id)));
+      .filter(
+        (r) =>
+          !known.has(r.out) &&
+          r.in.every((id) => known.has(id)) &&
+          r.in.length <= this.altarSlots() &&
+          !taken.has(r.out),
+      );
     if (candidates.length === 0) return null;
     // smallest undiscovered slot size first: 2-element recipes, then 3, 4, 5
     const minIn = Math.min(...candidates.map((r) => r.in.length));
     const pool = candidates.filter((r) => r.in.length === minIn);
     const pick = pool[Math.floor(Math.random() * pool.length)];
-    return [...pick.in];
+    return { in: [...pick.in], out: pick.out };
+  }
+
+  /**
+   * Buy step: opens the next slot of the first unfinished hint; when every
+   * bought hint is fully assembled, the next purchase starts a new one.
+   */
+  advanceHint(engine: SynthesisEngine): { kind: 'new'; hint: HintState } | { kind: 'reveal'; hint: HintState; id: string } | { kind: 'none' } {
+    const partial = this.state.hints.find((h) => h.revealed < h.ins.length);
+    if (partial) {
+      partial.revealed += 1;
+      return { kind: 'reveal', hint: partial, id: partial.ins[partial.revealed - 1] };
+    }
+    const pick = this.findHint(engine, new Set(this.state.hints.map((h) => h.out)));
+    if (!pick) return { kind: 'none' };
+    const hint: HintState = { out: pick.out, ins: [...pick.in], revealed: 0, failed: [] };
+    this.state.hints.push(hint);
+    return { kind: 'new', hint };
+  }
+
+  /**
+   * Homunculus: elements to lay for the most relevant hint — fully assembled
+   * hints first (exact recipe), then partial ones (revealed elements plus
+   * guesses). Hints whose target was crafted by any means are dropped here.
+   */
+  homunculusFill(engine: SynthesisEngine, altarSize: number): { hint: HintState; ids: string[]; guesses: string[] } | null {
+    const known = new Set(this.state.discovered);
+    this.state.hints = this.state.hints.filter((h) => !known.has(h.out));
+    const fits = (h: HintState) => h.ins.length <= altarSize;
+    const hint = this.state.hints.find((h) => fits(h) && h.revealed === h.ins.length) ?? this.state.hints.find(fits);
+    if (!hint) return null;
+    const ids = hint.ins.slice(0, hint.revealed);
+    const guesses = guessCombo(this.state, engine, ids, hint.ins.length - hint.revealed, hint.failed);
+    return { hint, ids, guesses };
+  }
+
+  /** Record a wrong guess combination for the hint targeting `out`. */
+  recordFailedCombo(out: string, combo: string[]): boolean {
+    const hint = this.state.hints.find((h) => h.out === out);
+    if (!hint || !combo.length) return false;
+    const kk = [...combo].sort().join('+');
+    if (hint.failed.some((c) => [...c].sort().join('+') === kk)) return false;
+    hint.failed.push([...combo].sort());
+    if (hint.failed.length > 60) hint.failed.shift();
+    return true;
   }
 
   /** Progress list per epoch. */
@@ -150,3 +201,49 @@ export class ProgressionManager {
 }
 
 export type { Upgrades };
+
+/**
+ * Random guess for unrevealed hint slots: distinct discovered non-personal
+ * elements (Arcane-Mark-exhausted ones are excluded — they cannot lead to any
+ * undiscovered recipe), never repeating a combination that already produced
+ * a wrong result. Combinations are compared as sets: order does not matter.
+ */
+export function guessCombo(
+  state: SaveData,
+  engine: SynthesisEngine,
+  placed: string[],
+  n: number,
+  failed: string[][],
+): string[] {
+  if (n <= 0) return [];
+  const exhausted = state.upgrades.marker ? engine.exhaustedIds(state.discovered) : null;
+  const pool = state.discovered.filter((id) => {
+    if (placed.includes(id)) return false;
+    const el = engine.get(id);
+    if (!el || el.personal) return false;
+    return !exhausted || !exhausted.has(id);
+  });
+  if (!pool.length) return [];
+  const take = Math.min(n, pool.length);
+  const kk = (c: string[]) => [...c].sort().join('+');
+  const banned = new Set(failed.map(kk));
+  for (let attempt = 0; attempt < 250; attempt++) {
+    const rest = [...pool];
+    const combo: string[] = [];
+    for (let i = 0; i < take; i++) combo.push(rest.splice(Math.floor(Math.random() * rest.length), 1)[0]);
+    if (!banned.has(kk(combo))) return combo;
+  }
+  // every random draw collided — walk the combinations systematically
+  const sorted = [...pool].sort();
+  const idx = Array.from({ length: take }, (_, i) => i);
+  for (;;) {
+    const combo = idx.map((i) => sorted[i]);
+    if (!banned.has(kk(combo))) return combo;
+    let p = take - 1;
+    while (p >= 0 && idx[p] === sorted.length - take + p) p--;
+    if (p < 0) break;
+    idx[p] += 1;
+    for (let q = p + 1; q < take; q++) idx[q] = idx[q - 1] + 1;
+  }
+  return [];
+}

@@ -19,6 +19,7 @@ export function defaultSave(lang: Lang = 'en'): SaveData {
     hybrids: 'off',
     ai: { ...DEFAULT_AI },
     hintBank: [],
+    hints: [],
   };
 }
 
@@ -61,6 +62,26 @@ export function normalize(raw: unknown): SaveData {
   if (Array.isArray(r.epochClosed)) d.epochClosed = r.epochClosed.filter((x) => typeof x === 'string');
   if (Array.isArray(r.hintBank)) {
     d.hintBank = r.hintBank.filter((x) => typeof x === 'string').slice(0, 200);
+  }
+  if (Array.isArray(r.hints)) {
+    type HintRaw = { out?: unknown; ins?: unknown; revealed?: unknown; failed?: unknown };
+    d.hints = (r.hints as HintRaw[])
+      .filter((h) => h && typeof h.out === 'string' && Array.isArray(h.ins))
+      .slice(0, 60)
+      .map((h) => ({
+        out: h.out as string,
+        ins: (h.ins as unknown[]).filter((x): x is string => typeof x === 'string').slice(0, 5),
+        revealed: Math.max(
+          0,
+          Math.min((h.ins as string[]).length, Math.floor(typeof h.revealed === 'number' ? h.revealed : 0)),
+        ),
+        failed: Array.isArray(h.failed)
+          ? (h.failed as unknown[])
+              .filter((c): c is string[] => Array.isArray(c))
+              .slice(0, 60)
+              .map((c) => [...new Set(c.filter((x): x is string => typeof x === 'string'))].sort())
+          : [],
+      }));
   }
   if (r.stats && typeof r.stats === 'object') {
     d.stats.crafts = Math.max(0, Math.floor((r.stats as SaveData['stats']).crafts ?? 0));

@@ -5,6 +5,17 @@
 All notable changes to OmniAlch are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.6.0] — 2026-12-21
+
+### Changed
+- **Hints reworked.** Every hint is now a line on a hint sheet (the new 📜 button): the first purchase names the target element with its icon and the number of ingredients — "(?) + (?) = Element"; every next purchase opens one more slot; a fully assembled hint can be laid out by the Homunculus. Several hints can be assembled at once. Old banked hints from a v2 save convert into fully assembled hints automatically.
+- **The Homunculus now works only with hints.** A fully assembled hint is laid out exactly; a partial one gets the revealed elements plus guesses for the rest. Without hints it does nothing (previously it filled the altar with random elements).
+- **Wrong guesses are excluded as combinations.** If a homunculus guess produces anything other than the hinted element — a failure, a procedural result, or a lucky different element — exactly that combination of guessed elements is excluded from later attempts. Nothing is banned element-wise, so one wrong element never poisons its neighbours: for the hint "Equilibrium" with fire and water known, a wrong fire + water + swamp + tree attempt bans the swamp+tree pair, and later fire + water + earth + tree stays allowed.
+
+### Fixed
+- The Homunculus no longer fills all altar slots when there are no hints — it reports that it works only with hints.
+- Hints no longer "evaporate": bought hints persist until their target is actually crafted; they are dropped only when the target element has been obtained by any means, and never silently during homunculus work.
+
 ## [1.5.2] — 2026-12-21
 
 ### Fixed

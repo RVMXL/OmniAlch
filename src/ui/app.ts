@@ -2,12 +2,7 @@ import { SynthesisEngine } from '../core/engine';
 import { categoryName, t } from '../core/i18n';
 import { aiInvent } from '../core/ai';
 import { sfx } from '../core/audio';
-import {
-  EPOCH_CLOSE_BONUS,
-  HINT_COST,
-  HOMUNCULUS_SMART_THRESHOLD,
-  ProgressionManager,
-} from '../core/progression';
+import { EPOCH_CLOSE_BONUS, HINT_COST, ProgressionManager } from '../core/progression';
 import { exportSave, importSave, persistSave } from '../core/storage';
 import type { ElementDef, ElementSource, EpochInfo, HybridMode, Lang } from '../core/types';
 import { colorForCategory, Fx } from './fx';
@@ -21,12 +16,15 @@ export class App {
   private log: string[] = [];
   private filter: string = 'all';
   private search = '';
+  /** Guess combo laid by the homunculus, waiting for the craft result. */
+  private lastAutoFill: { out: string; combo: string[] } | null = null;
   private refs: Record<string, HTMLElement> = {};
 
   constructor(private engine: SynthesisEngine, private prog: ProgressionManager) {
     this.fx = new Fx(document.getElementById('fx') as HTMLCanvasElement);
     this.epochs = engine.buildEpochs();
     this.slots = new Array(this.prog.altarSlots()).fill(null);
+    this.migrateHints();
   }
 
   private get lang(): Lang {
@@ -62,6 +60,7 @@ export class App {
             <div class="altar-actions">
               <button class="btn btn-ghost" id="btn-clear"></button>
               <button class="btn btn-gold hidden" id="btn-hint"></button>
+              <button class="btn btn-ghost hidden" id="btn-hints"></button>
               <button class="btn btn-ghost hidden" id="btn-auto"></button>
             </div>
             <div class="status" id="status"></div>
@@ -95,6 +94,7 @@ export class App {
       toasts: document.getElementById('toasts')!,
       btnClear: document.getElementById('btn-clear')!,
       btnHint: document.getElementById('btn-hint')!,
+      btnHints: document.getElementById('btn-hints')!,
       btnAuto: document.getElementById('btn-auto')!,
     };
 
@@ -128,6 +128,7 @@ export class App {
       this.renderAltar();
     });
     this.refs.btnHint.addEventListener('click', () => this.useHint());
+    this.refs.btnHints.addEventListener('click', () => this.openHints());
     this.refs.btnAuto.addEventListener('click', () => this.autoAdd());
 
     this.renderAll();
@@ -142,6 +143,7 @@ export class App {
     this.renderLibrary();
     this.renderLog();
     this.renderPersonalToggle();
+    this.updateHintsButton();
     (this.refs.search as HTMLInputElement).placeholder = t(this.lang, 'search_placeholder');
     this.refs.btnClear.textContent = t(this.lang, 'clear');
     this.updateHintButton();
@@ -349,12 +351,17 @@ export class App {
   }
 
   private updateHintButton(): void {
-    const banked = this.prog.state.hintBank.length;
-    this.refs.btnHint.textContent =
-      `🔮 ${t(this.lang, 'hint_button')} · ${HINT_COST}✦` + (banked ? ` · 📜${banked}` : '');
-    const title = banked ? t(this.lang, 'hint_bank', { n: banked }) : t(this.lang, 'hint_button');
-    this.refs.btnHint.title = title;
-    this.refs.btnHint.setAttribute('aria-label', title);
+    this.refs.btnHint.textContent = `🔮 ${t(this.lang, 'hint_button')} · ${HINT_COST}✦`;
+    this.refs.btnHint.title = t(this.lang, 'hint_button');
+    this.refs.btnHint.setAttribute('aria-label', t(this.lang, 'hint_button'));
+  }
+
+  private updateHintsButton(): void {
+    const n = this.prog.state.hints.length;
+    this.refs.btnHints.classList.toggle('hidden', n === 0);
+    this.refs.btnHints.textContent = `📜 ${n}`;
+    this.refs.btnHints.title = t(this.lang, 'hints_title');
+    this.refs.btnHints.setAttribute('aria-label', t(this.lang, 'hints_title'));
   }
 
   // ---------- synthesis ----------
@@ -432,7 +439,20 @@ export class App {
       if (!s.personal.some((p) => p.id === el.id) && el.personal) s.personal.push(el);
     }
 
-    this.cleanHintBank();
+    const laf = this.lastAutoFill;
+    this.lastAutoFill = null;
+    if (laf) {
+      const hint = s.hints.find((h) => h.out === laf.out);
+      if (hint) {
+        const expected = [...hint.ins.slice(0, hint.revealed), ...laf.combo].sort().join('+');
+        // the altar must still hold exactly what the homunculus laid — otherwise
+        // the combo is not attributable and nothing is excluded
+        if ([...filled].sort().join('+') === expected && el.id !== hint.out) {
+          this.prog.recordFailedCombo(hint.out, laf.combo);
+        }
+      }
+    }
+    this.cleanHints();
     persistSave(s);
     this.slots = this.slots.map(() => null);
     this.renderAll();
@@ -469,15 +489,34 @@ export class App {
     if (gained > 0) this.renderHeader();
   }
 
-  /** Drop banked hints whose recipe has already been crafted (by any means). */
-  private cleanHintBank(): void {
+  /** Drop hints whose target element has already been crafted (by any means). */
+  private cleanHints(): void {
+    const s = this.prog.state;
+    if (!s.hints.length) return;
+    const known = new Set(s.discovered);
+    const before = s.hints.length;
+    s.hints = s.hints.filter((h) => !known.has(h.out));
+    if (s.hints.length !== before) {
+      persistSave(s);
+      this.updateHintsButton();
+    }
+  }
+
+  /** v2 saves banked full recipes as combo keys — convert them once on load. */
+  private migrateHints(): void {
     const s = this.prog.state;
     if (!s.hintBank.length) return;
-    const discovered = new Set(s.discovered);
-    s.hintBank = s.hintBank.filter((key) => {
-      const out = this.engine.canonicalLookup(key.split('+'));
-      return !!out && !discovered.has(out.id);
-    });
+    const seen = new Set(s.hints.map((h) => [...h.ins].sort().join('+')));
+    for (const k of s.hintBank) {
+      const ins = k.split('+');
+      const kk = [...ins].sort().join('+');
+      const out = this.engine.canonicalLookup(ins);
+      if (!out || s.discovered.includes(out.id) || seen.has(kk)) continue;
+      seen.add(kk);
+      s.hints.push({ out: out.id, ins: [...ins], revealed: ins.length, failed: [] });
+    }
+    s.hintBank = [];
+    persistSave(s);
   }
 
   private useHint(): void {
@@ -486,8 +525,8 @@ export class App {
       sfx.error();
       return;
     }
-    const hint = this.prog.findHint(this.engine);
-    if (!hint) {
+    const res = this.prog.advanceHint(this.engine);
+    if (res.kind === 'none') {
       this.prog.state.points += HINT_COST;
       this.prog.state.stats.hintsUsed -= 1;
       this.toast(t(this.lang, 'no_hints'));
@@ -495,110 +534,50 @@ export class App {
       persistSave(this.prog.state);
       return;
     }
-    // the bought hint goes into the bank: the Oracle reveals it now, and the
-    // Homunculus spends it later — regardless of slot-tier progress
-    this.prog.state.hintBank.push(SynthesisEngine.comboKey(hint));
     sfx.hint();
     persistSave(this.prog.state);
     this.renderHeader();
     this.updateHintButton();
-    const names = hint.map((id) => this.engine.name(id, this.lang)).join(' + ');
-    this.toast(`🔮 ${names}`);
+    this.updateHintsButton();
+    if (res.kind === 'new') {
+      // first purchase: the target element and the number of its ingredients
+      const n = res.hint.ins.length;
+      this.toast(`📜 ${Array(n).fill('(?)').join(' + ')} = ${this.engine.name(res.hint.out, this.lang)}`);
+    } else {
+      // every next purchase opens one slot
+      this.toast(`🔮 ${this.engine.name(res.id, this.lang)}`);
+    }
   }
 
   /**
-   * Homunculus: lays elements into the altar by itself.
-   * Default: random elements that still participate in undiscovered canonical
-   * recipes — the player skips blind tapping but still combines (and discovers)
-   * by hand. Endgame assist: when ~95% of a slot tier's canonical recipes are
-   * already crafted, the homunculus starts completing the remaining recipes of
-   * that tier exactly (smallest combos first).
+   * Homunculus: works only with Oracle hints. A fully assembled hint is laid
+   * out exactly; a partial one gets the revealed elements plus guesses for the
+   * rest — combinations that already produced a wrong result are excluded.
+   * With no hints it does nothing.
    */
   private autoAdd(): void {
-    const cap = this.prog.autoAdderCount();
-    if (!cap) return;
-    const s = this.prog.state;
-    const inAltar = new Set(this.slots.filter((x): x is string => x !== null));
-    const empty = this.slots.filter((x) => x === null).length;
-    const take = Math.min(cap, empty);
-    if (take <= 0) {
-      this.toast(t(this.lang, 'altar_full'));
+    if (!this.prog.autoAdderCount()) return;
+    const fill = this.prog.homunculusFill(this.engine, this.slots.length);
+    if (!fill) {
+      this.toast(t(this.lang, 'auto_no_hints'));
+      sfx.error();
       return;
     }
-
-    // 1) Spend banked Oracle hints first — regardless of tier progress.
-    this.cleanHintBank();
-    const bank = s.hintBank;
-    const knownOut = new Set(s.discovered);
-    for (let i = 0; i < bank.length; i++) {
-      const ins = bank[i].split('+');
-      const out = this.engine.canonicalLookup(ins);
-      if (!out || knownOut.has(out.id)) continue;
-      if (!ins.every((id) => knownOut.has(id))) continue;
-      const missing = ins.filter((id) => !inAltar.has(id));
-      if (!missing.length || missing.length > take) continue;
-      // the altar must not hold unrelated elements — otherwise the exact
-      // completion would never synthesize into the recipe
-      if (![...inAltar].every((id) => ins.includes(id))) continue;
-      bank.splice(i, 1);
-      for (const id of missing) this.addToFirstSlot(id);
-      const names = ins.map((id) => this.engine.name(id, this.lang)).join(' + ');
-      this.setStatus(`⏩ 🔮 ${names}`);
-      sfx.place();
-      this.updateHintButton();
-      persistSave(s);
-      return;
-    }
-
-    // 2) Endgame assist: tiers whose canonical recipes are (almost) all crafted.
-    // Never complete bigger recipes while smaller ones are still undiscovered:
-    // 2-element recipes first, then 3, 4, 5 — the same ascending order the Oracle uses.
-    const openAll = this.engine.openRecipes(s.discovered);
-    const minOpen = openAll.length ? Math.min(...openAll.map((r) => r.in.length)) : 0;
-    const smart = this.engine.smartTiers(s.discovered, HOMUNCULUS_SMART_THRESHOLD);
-    const candidates = openAll
-      .filter((r) => smart.has(r.in.length) && r.in.length === minOpen)
-      // the altar must not hold unrelated elements — otherwise the exact
-      // completion would never synthesize into the recipe
-      .filter((r) => [...inAltar].every((id) => r.in.includes(id)))
-      .map((r) => ({ r, missing: r.in.filter((id) => !inAltar.has(id)) }))
-      .filter((c) => c.missing.length > 0 && c.missing.length <= take)
-      .sort((a, b) => a.missing.length - b.missing.length);
-    if (candidates.length) {
-      const bestSize = candidates[0].missing.length;
-      const pool = candidates.filter((c) => c.missing.length === bestSize);
-      const pick = pool[Math.floor(Math.random() * pool.length)];
-      for (const id of pick.missing) this.addToFirstSlot(id);
-      const names = pick.r.in.map((id) => this.engine.name(id, this.lang)).join(' + ');
-      this.setStatus(`⏩ ${names}`);
-      sfx.place();
-      return;
-    }
-
-    // Default: random elements that can still start a new canonical recipe.
-    // Prefer the ingredients of tiers that are not in the endgame zone yet —
-    // the stragglers of smart tiers are handled by the exact completion above.
-    const preferred = new Set<string>();
-    for (const r of openAll) {
-      if (smart.has(r.in.length)) continue;
-      for (const id of r.in) preferred.add(id);
-    }
-    const exhausted = this.engine.exhaustedIds(s.discovered);
-    const pool = this.discoveredElements().filter(
-      (el) => !el.personal && !exhausted.has(el.id) && !inAltar.has(el.id),
-    );
-    const chosen = pool.filter((el) => preferred.has(el.id));
-    const usable = chosen.length ? chosen : pool;
-    if (!usable.length) {
-      this.toast(t(this.lang, 'auto_no_ingredients'));
-      return;
-    }
-    for (let i = usable.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [usable[i], usable[j]] = [usable[j], usable[i]];
-    }
-    for (const el of usable.slice(0, take)) this.addToFirstSlot(el.id);
-    this.setStatus(`⏩ ${t(this.lang, 'auto_filled')}`);
+    const { hint, ids, guesses } = fill;
+    this.slots = new Array(this.slots.length).fill(null);
+    ids.forEach((id, i) => {
+      this.slots[i] = id;
+    });
+    guesses.forEach((id, i) => {
+      this.slots[ids.length + i] = id;
+    });
+    this.lastAutoFill = guesses.length ? { out: hint.out, combo: [...guesses].sort() } : null;
+    const parts = ids.map((id) => this.engine.name(id, this.lang));
+    for (let i = 0; i < guesses.length; i++) parts.push('?');
+    this.setStatus(`⏩ 🔮 ${parts.join(' + ')}`);
+    sfx.place();
+    persistSave(this.prog.state);
+    this.renderAltar();
   }
 
   // ---------- drag & drop ----------
@@ -835,6 +814,41 @@ export class App {
     this.refs.modalRoot.appendChild(overlay);
     renderChips();
     renderGrid();
+  }
+
+  /** The hint sheet: one line per active hint — opened slots, (?) for hidden ones. */
+  private openHints(): void {
+    const { body } = this.modal(t(this.lang, 'hints_title'));
+    this.cleanHints();
+    const s = this.prog.state;
+    const list = document.createElement('div');
+    list.className = 'hints-list';
+    if (!s.hints.length) {
+      const empty = document.createElement('p');
+      empty.className = 'hints-empty';
+      empty.textContent = t(this.lang, 'hints_empty');
+      list.appendChild(empty);
+    }
+    for (const h of s.hints) {
+      const line = document.createElement('div');
+      line.className = 'hint-line';
+      const parts = h.ins.map((id, idx) => {
+        if (idx >= h.revealed) return '<span class="hint-slot hint-q">(?)</span>';
+        const el = this.engine.get(id);
+        return el ? `<span class="hint-slot">${el.icon}</span>` : `<span class="hint-slot hint-q">${id}</span>`;
+      });
+      const out = this.engine.get(h.out);
+      const done = h.revealed >= h.ins.length;
+      line.innerHTML =
+        parts.join('<span class="hint-op">+</span>') +
+        '<span class="hint-op">=</span>' +
+        `<span class="hint-out">${out ? out.icon : ''} <b></b></span>` +
+        `<span class="hint-badge">${done ? '✓' : `${h.revealed}/${h.ins.length}`}</span>`;
+      const nameEl = line.querySelector('.hint-out b') as HTMLElement;
+      nameEl.textContent = out ? (this.lang === 'ru' ? out.ru : out.en) : h.out;
+      list.appendChild(line);
+    }
+    body.appendChild(list);
   }
 
   private openDiscovery(el: ElementDef, source: ElementSource, gained: number): void {
@@ -1117,6 +1131,8 @@ export class App {
       try {
         const imported = await importSave(file);
         Object.assign(this.prog.state, imported);
+        this.lastAutoFill = null;
+        this.migrateHints();
         this.engine.registerPersonal(imported.personal);
         sfx.enabled = this.prog.state.sound;
         this.slots = new Array(this.prog.altarSlots()).fill(null);

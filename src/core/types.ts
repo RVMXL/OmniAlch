@@ -78,6 +78,24 @@ export interface SaveData {
   ai: AISettings;
   /** Oracle hints bought but not yet laid by the Homunculus (canonical combo keys). */
   hintBank: string[];
+  /**
+   * Active Oracle hints: a target element whose ingredient slots are opened
+   * one purchase at a time. hintBank is the legacy v2 field — converted into
+   * hints on load and always empty afterwards.
+   */
+  hints: HintState[];
+}
+
+/** Oracle hint: a target element with ingredient slots revealed purchase by purchase. */
+export interface HintState {
+  /** Target element id (canonical). */
+  out: string;
+  /** Full ordered ingredient list; the first `revealed` entries are known. */
+  ins: string[];
+  /** How many leading ingredient slots are revealed. */
+  revealed: number;
+  /** Guessed combinations (sorted ids) that already produced a wrong result. */
+  failed: string[][];
 }
 
 export interface CombineResult {

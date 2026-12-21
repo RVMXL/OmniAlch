@@ -695,3 +695,46 @@ body {
   resize: vertical;
 }
 .export-area:focus { border-color: var(--border-strong); outline: none; }
+
+/* ---------- hint sheet ---------- */
+
+.hints-list { display: flex; flex-direction: column; gap: 8px; }
+
+.hint-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(13, 10, 31, 0.55);
+  font-size: 14px;
+}
+
+.hint-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 16px;
+}
+
+.hint-q { color: var(--text-dim); font-size: 12px; }
+.hint-op { color: var(--text-dim); }
+.hint-out { display: inline-flex; align-items: center; gap: 6px; margin-left: 2px; }
+.hint-out b { font-weight: 600; }
+.hints-empty { color: var(--text-dim); margin: 4px 0; }
+
+.hint-badge {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
