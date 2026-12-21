@@ -2306,8 +2306,8 @@
     },
     {
       "in": [
-        "blood",
-        "paper"
+        "coal",
+        "water"
       ],
       "out": "ink"
     },
@@ -2526,15 +2526,14 @@
     {
       "in": [
         "computer",
-        "genie",
-        "internet"
+        "internet",
+        "knowledge"
       ],
       "out": "ai"
     },
     {
       "in": [
         "ai",
-        "ghost",
         "internet"
       ],
       "out": "virtual_world"
@@ -2542,15 +2541,14 @@
     {
       "in": [
         "computer",
-        "golem",
+        "gear",
         "metal"
       ],
       "out": "robot"
     },
     {
       "in": [
-        "blood",
-        "life",
+        "human",
         "robot"
       ],
       "out": "cyborg"
@@ -2631,15 +2629,14 @@
       "in": [
         "electricity",
         "glass",
-        "rainbow"
+        "metal"
       ],
       "out": "camera"
     },
     {
       "in": [
         "camera",
-        "hologram",
-        "phone"
+        "human"
       ],
       "out": "selfie"
     },
@@ -2677,9 +2674,9 @@
     },
     {
       "in": [
-        "black_hole",
         "energy",
-        "metal"
+        "metal",
+        "science"
       ],
       "out": "reactor"
     },
@@ -2695,7 +2692,7 @@
       "in": [
         "crystal",
         "glass",
-        "life"
+        "tool"
       ],
       "out": "microscope"
     },
@@ -2709,8 +2706,7 @@
     },
     {
       "in": [
-        "elixir",
-        "life",
+        "medicine",
         "microscope"
       ],
       "out": "vaccine"
@@ -2727,7 +2723,7 @@
       "in": [
         "book",
         "brick",
-        "life"
+        "knowledge"
       ],
       "out": "university"
     },
@@ -3337,10 +3333,8 @@
     },
     {
       "in": [
-        "robot",
         "ai",
-        "steel",
-        "battery"
+        "robot"
       ],
       "out": "android"
     },

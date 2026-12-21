@@ -102,7 +102,10 @@ export class ProgressionManager {
       .allCanonicalRecipes()
       .filter((r) => !known.has(r.out) && r.in.every((id) => known.has(id)));
     if (candidates.length === 0) return null;
-    const pick = candidates[Math.floor(Math.random() * candidates.length)];
+    // smallest undiscovered slot size first: 2-element recipes, then 3, 4, 5
+    const minIn = Math.min(...candidates.map((r) => r.in.length));
+    const pool = candidates.filter((r) => r.in.length === minIn);
+    const pick = pool[Math.floor(Math.random() * pool.length)];
     return [...pick.in];
   }
 

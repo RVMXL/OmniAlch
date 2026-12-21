@@ -24,7 +24,7 @@
 - Epochs: discover ~80% of an epoch's elements to close it for a bonus. Five content packs: **Epoch of Nature** (96 elements, 92 recipes), **Epoch of Progress** (156/160), **Epoch of Myths** (80/80), **Epoch of Wonders** (130/132) and **Epoch of Humankind** (56 elements, 56 recipes — a whole web built around the Human: professions, fates and legends, plus the four-element **Equilibrium** and the five-element **Avatar**) — 518 canonical elements and 520 recipes in total, including 3-, 4- and 5-slot combinations.
 - Encyclopedia: every canonical element has its place; your invented hybrids get their own section.
 - Save lives in `localStorage`, with one-click export/import to `.json`.
-- RU / EN localization, drag-and-drop + tap crafting, particle effects, Web Audio synthesized sounds (no audio assets).
+- RU / EN localization, drag-and-drop and tap crafting with a full-screen element picker, particle effects, Web Audio synthesized sounds (no audio assets).
 
 ## Downloads
 

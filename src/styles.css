@@ -649,3 +649,70 @@ body {
   .slot-name { display: none; }
   .craft-btn { width: 74px; height: 74px; font-size: 26px; }
 }
+
+/* ---------- full-screen slot picker ---------- */
+
+.picker-card {
+  position: relative;
+  width: min(720px, 100%);
+  height: min(86dvh, 860px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden; /* the grid scrolls internally */
+}
+
+.picker-head { display: flex; align-items: center; justify-content: space-between; }
+.picker-head h2 { margin: 0; }
+
+.picker-search {
+  flex: 0 0 auto;
+  background: rgba(13, 10, 31, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  padding: 10px 12px;
+  font: inherit;
+  outline: none;
+}
+.picker-search:focus { border-color: var(--border-strong); }
+
+.picker-grid {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  align-content: start;
+  padding-right: 2px;
+}
+
+.picker-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  text-align: left;
+  font-size: 14px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(13, 10, 31, 0.5);
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.picker-item:hover { background: rgba(168, 137, 247, 0.16); }
+.picker-item.cat-Nature { border-color: rgba(125, 216, 138, 0.45); }
+.picker-item.cat-Life { border-color: rgba(242, 162, 192, 0.45); }
+.picker-item.cat-Mysticism { border-color: rgba(180, 139, 247, 0.45); }
+.picker-item.cat-Cosmos { border-color: rgba(122, 184, 255, 0.45); }
+.picker-item.cat-Technology { border-color: rgba(247, 180, 90, 0.45); }
+
+@media (max-width: 640px) {
+  .picker-grid { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+  .picker-item { font-size: 12.5px; padding: 8px; }
+}

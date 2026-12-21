@@ -1,203 +1,2035 @@
 {
   "pack": "01_nature",
-  "epoch": { "en": "Epoch of Nature", "ru": "Эпоха Природы" },
+  "epoch": {
+    "en": "Epoch of Nature",
+    "ru": "Эпоха Природы"
+  },
   "elements": [
-    { "id": "air", "base": true, "en": "Air", "ru": "Воздух", "icon": "💨", "category": "Nature", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 0, "magic": 0 } },
-    { "id": "earth", "base": true, "en": "Earth", "ru": "Земля", "icon": "🪨", "category": "Nature", "tags": { "state": 3, "temp": 0, "tech": 0, "life": 0, "magic": 0 } },
-    { "id": "fire", "base": true, "en": "Fire", "ru": "Огонь", "icon": "🔥", "category": "Nature", "tags": { "state": 0, "temp": 3, "tech": 0, "life": 0, "magic": 0 } },
-    { "id": "water", "base": true, "en": "Water", "ru": "Вода", "icon": "💧", "category": "Nature", "tags": { "state": 2, "temp": 0, "tech": 0, "life": 0, "magic": 0 } },
-
-    { "id": "energy", "en": "Energy", "ru": "Энергия", "icon": "⚡", "category": "Nature", "tags": { "state": 0, "temp": 2, "tech": 1, "life": 0, "magic": 0 } },
-    { "id": "steam", "en": "Steam", "ru": "Пар", "icon": "♨️", "category": "Nature", "tags": { "state": 1, "temp": 2, "tech": 0, "life": 0, "magic": 0 } },
-    { "id": "lava", "en": "Lava", "ru": "Лава", "icon": "🌋", "category": "Nature", "tags": { "state": 3, "temp": 3, "tech": 0, "life": 0, "magic": 0 } },
-    { "id": "dust", "en": "Dust", "ru": "Пыль", "icon": "🌫️", "category": "Nature", "tags": { "state": 2, "temp": 0, "tech": 0, "life": 0, "magic": 0 } },
-    { "id": "swamp", "en": "Swamp", "ru": "Болото", "icon": "🐸", "category": "Nature", "tags": { "state": 2, "temp": 0, "tech": 0, "life": 1, "magic": 0 } },
-    { "id": "mist", "en": "Mist", "ru": "Туман", "icon": "🌁", "category": "Nature", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 0, "magic": 1 } },
-    { "id": "stone", "en": "Stone", "ru": "Камень", "icon": "🗿", "category": "Nature", "tags": { "state": 3, "temp": 0, "tech": 0, "life": 0, "magic": 0 } },
-    { "id": "sand", "en": "Sand", "ru": "Песок", "icon": "⏳", "category": "Nature", "tags": { "state": 3, "temp": 0, "tech": 0, "life": 0, "magic": 0 } },
-    { "id": "glass", "en": "Glass", "ru": "Стекло", "icon": "🪟", "category": "Nature", "tags": { "state": 3, "temp": 1, "tech": 1, "life": 0, "magic": 0 } },
-    { "id": "metal", "en": "Metal", "ru": "Металл", "icon": "🔩", "category": "Nature", "tags": { "state": 3, "temp": 0, "tech": 1, "life": 0, "magic": 0 } },
-    { "id": "cloud", "en": "Cloud", "ru": "Облако", "icon": "☁️", "category": "Nature", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 0, "magic": 0 } },
-    { "id": "sky", "en": "Sky", "ru": "Небо", "icon": "🌤️", "category": "Nature", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 0, "magic": 0 } },
-    { "id": "rain", "en": "Rain", "ru": "Дождь", "icon": "🌧️", "category": "Nature", "tags": { "state": 2, "temp": 0, "tech": 0, "life": 1, "magic": 0 } },
-    { "id": "sea", "en": "Sea", "ru": "Море", "icon": "🌊", "category": "Nature", "tags": { "state": 2, "temp": 0, "tech": 0, "life": 1, "magic": 0 } },
-    { "id": "storm", "en": "Storm", "ru": "Гроза", "icon": "⛈️", "category": "Nature", "tags": { "state": 1, "temp": 1, "tech": 0, "life": 0, "magic": 1 } },
-    { "id": "lightning", "en": "Lightning", "ru": "Молния", "icon": "🌩️", "category": "Nature", "tags": { "state": 0, "temp": 2, "tech": 1, "life": 0, "magic": 1 } },
-    { "id": "life", "en": "Life", "ru": "Жизнь", "icon": "🧬", "category": "Life", "tags": { "state": 0, "temp": 0, "tech": 0, "life": 3, "magic": 1 } },
-    { "id": "algae", "en": "Algae", "ru": "Водоросли", "icon": "🦠", "category": "Life", "tags": { "state": 2, "temp": 0, "tech": 0, "life": 2, "magic": 0 } },
-    { "id": "moss", "en": "Moss", "ru": "Мох", "icon": "🌿", "category": "Life", "tags": { "state": 2, "temp": 0, "tech": 0, "life": 2, "magic": 0 } },
-    { "id": "seeds", "en": "Seeds", "ru": "Семена", "icon": "🌰", "category": "Life", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 2, "magic": 0 } },
-    { "id": "grass", "en": "Grass", "ru": "Трава", "icon": "🌱", "category": "Life", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 2, "magic": 0 } },
-    { "id": "tree", "en": "Tree", "ru": "Дерево", "icon": "🌳", "category": "Life", "tags": { "state": 2, "temp": 0, "tech": 0, "life": 2, "magic": 0 } },
-    { "id": "coal", "en": "Coal", "ru": "Уголь", "icon": "⚫", "category": "Nature", "tags": { "state": 3, "temp": 1, "tech": 1, "life": 0, "magic": 0 } },
-    { "id": "sun", "en": "Sun", "ru": "Солнце", "icon": "☀️", "category": "Cosmos", "tags": { "state": 0, "temp": 3, "tech": 0, "life": 1, "magic": 1 } },
-    { "id": "salt", "en": "Salt", "ru": "Соль", "icon": "🧂", "category": "Nature", "tags": { "state": 3, "temp": 0, "tech": 0, "life": 0, "magic": 1 } },
-    { "id": "star", "en": "Star", "ru": "Звезда", "icon": "⭐", "category": "Cosmos", "tags": { "state": 0, "temp": 2, "tech": 0, "life": 0, "magic": 2 } },
-    { "id": "moon", "en": "Moon", "ru": "Луна", "icon": "🌙", "category": "Cosmos", "tags": { "state": 2, "temp": 0, "tech": 0, "life": 0, "magic": 2 } },
-    { "id": "bird", "en": "Bird", "ru": "Птица", "icon": "🐦", "category": "Life", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 3, "magic": 0 } },
-    { "id": "egg", "en": "Egg", "ru": "Яйцо", "icon": "🥚", "category": "Life", "tags": { "state": 2, "temp": 0, "tech": 0, "life": 2, "magic": 0 } },
-    { "id": "fish", "en": "Fish", "ru": "Рыба", "icon": "🐟", "category": "Life", "tags": { "state": 2, "temp": 0, "tech": 0, "life": 3, "magic": 0 } },
-    { "id": "beast", "en": "Beast", "ru": "Зверь", "icon": "🐾", "category": "Life", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 3, "magic": 0 } },
-    { "id": "flower", "en": "Flower", "ru": "Цветок", "icon": "🌸", "category": "Life", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 2, "magic": 1 } },
-    { "id": "butterfly", "en": "Butterfly", "ru": "Бабочка", "icon": "🦋", "category": "Life", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 2, "magic": 1 } },
-    { "id": "fruit", "en": "Fruit", "ru": "Фрукт", "icon": "🍎", "category": "Life", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 2, "magic": 0 } },
-    { "id": "mushroom", "en": "Mushroom", "ru": "Гриб", "icon": "🍄", "category": "Life", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 2, "magic": 1 } },
-    { "id": "mountain", "en": "Mountain", "ru": "Горы", "icon": "⛰️", "category": "Nature", "tags": { "state": 3, "temp": 0, "tech": 0, "life": 0, "magic": 0 } },
-    { "id": "volcano", "en": "Volcano", "ru": "Вулкан", "icon": "🗻", "category": "Nature", "tags": { "state": 3, "temp": 3, "tech": 0, "life": 0, "magic": 1 } },
-    { "id": "island", "en": "Island", "ru": "Остров", "icon": "🏝️", "category": "Nature", "tags": { "state": 3, "temp": 0, "tech": 0, "life": 1, "magic": 0 } },
-    { "id": "beach", "en": "Beach", "ru": "Пляж", "icon": "🏖️", "category": "Nature", "tags": { "state": 3, "temp": 1, "tech": 0, "life": 0, "magic": 0 } },
-    { "id": "earthquake", "en": "Earthquake", "ru": "Землетрясение", "icon": "💥", "category": "Nature", "tags": { "state": 2, "temp": 1, "tech": 0, "life": 0, "magic": 1 } },
-    { "id": "geyser", "en": "Geyser", "ru": "Гейзер", "icon": "⛲", "category": "Nature", "tags": { "state": 1, "temp": 3, "tech": 0, "life": 0, "magic": 0 } },
-    { "id": "gold", "en": "Gold", "ru": "Золото", "icon": "🪙", "category": "Nature", "tags": { "state": 3, "temp": 0, "tech": 1, "life": 0, "magic": 2 } },
-    { "id": "jewelry", "en": "Jewelry", "ru": "Украшение", "icon": "💍", "category": "Nature", "tags": { "state": 3, "temp": 0, "tech": 1, "life": 0, "magic": 1 } },
-    { "id": "clay", "en": "Clay", "ru": "Глина", "icon": "🏺", "category": "Nature", "tags": { "state": 3, "temp": 0, "tech": 1, "life": 0, "magic": 0 } },
-    { "id": "brick", "en": "Brick", "ru": "Кирпич", "icon": "🧱", "category": "Nature", "tags": { "state": 3, "temp": 1, "tech": 2, "life": 0, "magic": 0 } },
-    { "id": "desert", "en": "Desert", "ru": "Пустыня", "icon": "🏜️", "category": "Nature", "tags": { "state": 3, "temp": 2, "tech": 0, "life": 0, "magic": 0 } },
-    { "id": "oasis", "en": "Oasis", "ru": "Оазис", "icon": "🌴", "category": "Nature", "tags": { "state": 2, "temp": 1, "tech": 0, "life": 2, "magic": 1 } },
-    { "id": "cactus", "en": "Cactus", "ru": "Кактус", "icon": "🌵", "category": "Life", "tags": { "state": 2, "temp": 1, "tech": 0, "life": 2, "magic": 0 } },
-    { "id": "whirlpool", "en": "Whirlpool", "ru": "Водоворот", "icon": "🌀", "category": "Nature", "tags": { "state": 2, "temp": 0, "tech": 0, "life": 0, "magic": 1 } },
-    { "id": "tsunami", "en": "Tsunami", "ru": "Цунами", "icon": "🌊", "category": "Nature", "tags": { "state": 2, "temp": 0, "tech": 0, "life": 0, "magic": 1 } },
-    { "id": "rainbow", "en": "Rainbow", "ru": "Радуга", "icon": "🌈", "category": "Nature", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 0, "magic": 2 } },
-    { "id": "dew", "en": "Dew", "ru": "Роса", "icon": "💧", "category": "Nature", "tags": { "state": 2, "temp": 0, "tech": 0, "life": 1, "magic": 1 } },
-    { "id": "bee", "en": "Bee", "ru": "Пчела", "icon": "🐝", "category": "Life", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 3, "magic": 0 } },
-    { "id": "honey", "en": "Honey", "ru": "Мёд", "icon": "🍯", "category": "Life", "tags": { "state": 2, "temp": 0, "tech": 0, "life": 2, "magic": 1 } },
-    { "id": "feather", "en": "Feather", "ru": "Перо", "icon": "🪶", "category": "Life", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 2, "magic": 0 } },
-    { "id": "nest", "en": "Nest", "ru": "Гнездо", "icon": "🪺", "category": "Life", "tags": { "state": 2, "temp": 0, "tech": 0, "life": 2, "magic": 0 } },
-    { "id": "wolf", "en": "Wolf", "ru": "Волк", "icon": "🐺", "category": "Life", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 3, "magic": 1 } },
-    { "id": "dinosaur", "en": "Dinosaur", "ru": "Динозавр", "icon": "🦕", "category": "Life", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 3, "magic": 0 } },
-    { "id": "dragon", "en": "Dragon", "ru": "Дракон", "icon": "🐉", "category": "Mysticism", "rarity": "rare", "tags": { "state": 1, "temp": 3, "tech": 0, "life": 2, "magic": 3 } },
-    { "id": "unicorn", "en": "Unicorn", "ru": "Единорог", "icon": "🦄", "category": "Mysticism", "rarity": "rare", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 3, "magic": 3 } },
-    { "id": "golem", "en": "Golem", "ru": "Голем", "icon": "🗿", "category": "Mysticism", "tags": { "state": 3, "temp": 0, "tech": 1, "life": 1, "magic": 2 } },
-    { "id": "ghost", "en": "Ghost", "ru": "Призрак", "icon": "👻", "category": "Mysticism", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 1, "magic": 3 } },
-    { "id": "zombie", "en": "Zombie", "ru": "Зомби", "icon": "🧟", "category": "Mysticism", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 2, "magic": 3 } },
-    { "id": "blood", "en": "Blood", "ru": "Кровь", "icon": "🩸", "category": "Life", "tags": { "state": 2, "temp": 1, "tech": 0, "life": 3, "magic": 1 } },
-    { "id": "vampire", "en": "Vampire", "ru": "Вампир", "icon": "🧛", "category": "Mysticism", "rarity": "rare", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 3, "magic": 3 } },
-    { "id": "phoenix", "en": "Phoenix", "ru": "Феникс", "icon": "🐦‍🔥", "category": "Mysticism", "rarity": "rare", "tags": { "state": 1, "temp": 3, "tech": 0, "life": 2, "magic": 3 } },
-    { "id": "fairy", "en": "Fairy", "ru": "Фея", "icon": "🧚", "category": "Mysticism", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 2, "magic": 3 } },
-    { "id": "eclipse", "en": "Eclipse", "ru": "Затмение", "icon": "🌑", "category": "Cosmos", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 0, "magic": 3 } },
-    { "id": "tide", "en": "Tide", "ru": "Прилив", "icon": "🌅", "category": "Nature", "tags": { "state": 2, "temp": 0, "tech": 0, "life": 0, "magic": 2 } },
-    { "id": "rainforest", "en": "Rainforest", "ru": "Тропический лес", "icon": "🦜", "category": "Life", "tags": { "state": 2, "temp": 1, "tech": 0, "life": 3, "magic": 0 } },
-    { "id": "willowisp", "en": "Will-o'-Wisp", "ru": "Блуждающий огонёк", "icon": "🕯️", "category": "Mysticism", "tags": { "state": 1, "temp": 2, "tech": 0, "life": 0, "magic": 3 } },
-    { "id": "crystal", "en": "Crystal", "ru": "Кристалл", "icon": "💎", "category": "Mysticism", "tags": { "state": 3, "temp": 0, "tech": 1, "life": 0, "magic": 2 } },
-    { "id": "snow", "en": "Snow", "ru": "Снег", "icon": "❄️", "category": "Nature", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 0, "magic": 0 } },
-    { "id": "ice", "en": "Ice", "ru": "Лёд", "icon": "🧊", "category": "Nature", "tags": { "state": 3, "temp": 0, "tech": 0, "life": 0, "magic": 0 } },
-    { "id": "avalanche", "en": "Avalanche", "ru": "Лавина", "icon": "🌨️", "category": "Nature", "tags": { "state": 2, "temp": 0, "tech": 0, "life": 0, "magic": 1 } },
-    { "id": "sandstorm", "en": "Sandstorm", "ru": "Песчаная буря", "icon": "🌪️", "category": "Nature", "tags": { "state": 2, "temp": 2, "tech": 0, "life": 0, "magic": 1 } },
-    { "id": "treant", "en": "Treant", "ru": "Древень", "icon": "🌲", "category": "Mysticism", "tags": { "state": 2, "temp": 0, "tech": 0, "life": 3, "magic": 2 } },
-    { "id": "spider", "en": "Spider", "ru": "Паук", "icon": "🕷️", "category": "Life", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 3, "magic": 1 } },
-
-    { "id": "meteor", "en": "Meteor", "ru": "Метеор", "icon": "☄️", "category": "Cosmos", "tags": { "state": 3, "temp": 2, "tech": 0, "life": 0, "magic": 2 } },
-    { "id": "aurora", "en": "Aurora", "ru": "Северное сияние", "icon": "🌌", "category": "Cosmos", "rarity": "rare", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 0, "magic": 3 } },
-    { "id": "primordial_soup", "en": "Primordial Soup", "ru": "Первичный бульон", "icon": "🍲", "category": "Life", "tags": { "state": 2, "temp": 1, "tech": 0, "life": 3, "magic": 1 } },
-    { "id": "philosophers_stone", "en": "Philosopher's Stone", "ru": "Философский камень", "icon": "⚗️", "category": "Mysticism", "rarity": "epic", "tags": { "state": 3, "temp": 1, "tech": 2, "life": 1, "magic": 3 } },
-    { "id": "elixir", "en": "Elixir of Life", "ru": "Эликсир жизни", "icon": "🧪", "category": "Mysticism", "rarity": "rare", "tags": { "state": 2, "temp": 0, "tech": 2, "life": 3, "magic": 2 } },
-    { "id": "tornado", "en": "Tornado", "ru": "Торнадо", "icon": "🌬️", "category": "Nature", "tags": { "state": 1, "temp": 1, "tech": 0, "life": 0, "magic": 1 } },
-    { "id": "kraken", "en": "Kraken", "ru": "Кракен", "icon": "🐙", "category": "Mysticism", "rarity": "rare", "tags": { "state": 2, "temp": 0, "tech": 0, "life": 3, "magic": 3 } },
-    { "id": "glacier", "en": "Glacier", "ru": "Ледник", "icon": "🏔️", "category": "Nature", "tags": { "state": 3, "temp": 0, "tech": 0, "life": 0, "magic": 0 } },
-    { "id": "fjord", "en": "Fjord", "ru": "Фьорд", "icon": "🏞️", "category": "Nature", "tags": { "state": 3, "temp": 0, "tech": 0, "life": 0, "magic": 1 } },
-    { "id": "black_hole", "en": "Black Hole", "ru": "Чёрная дыра", "icon": "🕳️", "category": "Cosmos", "rarity": "epic", "tags": { "state": 3, "temp": 0, "tech": 0, "life": 0, "magic": 3 } },
-
-    { "id": "yggdrasil", "en": "Yggdrasil", "ru": "Иггдрасиль", "icon": "🌍", "category": "Mysticism", "rarity": "epic", "tags": { "state": 2, "temp": 0, "tech": 0, "life": 3, "magic": 3 } },
-    { "id": "genie", "en": "Genie", "ru": "Джинн", "icon": "🧞", "category": "Mysticism", "rarity": "rare", "tags": { "state": 1, "temp": 0, "tech": 0, "life": 1, "magic": 3 } },
-
-    { "id": "world_egg", "en": "World Egg", "ru": "Мировое яйцо", "icon": "🪐", "category": "Mysticism", "rarity": "epic", "tags": { "state": 2, "temp": 1, "tech": 0, "life": 2, "magic": 3 } },
-    { "id": "gaia", "en": "Gaia", "ru": "Гея", "icon": "🌎", "category": "Mysticism", "rarity": "epic", "tags": { "state": 3, "temp": 1, "tech": 0, "life": 3, "magic": 3 } }
+    {
+      "id": "air",
+      "base": true,
+      "en": "Air",
+      "ru": "Воздух",
+      "icon": "💨",
+      "category": "Nature",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "earth",
+      "base": true,
+      "en": "Earth",
+      "ru": "Земля",
+      "icon": "🪨",
+      "category": "Nature",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "fire",
+      "base": true,
+      "en": "Fire",
+      "ru": "Огонь",
+      "icon": "🔥",
+      "category": "Nature",
+      "tags": {
+        "state": 0,
+        "temp": 3,
+        "tech": 0,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "water",
+      "base": true,
+      "en": "Water",
+      "ru": "Вода",
+      "icon": "💧",
+      "category": "Nature",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "energy",
+      "en": "Energy",
+      "ru": "Энергия",
+      "icon": "⚡",
+      "category": "Nature",
+      "tags": {
+        "state": 0,
+        "temp": 2,
+        "tech": 1,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "steam",
+      "en": "Steam",
+      "ru": "Пар",
+      "icon": "♨️",
+      "category": "Nature",
+      "tags": {
+        "state": 1,
+        "temp": 2,
+        "tech": 0,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "lava",
+      "en": "Lava",
+      "ru": "Лава",
+      "icon": "🌋",
+      "category": "Nature",
+      "tags": {
+        "state": 3,
+        "temp": 3,
+        "tech": 0,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "dust",
+      "en": "Dust",
+      "ru": "Пыль",
+      "icon": "🌫️",
+      "category": "Nature",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "swamp",
+      "en": "Swamp",
+      "ru": "Болото",
+      "icon": "🐸",
+      "category": "Nature",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 0
+      }
+    },
+    {
+      "id": "mist",
+      "en": "Mist",
+      "ru": "Туман",
+      "icon": "🌁",
+      "category": "Nature",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "stone",
+      "en": "Stone",
+      "ru": "Камень",
+      "icon": "🗿",
+      "category": "Nature",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "sand",
+      "en": "Sand",
+      "ru": "Песок",
+      "icon": "⏳",
+      "category": "Nature",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "glass",
+      "en": "Glass",
+      "ru": "Стекло",
+      "icon": "🪟",
+      "category": "Nature",
+      "tags": {
+        "state": 3,
+        "temp": 1,
+        "tech": 1,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "metal",
+      "en": "Metal",
+      "ru": "Металл",
+      "icon": "🔩",
+      "category": "Nature",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 1,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "cloud",
+      "en": "Cloud",
+      "ru": "Облако",
+      "icon": "☁️",
+      "category": "Nature",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "sky",
+      "en": "Sky",
+      "ru": "Небо",
+      "icon": "🌤️",
+      "category": "Nature",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "rain",
+      "en": "Rain",
+      "ru": "Дождь",
+      "icon": "🌧️",
+      "category": "Nature",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 0
+      }
+    },
+    {
+      "id": "sea",
+      "en": "Sea",
+      "ru": "Море",
+      "icon": "🌊",
+      "category": "Nature",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 0
+      }
+    },
+    {
+      "id": "storm",
+      "en": "Storm",
+      "ru": "Гроза",
+      "icon": "⛈️",
+      "category": "Nature",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 0,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "lightning",
+      "en": "Lightning",
+      "ru": "Молния",
+      "icon": "🌩️",
+      "category": "Nature",
+      "tags": {
+        "state": 0,
+        "temp": 2,
+        "tech": 1,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "life",
+      "en": "Life",
+      "ru": "Жизнь",
+      "icon": "🧬",
+      "category": "Life",
+      "tags": {
+        "state": 0,
+        "temp": 0,
+        "tech": 0,
+        "life": 3,
+        "magic": 1
+      }
+    },
+    {
+      "id": "algae",
+      "en": "Algae",
+      "ru": "Водоросли",
+      "icon": "🦠",
+      "category": "Life",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 0
+      }
+    },
+    {
+      "id": "moss",
+      "en": "Moss",
+      "ru": "Мох",
+      "icon": "🌿",
+      "category": "Life",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 0
+      }
+    },
+    {
+      "id": "seeds",
+      "en": "Seeds",
+      "ru": "Семена",
+      "icon": "🌰",
+      "category": "Life",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 0
+      }
+    },
+    {
+      "id": "grass",
+      "en": "Grass",
+      "ru": "Трава",
+      "icon": "🌱",
+      "category": "Life",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 0
+      }
+    },
+    {
+      "id": "tree",
+      "en": "Tree",
+      "ru": "Дерево",
+      "icon": "🌳",
+      "category": "Life",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 0
+      }
+    },
+    {
+      "id": "coal",
+      "en": "Coal",
+      "ru": "Уголь",
+      "icon": "⚫",
+      "category": "Nature",
+      "tags": {
+        "state": 3,
+        "temp": 1,
+        "tech": 1,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "sun",
+      "en": "Sun",
+      "ru": "Солнце",
+      "icon": "☀️",
+      "category": "Cosmos",
+      "tags": {
+        "state": 0,
+        "temp": 3,
+        "tech": 0,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "salt",
+      "en": "Salt",
+      "ru": "Соль",
+      "icon": "🧂",
+      "category": "Nature",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "star",
+      "en": "Star",
+      "ru": "Звезда",
+      "icon": "⭐",
+      "category": "Cosmos",
+      "tags": {
+        "state": 0,
+        "temp": 2,
+        "tech": 0,
+        "life": 0,
+        "magic": 2
+      }
+    },
+    {
+      "id": "moon",
+      "en": "Moon",
+      "ru": "Луна",
+      "icon": "🌙",
+      "category": "Cosmos",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 2
+      }
+    },
+    {
+      "id": "bird",
+      "en": "Bird",
+      "ru": "Птица",
+      "icon": "🐦",
+      "category": "Life",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 3,
+        "magic": 0
+      }
+    },
+    {
+      "id": "egg",
+      "en": "Egg",
+      "ru": "Яйцо",
+      "icon": "🥚",
+      "category": "Life",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 0
+      }
+    },
+    {
+      "id": "fish",
+      "en": "Fish",
+      "ru": "Рыба",
+      "icon": "🐟",
+      "category": "Life",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 0,
+        "life": 3,
+        "magic": 0
+      }
+    },
+    {
+      "id": "beast",
+      "en": "Beast",
+      "ru": "Зверь",
+      "icon": "🐾",
+      "category": "Life",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 3,
+        "magic": 0
+      }
+    },
+    {
+      "id": "flower",
+      "en": "Flower",
+      "ru": "Цветок",
+      "icon": "🌸",
+      "category": "Life",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 1
+      }
+    },
+    {
+      "id": "butterfly",
+      "en": "Butterfly",
+      "ru": "Бабочка",
+      "icon": "🦋",
+      "category": "Life",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 1
+      }
+    },
+    {
+      "id": "fruit",
+      "en": "Fruit",
+      "ru": "Фрукт",
+      "icon": "🍎",
+      "category": "Life",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 0
+      }
+    },
+    {
+      "id": "mushroom",
+      "en": "Mushroom",
+      "ru": "Гриб",
+      "icon": "🍄",
+      "category": "Life",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 1
+      }
+    },
+    {
+      "id": "mountain",
+      "en": "Mountain",
+      "ru": "Горы",
+      "icon": "⛰️",
+      "category": "Nature",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "volcano",
+      "en": "Volcano",
+      "ru": "Вулкан",
+      "icon": "🗻",
+      "category": "Nature",
+      "tags": {
+        "state": 3,
+        "temp": 3,
+        "tech": 0,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "island",
+      "en": "Island",
+      "ru": "Остров",
+      "icon": "🏝️",
+      "category": "Nature",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 0
+      }
+    },
+    {
+      "id": "beach",
+      "en": "Beach",
+      "ru": "Пляж",
+      "icon": "🏖️",
+      "category": "Nature",
+      "tags": {
+        "state": 3,
+        "temp": 1,
+        "tech": 0,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "earthquake",
+      "en": "Earthquake",
+      "ru": "Землетрясение",
+      "icon": "💥",
+      "category": "Nature",
+      "tags": {
+        "state": 2,
+        "temp": 1,
+        "tech": 0,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "geyser",
+      "en": "Geyser",
+      "ru": "Гейзер",
+      "icon": "⛲",
+      "category": "Nature",
+      "tags": {
+        "state": 1,
+        "temp": 3,
+        "tech": 0,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "gold",
+      "en": "Gold",
+      "ru": "Золото",
+      "icon": "🪙",
+      "category": "Nature",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 1,
+        "life": 0,
+        "magic": 2
+      }
+    },
+    {
+      "id": "jewelry",
+      "en": "Jewelry",
+      "ru": "Украшение",
+      "icon": "💍",
+      "category": "Nature",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 1,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "clay",
+      "en": "Clay",
+      "ru": "Глина",
+      "icon": "🏺",
+      "category": "Nature",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 1,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "brick",
+      "en": "Brick",
+      "ru": "Кирпич",
+      "icon": "🧱",
+      "category": "Nature",
+      "tags": {
+        "state": 3,
+        "temp": 1,
+        "tech": 2,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "desert",
+      "en": "Desert",
+      "ru": "Пустыня",
+      "icon": "🏜️",
+      "category": "Nature",
+      "tags": {
+        "state": 3,
+        "temp": 2,
+        "tech": 0,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "oasis",
+      "en": "Oasis",
+      "ru": "Оазис",
+      "icon": "🌴",
+      "category": "Nature",
+      "tags": {
+        "state": 2,
+        "temp": 1,
+        "tech": 0,
+        "life": 2,
+        "magic": 1
+      }
+    },
+    {
+      "id": "cactus",
+      "en": "Cactus",
+      "ru": "Кактус",
+      "icon": "🌵",
+      "category": "Life",
+      "tags": {
+        "state": 2,
+        "temp": 1,
+        "tech": 0,
+        "life": 2,
+        "magic": 0
+      }
+    },
+    {
+      "id": "whirlpool",
+      "en": "Whirlpool",
+      "ru": "Водоворот",
+      "icon": "🌀",
+      "category": "Nature",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "tsunami",
+      "en": "Tsunami",
+      "ru": "Цунами",
+      "icon": "🌊",
+      "category": "Nature",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "rainbow",
+      "en": "Rainbow",
+      "ru": "Радуга",
+      "icon": "🌈",
+      "category": "Nature",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 2
+      }
+    },
+    {
+      "id": "dew",
+      "en": "Dew",
+      "ru": "Роса",
+      "icon": "💧",
+      "category": "Nature",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 1
+      }
+    },
+    {
+      "id": "bee",
+      "en": "Bee",
+      "ru": "Пчела",
+      "icon": "🐝",
+      "category": "Life",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 3,
+        "magic": 0
+      }
+    },
+    {
+      "id": "honey",
+      "en": "Honey",
+      "ru": "Мёд",
+      "icon": "🍯",
+      "category": "Life",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 1
+      }
+    },
+    {
+      "id": "feather",
+      "en": "Feather",
+      "ru": "Перо",
+      "icon": "🪶",
+      "category": "Life",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 0
+      }
+    },
+    {
+      "id": "nest",
+      "en": "Nest",
+      "ru": "Гнездо",
+      "icon": "🪺",
+      "category": "Life",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 0
+      }
+    },
+    {
+      "id": "wolf",
+      "en": "Wolf",
+      "ru": "Волк",
+      "icon": "🐺",
+      "category": "Life",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 3,
+        "magic": 1
+      }
+    },
+    {
+      "id": "dinosaur",
+      "en": "Dinosaur",
+      "ru": "Динозавр",
+      "icon": "🦕",
+      "category": "Life",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 3,
+        "magic": 0
+      }
+    },
+    {
+      "id": "dragon",
+      "en": "Dragon",
+      "ru": "Дракон",
+      "icon": "🐉",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 3,
+        "tech": 0,
+        "life": 2,
+        "magic": 3
+      }
+    },
+    {
+      "id": "unicorn",
+      "en": "Unicorn",
+      "ru": "Единорог",
+      "icon": "🦄",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 3,
+        "magic": 3
+      }
+    },
+    {
+      "id": "golem",
+      "en": "Golem",
+      "ru": "Голем",
+      "icon": "🗿",
+      "category": "Mysticism",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 1,
+        "life": 1,
+        "magic": 2
+      }
+    },
+    {
+      "id": "ghost",
+      "en": "Ghost",
+      "ru": "Призрак",
+      "icon": "👻",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "zombie",
+      "en": "Zombie",
+      "ru": "Зомби",
+      "icon": "🧟",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 3
+      }
+    },
+    {
+      "id": "blood",
+      "en": "Blood",
+      "ru": "Кровь",
+      "icon": "🩸",
+      "category": "Life",
+      "tags": {
+        "state": 2,
+        "temp": 1,
+        "tech": 0,
+        "life": 3,
+        "magic": 1
+      }
+    },
+    {
+      "id": "vampire",
+      "en": "Vampire",
+      "ru": "Вампир",
+      "icon": "🧛",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 3,
+        "magic": 3
+      }
+    },
+    {
+      "id": "phoenix",
+      "en": "Phoenix",
+      "ru": "Феникс",
+      "icon": "🐦‍🔥",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 3,
+        "tech": 0,
+        "life": 2,
+        "magic": 3
+      }
+    },
+    {
+      "id": "fairy",
+      "en": "Fairy",
+      "ru": "Фея",
+      "icon": "🧚",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 2,
+        "magic": 3
+      }
+    },
+    {
+      "id": "eclipse",
+      "en": "Eclipse",
+      "ru": "Затмение",
+      "icon": "🌑",
+      "category": "Cosmos",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "tide",
+      "en": "Tide",
+      "ru": "Прилив",
+      "icon": "🌅",
+      "category": "Nature",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 2
+      }
+    },
+    {
+      "id": "rainforest",
+      "en": "Rainforest",
+      "ru": "Тропический лес",
+      "icon": "🦜",
+      "category": "Life",
+      "tags": {
+        "state": 2,
+        "temp": 1,
+        "tech": 0,
+        "life": 3,
+        "magic": 0
+      }
+    },
+    {
+      "id": "willowisp",
+      "en": "Will-o'-Wisp",
+      "ru": "Блуждающий огонёк",
+      "icon": "🕯️",
+      "category": "Mysticism",
+      "tags": {
+        "state": 1,
+        "temp": 2,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "crystal",
+      "en": "Crystal",
+      "ru": "Кристалл",
+      "icon": "💎",
+      "category": "Mysticism",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 1,
+        "life": 0,
+        "magic": 2
+      }
+    },
+    {
+      "id": "snow",
+      "en": "Snow",
+      "ru": "Снег",
+      "icon": "❄️",
+      "category": "Nature",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "ice",
+      "en": "Ice",
+      "ru": "Лёд",
+      "icon": "🧊",
+      "category": "Nature",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "avalanche",
+      "en": "Avalanche",
+      "ru": "Лавина",
+      "icon": "🌨️",
+      "category": "Nature",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "sandstorm",
+      "en": "Sandstorm",
+      "ru": "Песчаная буря",
+      "icon": "🌪️",
+      "category": "Nature",
+      "tags": {
+        "state": 2,
+        "temp": 2,
+        "tech": 0,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "treant",
+      "en": "Treant",
+      "ru": "Древень",
+      "icon": "🌲",
+      "category": "Mysticism",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 0,
+        "life": 3,
+        "magic": 2
+      }
+    },
+    {
+      "id": "spider",
+      "en": "Spider",
+      "ru": "Паук",
+      "icon": "🕷️",
+      "category": "Life",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 3,
+        "magic": 1
+      }
+    },
+    {
+      "id": "meteor",
+      "en": "Meteor",
+      "ru": "Метеор",
+      "icon": "☄️",
+      "category": "Cosmos",
+      "tags": {
+        "state": 3,
+        "temp": 2,
+        "tech": 0,
+        "life": 0,
+        "magic": 2
+      }
+    },
+    {
+      "id": "aurora",
+      "en": "Aurora",
+      "ru": "Северное сияние",
+      "icon": "🌌",
+      "category": "Cosmos",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "primordial_soup",
+      "en": "Primordial Soup",
+      "ru": "Первичный бульон",
+      "icon": "🍲",
+      "category": "Life",
+      "tags": {
+        "state": 2,
+        "temp": 1,
+        "tech": 0,
+        "life": 3,
+        "magic": 1
+      }
+    },
+    {
+      "id": "philosophers_stone",
+      "en": "Philosopher's Stone",
+      "ru": "Философский камень",
+      "icon": "⚗️",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 3,
+        "temp": 1,
+        "tech": 2,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "elixir",
+      "en": "Elixir of Life",
+      "ru": "Эликсир жизни",
+      "icon": "🧪",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 2,
+        "life": 3,
+        "magic": 2
+      }
+    },
+    {
+      "id": "tornado",
+      "en": "Tornado",
+      "ru": "Торнадо",
+      "icon": "🌬️",
+      "category": "Nature",
+      "tags": {
+        "state": 1,
+        "temp": 1,
+        "tech": 0,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "kraken",
+      "en": "Kraken",
+      "ru": "Кракен",
+      "icon": "🐙",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 0,
+        "life": 3,
+        "magic": 3
+      }
+    },
+    {
+      "id": "glacier",
+      "en": "Glacier",
+      "ru": "Ледник",
+      "icon": "🏔️",
+      "category": "Nature",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 0
+      }
+    },
+    {
+      "id": "fjord",
+      "en": "Fjord",
+      "ru": "Фьорд",
+      "icon": "🏞️",
+      "category": "Nature",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 1
+      }
+    },
+    {
+      "id": "black_hole",
+      "en": "Black Hole",
+      "ru": "Чёрная дыра",
+      "icon": "🕳️",
+      "category": "Cosmos",
+      "rarity": "epic",
+      "tags": {
+        "state": 3,
+        "temp": 0,
+        "tech": 0,
+        "life": 0,
+        "magic": 3
+      }
+    },
+    {
+      "id": "yggdrasil",
+      "en": "Yggdrasil",
+      "ru": "Иггдрасиль",
+      "icon": "🌍",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 2,
+        "temp": 0,
+        "tech": 0,
+        "life": 3,
+        "magic": 3
+      }
+    },
+    {
+      "id": "genie",
+      "en": "Genie",
+      "ru": "Джинн",
+      "icon": "🧞",
+      "category": "Mysticism",
+      "rarity": "rare",
+      "tags": {
+        "state": 1,
+        "temp": 0,
+        "tech": 0,
+        "life": 1,
+        "magic": 3
+      }
+    },
+    {
+      "id": "world_egg",
+      "en": "World Egg",
+      "ru": "Мировое яйцо",
+      "icon": "🪐",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 2,
+        "temp": 1,
+        "tech": 0,
+        "life": 2,
+        "magic": 3
+      }
+    },
+    {
+      "id": "gaia",
+      "en": "Gaia",
+      "ru": "Гея",
+      "icon": "🌎",
+      "category": "Mysticism",
+      "rarity": "epic",
+      "tags": {
+        "state": 3,
+        "temp": 1,
+        "tech": 0,
+        "life": 3,
+        "magic": 3
+      }
+    }
   ],
   "recipes": [
-    { "in": ["air", "fire"], "out": "energy" },
-    { "in": ["fire", "water"], "out": "steam" },
-    { "in": ["earth", "fire"], "out": "lava" },
-    { "in": ["air", "earth"], "out": "dust" },
-    { "in": ["earth", "water"], "out": "swamp" },
-    { "in": ["air", "water"], "out": "mist" },
-    { "in": ["lava", "water"], "out": "stone" },
-    { "in": ["air", "stone"], "out": "sand" },
-    { "in": ["fire", "sand"], "out": "glass" },
-    { "in": ["fire", "stone"], "out": "metal" },
-    { "in": ["air", "steam"], "out": "cloud" },
-    { "in": ["air", "cloud"], "out": "sky" },
-    { "in": ["cloud", "water"], "out": "rain" },
-    { "in": ["sand", "water"], "out": "sea" },
-    { "in": ["cloud", "energy"], "out": "storm" },
-    { "in": ["energy", "storm"], "out": "lightning" },
-    { "in": ["energy", "swamp"], "out": "life" },
-    { "in": ["life", "water"], "out": "algae" },
-    { "in": ["algae", "earth"], "out": "moss" },
-    { "in": ["life", "sun"], "out": "seeds" },
-    { "in": ["seeds", "water"], "out": "grass" },
-    { "in": ["earth", "seeds"], "out": "tree" },
-    { "in": ["fire", "tree"], "out": "coal" },
-    { "in": ["fire", "sky"], "out": "sun" },
-    { "in": ["sea", "sun"], "out": "salt" },
-    { "in": ["energy", "sky"], "out": "star" },
-    { "in": ["sky", "stone"], "out": "moon" },
-    { "in": ["air", "life"], "out": "bird" },
-    { "in": ["bird", "stone"], "out": "egg" },
-    { "in": ["life", "sea"], "out": "fish" },
-    { "in": ["earth", "life"], "out": "beast" },
-    { "in": ["grass", "sun"], "out": "flower" },
-    { "in": ["air", "flower"], "out": "butterfly" },
-    { "in": ["sun", "tree"], "out": "fruit" },
-    { "in": ["moss", "swamp"], "out": "mushroom" },
-    { "in": ["lava", "stone"], "out": "mountain" },
-    { "in": ["lava", "mountain"], "out": "volcano" },
-    { "in": ["sea", "volcano"], "out": "island" },
-    { "in": ["sand", "sea"], "out": "beach" },
-    { "in": ["energy", "mountain"], "out": "earthquake" },
-    { "in": ["mountain", "steam"], "out": "geyser" },
-    { "in": ["metal", "sun"], "out": "gold" },
-    { "in": ["gold", "stone"], "out": "jewelry" },
-    { "in": ["sand", "swamp"], "out": "clay" },
-    { "in": ["clay", "fire"], "out": "brick" },
-    { "in": ["sand", "sun"], "out": "desert" },
-    { "in": ["desert", "water"], "out": "oasis" },
-    { "in": ["desert", "life"], "out": "cactus" },
-    { "in": ["sea", "storm"], "out": "whirlpool" },
-    { "in": ["earthquake", "sea"], "out": "tsunami" },
-    { "in": ["rain", "sun"], "out": "rainbow" },
-    { "in": ["grass", "mist"], "out": "dew" },
-    { "in": ["beast", "flower"], "out": "bee" },
-    { "in": ["bee", "flower"], "out": "honey" },
-    { "in": ["air", "bird"], "out": "feather" },
-    { "in": ["bird", "tree"], "out": "nest" },
-    { "in": ["beast", "moon"], "out": "wolf" },
-    { "in": ["beast", "egg"], "out": "dinosaur" },
-    { "in": ["dinosaur", "fire"], "out": "dragon" },
-    { "in": ["beast", "rainbow"], "out": "unicorn" },
-    { "in": ["life", "stone"], "out": "golem" },
-    { "in": ["life", "mist"], "out": "ghost" },
-    { "in": ["ghost", "life"], "out": "zombie" },
-    { "in": ["beast", "water"], "out": "blood" },
-    { "in": ["beast", "blood"], "out": "vampire" },
-    { "in": ["bird", "fire"], "out": "phoenix" },
-    { "in": ["butterfly", "star"], "out": "fairy" },
-    { "in": ["moon", "sun"], "out": "eclipse" },
-    { "in": ["moon", "sea"], "out": "tide" },
-    { "in": ["rain", "tree"], "out": "rainforest" },
-    { "in": ["ghost", "swamp"], "out": "willowisp" },
-    { "in": ["lightning", "stone"], "out": "crystal" },
-    { "in": ["air", "rain"], "out": "snow" },
-    { "in": ["snow", "water"], "out": "ice" },
-    { "in": ["mountain", "snow"], "out": "avalanche" },
-    { "in": ["desert", "storm"], "out": "sandstorm" },
-    { "in": ["life", "tree"], "out": "treant" },
-    { "in": ["beast", "dust"], "out": "spider" },
-
-    { "in": ["fire", "sky", "stone"], "out": "meteor" },
-    { "in": ["ice", "sky", "star"], "out": "aurora" },
-    { "in": ["energy", "sea", "swamp"], "out": "primordial_soup" },
-    { "in": ["gold", "life", "stone"], "out": "philosophers_stone" },
-    { "in": ["gold", "life", "water"], "out": "elixir" },
-    { "in": ["air", "dust", "storm"], "out": "tornado" },
-    { "in": ["beast", "sea", "storm"], "out": "kraken" },
-    { "in": ["ice", "mountain", "snow"], "out": "glacier" },
-    { "in": ["glacier", "sea"], "out": "fjord" },
-    { "in": ["energy", "stone", "star"], "out": "black_hole" },
-
-    { "in": ["life", "sky", "star", "tree"], "out": "yggdrasil" },
-    { "in": ["air", "energy", "life", "sky"], "out": "genie" },
-
-    { "in": ["egg", "energy", "life", "sky", "star"], "out": "world_egg" },
-    { "in": ["earth", "life", "sea", "sky", "sun"], "out": "gaia" }
+    {
+      "in": [
+        "air",
+        "fire"
+      ],
+      "out": "energy"
+    },
+    {
+      "in": [
+        "fire",
+        "water"
+      ],
+      "out": "steam"
+    },
+    {
+      "in": [
+        "earth",
+        "fire"
+      ],
+      "out": "lava"
+    },
+    {
+      "in": [
+        "air",
+        "earth"
+      ],
+      "out": "dust"
+    },
+    {
+      "in": [
+        "earth",
+        "water"
+      ],
+      "out": "swamp"
+    },
+    {
+      "in": [
+        "air",
+        "water"
+      ],
+      "out": "mist"
+    },
+    {
+      "in": [
+        "lava",
+        "water"
+      ],
+      "out": "stone"
+    },
+    {
+      "in": [
+        "air",
+        "stone"
+      ],
+      "out": "sand"
+    },
+    {
+      "in": [
+        "fire",
+        "sand"
+      ],
+      "out": "glass"
+    },
+    {
+      "in": [
+        "fire",
+        "stone"
+      ],
+      "out": "metal"
+    },
+    {
+      "in": [
+        "air",
+        "steam"
+      ],
+      "out": "cloud"
+    },
+    {
+      "in": [
+        "air",
+        "cloud"
+      ],
+      "out": "sky"
+    },
+    {
+      "in": [
+        "cloud",
+        "water"
+      ],
+      "out": "rain"
+    },
+    {
+      "in": [
+        "sand",
+        "water"
+      ],
+      "out": "sea"
+    },
+    {
+      "in": [
+        "cloud",
+        "energy"
+      ],
+      "out": "storm"
+    },
+    {
+      "in": [
+        "energy",
+        "storm"
+      ],
+      "out": "lightning"
+    },
+    {
+      "in": [
+        "energy",
+        "swamp"
+      ],
+      "out": "life"
+    },
+    {
+      "in": [
+        "life",
+        "water"
+      ],
+      "out": "algae"
+    },
+    {
+      "in": [
+        "algae",
+        "earth"
+      ],
+      "out": "moss"
+    },
+    {
+      "in": [
+        "life",
+        "sun"
+      ],
+      "out": "seeds"
+    },
+    {
+      "in": [
+        "seeds",
+        "water"
+      ],
+      "out": "grass"
+    },
+    {
+      "in": [
+        "earth",
+        "seeds"
+      ],
+      "out": "tree"
+    },
+    {
+      "in": [
+        "fire",
+        "tree"
+      ],
+      "out": "coal"
+    },
+    {
+      "in": [
+        "fire",
+        "sky"
+      ],
+      "out": "sun"
+    },
+    {
+      "in": [
+        "sea",
+        "sun"
+      ],
+      "out": "salt"
+    },
+    {
+      "in": [
+        "energy",
+        "sky"
+      ],
+      "out": "star"
+    },
+    {
+      "in": [
+        "sky",
+        "stone"
+      ],
+      "out": "moon"
+    },
+    {
+      "in": [
+        "air",
+        "life"
+      ],
+      "out": "bird"
+    },
+    {
+      "in": [
+        "bird",
+        "stone"
+      ],
+      "out": "egg"
+    },
+    {
+      "in": [
+        "life",
+        "sea"
+      ],
+      "out": "fish"
+    },
+    {
+      "in": [
+        "earth",
+        "life"
+      ],
+      "out": "beast"
+    },
+    {
+      "in": [
+        "grass",
+        "sun"
+      ],
+      "out": "flower"
+    },
+    {
+      "in": [
+        "air",
+        "flower"
+      ],
+      "out": "butterfly"
+    },
+    {
+      "in": [
+        "sun",
+        "tree"
+      ],
+      "out": "fruit"
+    },
+    {
+      "in": [
+        "moss",
+        "swamp"
+      ],
+      "out": "mushroom"
+    },
+    {
+      "in": [
+        "lava",
+        "stone"
+      ],
+      "out": "mountain"
+    },
+    {
+      "in": [
+        "lava",
+        "mountain"
+      ],
+      "out": "volcano"
+    },
+    {
+      "in": [
+        "sea",
+        "volcano"
+      ],
+      "out": "island"
+    },
+    {
+      "in": [
+        "sand",
+        "sea"
+      ],
+      "out": "beach"
+    },
+    {
+      "in": [
+        "energy",
+        "mountain"
+      ],
+      "out": "earthquake"
+    },
+    {
+      "in": [
+        "mountain",
+        "steam"
+      ],
+      "out": "geyser"
+    },
+    {
+      "in": [
+        "metal",
+        "sun"
+      ],
+      "out": "gold"
+    },
+    {
+      "in": [
+        "gold",
+        "stone"
+      ],
+      "out": "jewelry"
+    },
+    {
+      "in": [
+        "sand",
+        "swamp"
+      ],
+      "out": "clay"
+    },
+    {
+      "in": [
+        "clay",
+        "fire"
+      ],
+      "out": "brick"
+    },
+    {
+      "in": [
+        "sand",
+        "sun"
+      ],
+      "out": "desert"
+    },
+    {
+      "in": [
+        "desert",
+        "water"
+      ],
+      "out": "oasis"
+    },
+    {
+      "in": [
+        "desert",
+        "life"
+      ],
+      "out": "cactus"
+    },
+    {
+      "in": [
+        "sea",
+        "storm"
+      ],
+      "out": "whirlpool"
+    },
+    {
+      "in": [
+        "earthquake",
+        "sea"
+      ],
+      "out": "tsunami"
+    },
+    {
+      "in": [
+        "rain",
+        "sun"
+      ],
+      "out": "rainbow"
+    },
+    {
+      "in": [
+        "grass",
+        "mist"
+      ],
+      "out": "dew"
+    },
+    {
+      "in": [
+        "beast",
+        "flower"
+      ],
+      "out": "bee"
+    },
+    {
+      "in": [
+        "bee",
+        "flower"
+      ],
+      "out": "honey"
+    },
+    {
+      "in": [
+        "air",
+        "bird"
+      ],
+      "out": "feather"
+    },
+    {
+      "in": [
+        "bird",
+        "tree"
+      ],
+      "out": "nest"
+    },
+    {
+      "in": [
+        "beast",
+        "moon"
+      ],
+      "out": "wolf"
+    },
+    {
+      "in": [
+        "beast",
+        "egg"
+      ],
+      "out": "dinosaur"
+    },
+    {
+      "in": [
+        "dinosaur",
+        "fire"
+      ],
+      "out": "dragon"
+    },
+    {
+      "in": [
+        "beast",
+        "rainbow"
+      ],
+      "out": "unicorn"
+    },
+    {
+      "in": [
+        "life",
+        "stone"
+      ],
+      "out": "golem"
+    },
+    {
+      "in": [
+        "life",
+        "mist"
+      ],
+      "out": "ghost"
+    },
+    {
+      "in": [
+        "ghost",
+        "life"
+      ],
+      "out": "zombie"
+    },
+    {
+      "in": [
+        "beast",
+        "water"
+      ],
+      "out": "blood"
+    },
+    {
+      "in": [
+        "blood",
+        "human"
+      ],
+      "out": "vampire"
+    },
+    {
+      "in": [
+        "bird",
+        "fire"
+      ],
+      "out": "phoenix"
+    },
+    {
+      "in": [
+        "butterfly",
+        "star"
+      ],
+      "out": "fairy"
+    },
+    {
+      "in": [
+        "moon",
+        "sun"
+      ],
+      "out": "eclipse"
+    },
+    {
+      "in": [
+        "moon",
+        "sea"
+      ],
+      "out": "tide"
+    },
+    {
+      "in": [
+        "rain",
+        "tree"
+      ],
+      "out": "rainforest"
+    },
+    {
+      "in": [
+        "ghost",
+        "swamp"
+      ],
+      "out": "willowisp"
+    },
+    {
+      "in": [
+        "lightning",
+        "stone"
+      ],
+      "out": "crystal"
+    },
+    {
+      "in": [
+        "air",
+        "rain"
+      ],
+      "out": "snow"
+    },
+    {
+      "in": [
+        "snow",
+        "water"
+      ],
+      "out": "ice"
+    },
+    {
+      "in": [
+        "mountain",
+        "snow"
+      ],
+      "out": "avalanche"
+    },
+    {
+      "in": [
+        "desert",
+        "storm"
+      ],
+      "out": "sandstorm"
+    },
+    {
+      "in": [
+        "life",
+        "tree"
+      ],
+      "out": "treant"
+    },
+    {
+      "in": [
+        "beast",
+        "dust"
+      ],
+      "out": "spider"
+    },
+    {
+      "in": [
+        "fire",
+        "sky",
+        "stone"
+      ],
+      "out": "meteor"
+    },
+    {
+      "in": [
+        "ice",
+        "sky",
+        "star"
+      ],
+      "out": "aurora"
+    },
+    {
+      "in": [
+        "energy",
+        "sea",
+        "swamp"
+      ],
+      "out": "primordial_soup"
+    },
+    {
+      "in": [
+        "gold",
+        "life",
+        "stone"
+      ],
+      "out": "philosophers_stone"
+    },
+    {
+      "in": [
+        "gold",
+        "life",
+        "water"
+      ],
+      "out": "elixir"
+    },
+    {
+      "in": [
+        "air",
+        "dust",
+        "storm"
+      ],
+      "out": "tornado"
+    },
+    {
+      "in": [
+        "beast",
+        "sea",
+        "storm"
+      ],
+      "out": "kraken"
+    },
+    {
+      "in": [
+        "ice",
+        "mountain",
+        "snow"
+      ],
+      "out": "glacier"
+    },
+    {
+      "in": [
+        "glacier",
+        "sea"
+      ],
+      "out": "fjord"
+    },
+    {
+      "in": [
+        "energy",
+        "stone",
+        "star"
+      ],
+      "out": "black_hole"
+    },
+    {
+      "in": [
+        "life",
+        "sky",
+        "star",
+        "tree"
+      ],
+      "out": "yggdrasil"
+    },
+    {
+      "in": [
+        "air",
+        "energy",
+        "life",
+        "sky"
+      ],
+      "out": "genie"
+    },
+    {
+      "in": [
+        "egg",
+        "energy",
+        "life",
+        "sky",
+        "star"
+      ],
+      "out": "world_egg"
+    },
+    {
+      "in": [
+        "earth",
+        "life",
+        "sea",
+        "sky",
+        "sun"
+      ],
+      "out": "gaia"
+    }
   ]
 }

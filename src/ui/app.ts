@@ -295,6 +295,8 @@ export class App {
           this.slots[i] = null;
           sfx.remove();
           this.renderAltar();
+        } else {
+          this.openSlotPicker(i);
         }
       });
       altar.appendChild(slot);
@@ -539,10 +541,13 @@ export class App {
     }
 
     // 2) Endgame assist: tiers whose canonical recipes are (almost) all crafted.
+    // Never complete bigger recipes while smaller ones are still undiscovered:
+    // 2-element recipes first, then 3, 4, 5 — the same ascending order the Oracle uses.
+    const openAll = this.engine.openRecipes(s.discovered);
+    const minOpen = openAll.length ? Math.min(...openAll.map((r) => r.in.length)) : 0;
     const smart = this.engine.smartTiers(s.discovered, HOMUNCULUS_SMART_THRESHOLD);
-    const candidates = this.engine
-      .openRecipes(s.discovered)
-      .filter((r) => smart.has(r.in.length))
+    const candidates = openAll
+      .filter((r) => smart.has(r.in.length) && r.in.length === minOpen)
       // the altar must not hold unrelated elements — otherwise the exact
       // completion would never synthesize into the recipe
       .filter((r) => [...inAltar].every((id) => r.in.includes(id)))
@@ -564,7 +569,7 @@ export class App {
     // Prefer the ingredients of tiers that are not in the endgame zone yet —
     // the stragglers of smart tiers are handled by the exact completion above.
     const preferred = new Set<string>();
-    for (const r of this.engine.openRecipes(s.discovered)) {
+    for (const r of openAll) {
       if (smart.has(r.in.length)) continue;
       for (const id of r.in) preferred.add(id);
     }
@@ -717,6 +722,73 @@ export class App {
     overlay.appendChild(card);
     this.refs.modalRoot.appendChild(overlay);
     return { overlay, body };
+  }
+
+  /** Full-screen element list opened by tapping an empty altar slot. */
+  private openSlotPicker(idx: number): void {
+    const overlay = document.createElement('div');
+    overlay.className = 'overlay picker';
+    const card = document.createElement('div');
+    card.className = 'modal picker-card';
+    const head = document.createElement('div');
+    head.className = 'picker-head';
+    const h = document.createElement('h2');
+    h.textContent = t(this.lang, 'picker_title');
+    const close = document.createElement('button');
+    close.className = 'modal-close';
+    close.textContent = '✕';
+    close.title = t(this.lang, 'close');
+    close.addEventListener('click', () => overlay.remove());
+    head.append(h, close);
+    const search = document.createElement('input');
+    search.className = 'picker-search';
+    search.type = 'search';
+    search.placeholder = t(this.lang, 'picker_search');
+    search.setAttribute('aria-label', t(this.lang, 'picker_search'));
+    const grid = document.createElement('div');
+    grid.className = 'picker-grid';
+    const els = this.discoveredElements()
+      .slice()
+      .sort((a, b) =>
+        this.engine.name(a.id, this.lang).localeCompare(this.engine.name(b.id, this.lang), this.lang === 'ru' ? 'ru' : 'en'));
+    const items: { el: ElementDef; btn: HTMLButtonElement }[] = [];
+    for (const el of els) {
+      const btn = document.createElement('button');
+      btn.className = 'picker-item cat-' + el.category;
+      btn.textContent = `${el.icon} ${this.engine.name(el.id, this.lang)}`;
+      btn.addEventListener('click', () => {
+        this.slots[idx] = el.id;
+        sfx.place();
+        overlay.remove();
+        this.renderAltar();
+      });
+      grid.appendChild(btn);
+      items.push({ el, btn });
+    }
+    search.addEventListener('input', () => {
+      const q = search.value.trim().toLowerCase();
+      for (const { el, btn } of items) {
+        const hit =
+          !q ||
+          el.id.includes(q) ||
+          el.en.toLowerCase().includes(q) ||
+          el.ru.toLowerCase().includes(q);
+        btn.classList.toggle('hidden', !hit);
+      }
+    });
+    const esc = (ev: KeyboardEvent) => {
+      if (ev.key === 'Escape') {
+        overlay.remove();
+        document.removeEventListener('keydown', esc);
+      }
+    };
+    document.addEventListener('keydown', esc);
+    overlay.addEventListener('click', (ev) => {
+      if (ev.target === overlay) overlay.remove();
+    });
+    card.append(head, search, grid);
+    overlay.appendChild(card);
+    this.refs.modalRoot.appendChild(overlay);
   }
 
   private openDiscovery(el: ElementDef, source: ElementSource, gained: number): void {

@@ -1204,8 +1204,9 @@
     },
     {
       "in": [
-        "wolf",
-        "ghost"
+        "human",
+        "night",
+        "wolf"
       ],
       "out": "werewolf"
     },
@@ -1421,8 +1422,8 @@
     },
     {
       "in": [
-        "pyramid",
-        "ghost"
+        "human",
+        "pyramid"
       ],
       "out": "mummy"
     },
