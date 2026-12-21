@@ -650,7 +650,7 @@ body {
   .craft-btn { width: 74px; height: 74px; font-size: 26px; }
 }
 
-/* ---------- full-screen slot picker ---------- */
+/* ---------- full-screen slot picker (mirror of the library) ---------- */
 
 .picker-card {
   position: relative;
@@ -658,15 +658,17 @@ body {
   height: min(86dvh, 860px);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   overflow: hidden; /* the grid scrolls internally */
 }
 
 .picker-head { display: flex; align-items: center; justify-content: space-between; }
 .picker-head h2 { margin: 0; }
 
+.picker-row { display: flex; gap: 8px; align-items: center; }
 .picker-search {
-  flex: 0 0 auto;
+  flex: 1;
+  min-width: 0;
   background: rgba(13, 10, 31, 0.6);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -677,42 +679,19 @@ body {
 }
 .picker-search:focus { border-color: var(--border-strong); }
 
-.picker-grid {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 8px;
-  align-content: start;
-  padding-right: 2px;
-}
+.picker-grid { flex: 1; min-height: 0; }
 
-.picker-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  text-align: left;
-  font-size: 14px;
-  padding: 10px;
-  border-radius: 10px;
-  background: rgba(13, 10, 31, 0.5);
+/* ---------- save export ---------- */
+
+.export-area {
+  width: 100%;
+  min-height: 180px;
+  background: rgba(13, 10, 31, 0.6);
   border: 1px solid var(--border);
+  border-radius: 10px;
   color: var(--text);
-  cursor: pointer;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 10px;
+  resize: vertical;
 }
-.picker-item:hover { background: rgba(168, 137, 247, 0.16); }
-.picker-item.cat-Nature { border-color: rgba(125, 216, 138, 0.45); }
-.picker-item.cat-Life { border-color: rgba(242, 162, 192, 0.45); }
-.picker-item.cat-Mysticism { border-color: rgba(180, 139, 247, 0.45); }
-.picker-item.cat-Cosmos { border-color: rgba(122, 184, 255, 0.45); }
-.picker-item.cat-Technology { border-color: rgba(247, 180, 90, 0.45); }
-
-@media (max-width: 640px) {
-  .picker-grid { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
-  .picker-item { font-size: 12.5px; padding: 8px; }
-}
+.export-area:focus { border-color: var(--border-strong); outline: none; }

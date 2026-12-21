@@ -5,6 +5,15 @@
 All notable changes to OmniAlch are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.5.2] — 2026-12-21
+
+### Fixed
+- **Export save now always reacts.** The Export button opens a dialog with the full save JSON in a copyable text area: **Copy** writes it to the clipboard (with a legacy fallback) and **Download file** still triggers a browser download. Previously it only fired a silent file download that many WebViews and iframe previews block, so the button looked dead.
+- **Save import verified end-to-end** (round-trip, corrupted files, saves without a discovery list are rejected; missing fields are defaulted) — tests added, no defects found.
+
+### Changed
+- **The full-screen element picker is now an exact mirror of the bottom library**: same cards (icon over the name, same grid), same category filter chips, same search, same personal-hybrids toggle (✨) and the same Arcane Mark dimming of elements that no longer participate in any undiscovered canonical recipe. Picking a card inserts it into the tapped slot and closes the screen; dragging stays exclusive to the bottom library.
+
 ## [1.5.1] — 2026-12-21
 
 ### Added

@@ -233,14 +233,24 @@ export class App {
   }
 
   renderLibrary(): void {
-    const grid = this.refs.libGrid;
+    this.buildCards(this.refs.libGrid, (el) => this.addToFirstSlot(el.id), this.search, this.filter, true);
+  }
+
+  /** Shared card grid: the bottom library and the full-screen slot picker render identically. */
+  private buildCards(
+    grid: HTMLElement,
+    onPick: (el: ElementDef) => void,
+    search: string,
+    filter: string,
+    draggable: boolean,
+  ): void {
     grid.innerHTML = '';
-    const q = this.search.trim().toLowerCase();
+    const q = search.trim().toLowerCase();
     const exhausted = this.prog.state.upgrades.marker
       ? this.engine.exhaustedIds(this.prog.state.discovered)
       : null;
     for (const el of this.visibleElements()) {
-      if (this.filter !== 'all' && el.category !== this.filter) continue;
+      if (filter !== 'all' && el.category !== filter) continue;
       const name = this.lang === 'ru' ? el.ru : el.en;
       if (q && !name.toLowerCase().includes(q) && !el.id.includes(q)) continue;
       const dead = Boolean(exhausted && !el.personal && exhausted.has(el.id));
@@ -253,8 +263,8 @@ export class App {
         (card.querySelector('.card-mark') as HTMLElement).title = t(this.lang, 'personal_log');
       }
       if (dead) (card.querySelector('.mark-dead') as HTMLElement).title = t(this.lang, 'exhausted_title');
-      card.addEventListener('pointerdown', (ev) => this.dragStart(ev, el.id, card));
-      card.addEventListener('click', () => this.addToFirstSlot(el.id));
+      if (draggable) card.addEventListener('pointerdown', (ev) => this.dragStart(ev, el.id, card));
+      card.addEventListener('click', () => onPick(el));
       grid.appendChild(card);
     }
     if (!grid.children.length) {
@@ -724,7 +734,7 @@ export class App {
     return { overlay, body };
   }
 
-  /** Full-screen element list opened by tapping an empty altar slot. */
+  /** Full-screen copy of the bottom library, opened by tapping an empty altar slot. */
   private openSlotPicker(idx: number): void {
     const overlay = document.createElement('div');
     overlay.className = 'overlay picker';
@@ -738,57 +748,93 @@ export class App {
     close.className = 'modal-close';
     close.textContent = '✕';
     close.title = t(this.lang, 'close');
-    close.addEventListener('click', () => overlay.remove());
     head.append(h, close);
+
+    const row = document.createElement('div');
+    row.className = 'picker-row';
     const search = document.createElement('input');
     search.className = 'picker-search';
     search.type = 'search';
-    search.placeholder = t(this.lang, 'picker_search');
-    search.setAttribute('aria-label', t(this.lang, 'picker_search'));
+    search.autocomplete = 'off';
+    search.placeholder = t(this.lang, 'search_placeholder');
+    const personal = document.createElement('button');
+    personal.className = 'chip chip-toggle';
+    personal.title = t(this.lang, 'toggle_personal');
+    personal.setAttribute('aria-label', t(this.lang, 'toggle_personal'));
+    row.append(search, personal);
+
+    const chips = document.createElement('div');
+    chips.className = 'chips picker-chips';
     const grid = document.createElement('div');
-    grid.className = 'picker-grid';
-    const els = this.discoveredElements()
-      .slice()
-      .sort((a, b) =>
-        this.engine.name(a.id, this.lang).localeCompare(this.engine.name(b.id, this.lang), this.lang === 'ru' ? 'ru' : 'en'));
-    const items: { el: ElementDef; btn: HTMLButtonElement }[] = [];
-    for (const el of els) {
-      const btn = document.createElement('button');
-      btn.className = 'picker-item cat-' + el.category;
-      btn.textContent = `${el.icon} ${this.engine.name(el.id, this.lang)}`;
-      btn.addEventListener('click', () => {
-        this.slots[idx] = el.id;
-        sfx.place();
-        overlay.remove();
-        this.renderAltar();
-      });
-      grid.appendChild(btn);
-      items.push({ el, btn });
-    }
-    search.addEventListener('input', () => {
-      const q = search.value.trim().toLowerCase();
-      for (const { el, btn } of items) {
-        const hit =
-          !q ||
-          el.id.includes(q) ||
-          el.en.toLowerCase().includes(q) ||
-          el.ru.toLowerCase().includes(q);
-        btn.classList.toggle('hidden', !hit);
-      }
-    });
-    const esc = (ev: KeyboardEvent) => {
-      if (ev.key === 'Escape') {
-        overlay.remove();
-        document.removeEventListener('keydown', esc);
+    grid.className = 'lib-grid picker-grid';
+
+    let pSearch = '';
+    let pFilter = 'all';
+    const cleanup = () => {
+      overlay.remove();
+      document.removeEventListener('keydown', onKey);
+    };
+    const onKey = (ev: KeyboardEvent) => {
+      if (ev.key === 'Escape') cleanup();
+    };
+    const renderChips = () => {
+      chips.innerHTML = '';
+      const cats = new Set<string>();
+      for (const el of this.visibleElements()) cats.add(el.category);
+      for (const c of [
+        { key: 'all', label: t(this.lang, 'filter_all') },
+        ...[...cats].sort().map((cc) => ({ key: cc, label: categoryName(this.lang, cc) })),
+      ]) {
+        const b = document.createElement('button');
+        b.className = 'chip chip-filter' + (pFilter === c.key ? ' active' : '');
+        b.textContent = c.label;
+        b.addEventListener('click', () => {
+          pFilter = c.key;
+          renderChips();
+          renderGrid();
+        });
+        chips.appendChild(b);
       }
     };
-    document.addEventListener('keydown', esc);
+    const renderGrid = () => {
+      personal.textContent = `✨ ${this.discoveredElements().filter((el) => el.personal).length}`;
+      personal.classList.toggle('active', this.prog.state.showPersonal);
+      this.buildCards(
+        grid,
+        (el) => {
+          this.slots[idx] = el.id;
+          sfx.place();
+          cleanup();
+          this.renderAltar();
+        },
+        pSearch,
+        pFilter,
+        false,
+      );
+    };
+    close.addEventListener('click', cleanup);
     overlay.addEventListener('click', (ev) => {
-      if (ev.target === overlay) overlay.remove();
+      if (ev.target === overlay) cleanup();
     });
-    card.append(head, search, grid);
+    document.addEventListener('keydown', onKey);
+    search.addEventListener('input', () => {
+      pSearch = search.value;
+      renderGrid();
+    });
+    personal.addEventListener('click', () => {
+      const s = this.prog.state;
+      s.showPersonal = !s.showPersonal;
+      if (pFilter !== 'all' && !this.visibleElements().some((el) => el.category === pFilter)) pFilter = 'all';
+      persistSave(s);
+      this.renderPersonalToggle();
+      renderChips();
+      renderGrid();
+    });
+    card.append(head, row, chips, grid);
     overlay.appendChild(card);
     this.refs.modalRoot.appendChild(overlay);
+    renderChips();
+    renderGrid();
   }
 
   private openDiscovery(el: ElementDef, source: ElementSource, gained: number): void {
@@ -967,6 +1013,53 @@ export class App {
     void overlay;
   }
 
+  /** Export: copyable JSON view + download fallback (some WebViews block downloads). */
+  private openExport(): void {
+    const { body } = this.modal(t(this.lang, 'export_save'));
+    const json = JSON.stringify(this.prog.state, null, 2);
+    body.innerHTML = `
+      <textarea class="export-area" readonly></textarea>
+      <div class="field row">
+        <button class="btn btn-primary" id="btn-copy-save"></button>
+        <button class="btn btn-ghost" id="btn-dl-save"></button>
+      </div>
+    `;
+    const ta = body.querySelector('.export-area') as HTMLTextAreaElement;
+    ta.value = json;
+    const copy = body.querySelector('#btn-copy-save') as HTMLButtonElement;
+    copy.textContent = t(this.lang, 'export_copy');
+    copy.addEventListener('click', async () => {
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(json);
+        ok = true;
+      } catch {
+        /* clipboard API unavailable — try the legacy path */
+      }
+      if (!ok) {
+        ta.focus();
+        ta.select();
+        try {
+          ok = document.execCommand('copy');
+        } catch {
+          ok = false;
+        }
+      }
+      if (ok) {
+        this.toast('📋 ✔');
+        sfx.success('common');
+      } else {
+        this.toast(t(this.lang, 'export_copy_fail'));
+      }
+    });
+    const dl = body.querySelector('#btn-dl-save') as HTMLButtonElement;
+    dl.textContent = t(this.lang, 'export_download');
+    dl.addEventListener('click', () => {
+      exportSave(this.prog.state);
+      this.toast('💾 ↓');
+    });
+  }
+
   private openSettings(): void {
     const { overlay, body } = this.modal(t(this.lang, 'settings'));
     const s = this.prog.state;
@@ -1015,7 +1108,7 @@ export class App {
 
     const exportBtn = q<HTMLButtonElement>('#btn-export');
     exportBtn.textContent = t(this.lang, 'export_save');
-    exportBtn.addEventListener('click', () => exportSave(s));
+    exportBtn.addEventListener('click', () => this.openExport());
     const importLabel = q<HTMLLabelElement>('.file-btn span');
     importLabel.textContent = t(this.lang, 'import_save');
     q<HTMLInputElement>('#file-import').addEventListener('change', async (ev) => {
