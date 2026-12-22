@@ -20,6 +20,7 @@ export function defaultSave(lang: Lang = 'en'): SaveData {
     ai: { ...DEFAULT_AI },
     hintBank: [],
     hints: [],
+    failedCombos: [],
   };
 }
 
@@ -82,6 +83,12 @@ export function normalize(raw: unknown): SaveData {
               .map((c) => [...new Set(c.filter((x): x is string => typeof x === 'string'))].sort())
           : [],
       }));
+  }
+  if (Array.isArray(r.failedCombos)) {
+    d.failedCombos = (r.failedCombos as unknown[])
+      .filter((c): c is string[] => Array.isArray(c))
+      .slice(0, 60)
+      .map((c) => [...new Set(c.filter((x): x is string => typeof x === 'string'))].sort());
   }
   if (r.stats && typeof r.stats === 'object') {
     d.stats.crafts = Math.max(0, Math.floor((r.stats as SaveData['stats']).crafts ?? 0));

@@ -160,6 +160,16 @@ export class ProgressionManager {
     return true;
   }
 
+  /** Record a wrong whole-altar combination for the hintless random mode. */
+  recordFailedRandom(combo: string[]): boolean {
+    if (!combo.length) return false;
+    const kk = [...combo].sort().join('+');
+    if (this.state.failedCombos.some((c) => [...c].sort().join('+') === kk)) return false;
+    this.state.failedCombos.push([...combo].sort());
+    if (this.state.failedCombos.length > 60) this.state.failedCombos.shift();
+    return true;
+  }
+
   /** Progress list per epoch. */
   epochProgress(epochs: EpochInfo[]): { epoch: EpochInfo; found: number; total: number; ratio: number; closed: boolean }[] {
     return epochs.map((epoch) => {
@@ -246,4 +256,37 @@ export function guessCombo(
     for (let q = p + 1; q < take; q++) idx[q] = idx[q - 1] + 1;
   }
   return [];
+}
+
+/**
+ * Random fill for the hintless mode: draws `n` distinct elements from `pool`
+ * on top of `placed`, never repeating a whole combination that already gave a
+ * wrong result. Combinations are compared as sets: order does not matter.
+ */
+export function randomFill(placed: string[], pool: string[], n: number, failed: string[][]): string[] {
+  if (n <= 0 || !pool.length) return [];
+  const take = Math.min(n, pool.length);
+  const kk = (c: string[]) => [...c].sort().join('+');
+  const banned = new Set(failed.map(kk));
+  const base = [...placed].sort();
+  for (let attempt = 0; attempt < 250; attempt++) {
+    const rest = [...pool];
+    const drawn: string[] = [];
+    for (let i = 0; i < take; i++) drawn.push(rest.splice(Math.floor(Math.random() * rest.length), 1)[0]);
+    if (!banned.has(kk([...base, ...drawn]))) return drawn;
+  }
+  // every random draw collided — walk the combinations systematically (bounded)
+  const sorted = [...pool].sort();
+  const idx = Array.from({ length: take }, (_, i) => i);
+  let steps = 0;
+  for (;;) {
+    const drawn = idx.map((i) => sorted[i]);
+    if (!banned.has(kk([...base, ...drawn]))) return drawn;
+    if (++steps > 20000) return drawn; // best effort
+    let p = take - 1;
+    while (p >= 0 && idx[p] === sorted.length - take + p) p--;
+    if (p < 0) return drawn; // every combination is banned — repeat the last one
+    idx[p] += 1;
+    for (let q = p + 1; q < take; q++) idx[q] = idx[q - 1] + 1;
+  }
 }

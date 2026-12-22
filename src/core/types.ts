@@ -84,6 +84,8 @@ export interface SaveData {
    * hints on load and always empty afterwards.
    */
   hints: HintState[];
+  /** Wrong whole-altar combinations remembered by the hintless random mode. */
+  failedCombos: string[][];
 }
 
 /** Oracle hint: a target element with ingredient slots revealed purchase by purchase. */
